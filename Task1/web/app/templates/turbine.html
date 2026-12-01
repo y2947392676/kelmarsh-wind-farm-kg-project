@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{# Turbine viewer and alarm history / 风机查看器与告警历史 #}
+{% block head %}
+<script type="importmap">
+{
+    "imports": {
+        "three": "/static/vendor/three/build/three.module.js",
+        "three/addons/": "/static/vendor/three/examples/jsm/"
+    }
+}
+</script>
+{% endblock %}
+{% block content %}
+{# Turbine page; page_turbine.js fills every element with an id. The import map above lets the
+   3D viewer import three.js from the local vendor folder (no CDN needed).
+   风机页；page_turbine.js 填充所有带 id 的元素。上面的 import map 让 3D 查看器从本地 vendor 目录
+   导入 three.js（无需 CDN）。 #}
+<section class="kg-hero">
+    <p class="kg-eyebrow" data-i18n="tb.eyebrow"></p>
+    <h1>Kelmarsh {{ number }} <span class="kg-muted kg-small" id="turbineMeta"></span></h1>
+</section>
+
+<section class="kg-grid kg-grid-side">
+    <div class="kg-panel">
+        <h3 data-i18n="tb.view3d"></h3>
+        <div class="kg-viewer" id="viewer3d"></div>
+    </div>
+    <div class="kg-panel">
+        <h3 data-i18n="tb.components"></h3>
+        <p class="kg-panel-sub" data-i18n="tb.componentsSub"></p>
+        <div class="tb-comp-actions" id="partActions"></div>
+        <ul class="tb-comps" id="partSignals"></ul>
+    </div>
+</section>
+
+<section class="kg-grid kg-grid-2 kg-section">
+    <div class="kg-panel">
+        <h3 data-i18n="tb.calendar"></h3>
+        <div class="kg-chart" id="calendarChart" style="height: 165px; transition: none;"></div>
+    </div>
+    <div class="kg-panel">
+        <h3><span data-i18n="tb.events"></span> <span class="kg-muted kg-small" id="eventCount"></span></h3>
+        <div class="kg-filter-row" id="statusFilter">
+            <button class="kg-chip is-active" data-status="" data-i18n="tb.filterAll"></button>
+            <button class="kg-chip" data-status="Stop">Stop</button>
+            <button class="kg-chip" data-status="Warning">Warning</button>
+            <span class="kg-chip" id="dayFilter" hidden></span>
+        </div>
+        <div id="eventTable" class="kg-clickable"></div>
+    </div>
+</section>
+
+{# Q3 for the alarm selected in the table above: charts and values with SCADA source lines.
+   上方表格中选中告警的 Q3：图表以及带 SCADA 来源行的数值。 #}
+<section class="kg-section kg-panel">
+    <h3 data-i18n="tb.window"></h3>
+    <p class="kg-note" id="windowNote" data-i18n="tb.pickEvent"></p>
+    <div id="windowCharts"></div>
+    <div id="windowTable"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.KG_TURBINE = {{ number }};</script>
+<script type="module" src="/static/js/page_turbine.js?v=6"></script>
+{% endblock %}
