@@ -1,0 +1,35 @@
+# Q2. When did each turbine report a given alarm code?
+# Example: code 1050 ("Drivetrain oscillations").
+# Path (2 relationships): Turbine -km:hasEvent-> Event -km:hasCode-> EventCode
+# Q2 沿风机、事件和事件代码查找指定代码的报告时间，示例使用代码 1050。
+PREFIX km:      <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology#>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?turbine ?event_id ?status ?start ?end ?duration ?code ?message ?source_file ?source_line
+WHERE {
+# Query parameters / 查询参数
+  VALUES (?code) { (1050) }  # parameters
+  # Start from the code node and walk back to the events and their turbine (against the stored
+  # direction). The Status line of each event is returned as evidence; result: 10 rows for 1050,
+  # all Kelmarsh 6, Status lines 842 ... 873.
+  # 从代码节点出发，逆着存储方向找到事件及其风机。每个事件返回 Status 行号作为证据；1050 的结果为 10 行，
+  # 全部属于 Kelmarsh 6，Status 第 842 至 873 行。
+  ?c a km:EventCode ;
+     km:code ?code ;
+     skos:prefLabel ?message .
+  ?e km:hasCode ?c ;
+     dcterms:identifier ?event_id ;
+     km:status ?status ;
+     km:start ?start ;
+     km:end ?end ;
+     km:duration ?duration ;
+     prov:wasDerivedFrom ?row .
+  ?t km:hasEvent ?e ;
+     rdfs:label ?turbine .
+  ?row km:sourceFile ?source_file ;
+       km:sourceLine ?source_line .
+}
+ORDER BY ?turbine ?start
