@@ -1,5 +1,7 @@
 # Kelmarsh Wind Farm Knowledge Graph — web front end
 
+> In the combined repository [kelmarsh-wind-farm-kg-project](https://github.com/y2947392676/kelmarsh-wind-farm-kg-project) this app is the folder `Task1/web/` and already sits next to the course project `Task1/kelmarsh_kg/`, so no second clone is needed: run `pip install -r requirements.txt` and `python main.py` inside `Task1/web/`. See `Task1/README.md`.
+
 A web front end for the Task 1 knowledge graph of the course project
 [kelmarsh-wind-farm-kg](https://github.com/y2947392676/kelmarsh-wind-farm-kg)
 (SPbPU, Knowledge Engineering and Knowledge Management; author Wu Haoyang).

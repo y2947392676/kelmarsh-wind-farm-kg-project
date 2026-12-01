@@ -1,5 +1,7 @@
 # Kelmarsh Wind Farm Knowledge Graph — Task 1 (initial graph from structured data)
 
+> In the combined repository [kelmarsh-wind-farm-kg-project](https://github.com/y2947392676/kelmarsh-wind-farm-kg-project) this project is the folder `Task1/kelmarsh_kg/` and the web front end is `Task1/web/`. Run the commands below inside `Task1/kelmarsh_kg/`; see `Task1/README.md`.
+
 Author: Wu Haoyang. Course: Knowledge Engineering and Knowledge Management.
 
 The graph connects 2021 Stop/Warning alarms, their codes and the 10-minute SCADA readings of
