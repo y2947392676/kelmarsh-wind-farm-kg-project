@@ -14,6 +14,40 @@ an alarm. Every fact keeps the source file and line it came from.
 | Task 1: graph from structured data | approved 1 December; approved version = tag [`task1-final`](https://github.com/y2947392676/kelmarsh-wind-farm-kg-project/tree/task1-final) | [`Task1/`](Task1/README.md) |
 | Task 2: knowledge from text | in progress | will be added in `Task2/` |
 
+## Data: where it comes from and what is used
+
+**Source.** Kelmarsh wind farm data, version 4: Plumley, C., & Takeuchi, R. (2025), Zenodo,
+record [16807551](https://zenodo.org/records/16807551), DOI [10.5281/zenodo.16807551](https://doi.org/10.5281/zenodo.16807551),
+licence CC BY 4.0. These are real operating records of the Kelmarsh wind farm (6 Senvion MM92 turbines, UK),
+exported from Greenbyte.
+
+**Downloaded file.** `Kelmarsh_SCADA_2021_4456.zip` (467,454,435 bytes; MD5 of the downloaded file
+`4e0ef3d65f067fd3d8f3d30e79ab01ae`, to compare with the checksum on the Zenodo page). The zip holds a
+SCADA file and a status file for each of the 6 turbines for 2021.
+
+**Files used in Task 1** (4 of the 12 files in the zip):
+
+| File | Size | Content | What is taken |
+|---|---|---|---|
+| `Turbine_Data_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv` | 207 MB | 10-minute SCADA readings of Kelmarsh 1: 52,560 rows × 303 columns | 13 columns, on the 109 days on which a Stop/Warning alarm starts |
+| `Turbine_Data_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv` | 207 MB | same for Kelmarsh 6 | 13 columns, on 118 alarm days |
+| `Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv` | 1 MB | alarm and status log of Kelmarsh 1: 9,997 rows | the 311 Stop/Warning rows |
+| `Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv` | 1.3 MB | alarm and status log of Kelmarsh 6: 14,033 rows | the 236 Stop/Warning rows |
+
+- **13 SCADA columns:** wind speed, power, rotor speed, generator RPM, gearbox speed, gear oil temperature,
+  gear oil inlet temperature, gear oil inlet pressure, generator bearing front and rear temperature,
+  rotor bearing temperature, drive train acceleration, tower acceleration X.
+- **Status rows:** only `Stop` and `Warning` (547 alarms, 58 distinct codes). `Informational` and
+  `Communication` rows are counted in `output/build_log/rejected_records.csv` and not imported.
+- **Hand-made table:** [`Task1/kelmarsh_kg/data/manual_signal_component.csv`](Task1/kelmarsh_kg/data/manual_signal_component.csv)
+  (13 rows, written by the author) links the 13 columns to turbine components, with a justification per row.
+- **Not used in Task 1:** the other 4 turbines, the other 290 SCADA columns, and the record's signal-mapping and
+  static turbine files (the signal-mapping file is planned for Task 2).
+- The raw files are not stored in this repository. To rebuild the graph, download the zip and unzip it to
+  `Task1/kelmarsh_kg/raw_data/Kelmarsh_SCADA_2021_4456/`
+  (see [`Task1/kelmarsh_kg/README.md`](Task1/kelmarsh_kg/README.md) sections 1–2). The saved graph in the
+  repository is enough to run all queries.
+
 ## Repository layout
 
 | Path | Contents |
@@ -45,7 +79,7 @@ Rebuilding the graph from the source files needs the Kelmarsh data from Zenodo
 
 | Required material | File |
 |---|---|
-| Source data or access instructions | `Task1/kelmarsh_kg/README.md` section 1 (Zenodo record, download, files used); raw files are not redistributed |
+| Source data or access instructions | [Data](#data-where-it-comes-from-and-what-is-used) section above; `Task1/kelmarsh_kg/README.md` section 1; raw files are not redistributed |
 | Schema and identifiers | [`docs/schema.md`](docs/schema.md), `Task1/kelmarsh_kg/rdf/ontology.ttl`, report section 3 |
 | Code | `Task1/kelmarsh_kg/build.py`, `checks.py`, `queries.py`, `export_rdf.py`, `sparql_queries.py`, `validate_shacl.py` |
 | Saved graph or export | `Task1/kelmarsh_kg/output/nodes.csv.gz`, `edges.csv.gz`; RDF `output/rdf/kelmarsh_task1.nt.gz` (3,001,601 triples) |
