@@ -56,6 +56,65 @@ SCADA file and a status file for each of the 6 turbines for 2021.
 | [`Task1/kelmarsh_kg/`](Task1/kelmarsh_kg/README.md) | Task 1 code, saved graph, checks, queries and results, RDF version, tests, Task 1 report |
 | [`Task1/web/`](Task1/web/README.md) | Web front end: alarm investigation page, query forms, source-line drawer |
 
+## Which code is the knowledge graph and which is the web framework
+
+The knowledge graph is built, checked and queried entirely in `Task1/kelmarsh_kg/`. The web app in
+`Task1/web/` builds nothing: it loads the saved RDF export of that graph and shows it. Most of the web code
+is a reusable page framework taken from the author's earlier wind-farm demo (its simulated data are not
+used); a smaller part is written for this graph. The graph and its results do not depend on the web app:
+every Task 1 requirement can be checked with the command-line scripts alone.
+
+```
+Kelmarsh CSV files ──> Task1/kelmarsh_kg  (build, checks, queries, RDF export)  ──> output/rdf/kelmarsh_task1.nt.gz
+                                                                                         │ read only
+                       Task1/web  ──  graph-specific layer (SPARQL, API, pages)  <───────┘
+                                  └─  framework (server, theme, charts, 3D viewer, libraries)
+```
+
+**1. Knowledge graph code** (`Task1/kelmarsh_kg/`, the course work)
+
+| File | Role |
+|---|---|
+| `build.py` | Reads the source CSV files and builds nodes, edges and properties; handles missing values, duplicates and rejected records, with logs in `output/build_log/` |
+| `kg_common.py` | Shared identifiers, file paths, SCADA interval rule, saving and loading the graph |
+| `data/manual_signal_component.csv`, `data/dataset_meta.json` | Hand-made signal → component table (13 rows) and dataset assumptions |
+| `checks.py` | Integrity checks, rebuild test, 50-fact source sample (`output/checks/`) |
+| `queries.py` | Q1–Q3 on the graph (NetworkX), saved results in `output/results/` |
+| `kg_rdf.py`, `export_rdf.py` | RDF version of the graph (SOSA/SSN, PROV-O, SKOS) and round-trip check |
+| `rdf/ontology.ttl`, `rdf/shapes.ttl`, `rdf/queries/*.rq` | Schema, SHACL shapes, SPARQL queries |
+| `sparql_queries.py`, `validate_shacl.py` | Q1–Q3 in SPARQL compared with `queries.py`; SHACL validation |
+| `tests/test_rdf.py` | Tests of the graph and the RDF export |
+
+About 2,200 lines of Python plus about 490 lines of RDF and SPARQL. `tools/` only produces the report
+figures and PDFs; it is not part of the graph.
+
+**2. Web code written for this graph** (`Task1/web/`, reads the graph, changes nothing)
+
+| File | Role |
+|---|---|
+| `app/kelmarsh/store.py` | Loads `kelmarsh_task1.nt.gz` and `ontology.ttl` into an in-memory Oxigraph store; every data request is a SPARQL query, and Q1–Q3 run the course project's own `.rq` files |
+| `app/routers/kg_api.py` | The `/api/kg/...` JSON endpoints over `store.py` |
+| `app/static/js/page_*.js` | One script per page: alarm investigation, turbine, queries, structure, statistics, checks, overview |
+| `app/templates/*.html` except `base.html` | Page content and labels |
+| `tests/test_kg_web.py` | Tests of the API against the graph |
+
+About 2,950 lines.
+
+**3. Web framework** (`Task1/web/`, reusable, contains no graph knowledge)
+
+| File | Role |
+|---|---|
+| `main.py`, `app/paths.py`, `app/routers/pages.py`, `app/templates/base.html` | FastAPI server, routing, page shell (navigation, language switch, evidence drawer) |
+| `app/static/css/graphite-pro.css`, `kg.css`, `kg-ui.css` | Page theme |
+| `app/static/js/kg_app.js`, `kg_i18n.js` | Shared helpers (API calls, tables, ECharts chart setup, evidence drawer) and Chinese/English text |
+| `app/static/js/turbine3d_app.js`, `app/static/models/*.glb` | 3D turbine viewer from the earlier demo; it reports which part was clicked, and `page_turbine.js` maps that part to the graph's components |
+| `app/static/vendor/` | Third-party libraries: three.js, ECharts, Draco (not written by the author) |
+
+About 3,300 lines written by the author (1,330 of them the 3D viewer), plus the third-party libraries.
+
+To check the course work, read part 1. Part 2 shows how the same graph and the same query files are used
+in a browser. Part 3 can be replaced by any other front end without changing the graph or its results.
+
 ## Quick start
 
 No raw data, database or API key is needed: the saved graph is in the repository.
