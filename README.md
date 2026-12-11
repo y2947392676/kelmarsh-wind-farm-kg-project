@@ -105,7 +105,7 @@ About 2,950 lines.
 | File | Role |
 |---|---|
 | `main.py`, `app/paths.py`, `app/routers/pages.py`, `app/templates/base.html` | FastAPI server, routing, page shell (navigation, language switch, evidence drawer) |
-| `app/static/css/graphite-pro.css`, `kg.css`, `kg-ui.css` | Page theme |
+| `app/static/css/graphite-pro.css`, `kg.css`, `kg-ui.css`, `kg-glass.css` | Page theme (`kg-glass.css`: glass navigation layer and motion, loaded last) |
 | `app/static/js/kg_app.js`, `kg_i18n.js` | Shared helpers (API calls, tables, ECharts chart setup, evidence drawer) and Chinese/English text |
 | `app/static/js/turbine3d_app.js`, `app/static/models/*.glb` | 3D turbine viewer from the earlier demo; it reports which part was clicked, and `page_turbine.js` maps that part to the graph's components |
 | `app/static/vendor/` | Third-party libraries: three.js, ECharts, Draco (not written by the author) |
