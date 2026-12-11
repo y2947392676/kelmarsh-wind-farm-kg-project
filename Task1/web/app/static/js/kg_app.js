@@ -220,7 +220,8 @@
         return c;
     }
     const axis = { axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94A3B8" }, splitLine: { lineStyle: { color: "rgba(255,255,255,0.06)" } } };
-    const baseOption = () => ({ color: COLORS, textStyle: { color: "#CBD5E1" }, tooltip: { trigger: "axis", backgroundColor: "#0E1424", borderColor: "#334155", textStyle: { color: "#F8FAFC" } },
+    const baseOption = () => ({ color: COLORS, textStyle: { color: "#CBD5E1" }, tooltip: { trigger: "axis", backgroundColor: "rgba(28,32,42,0.72)", borderColor: "rgba(255,255,255,0.12)", textStyle: { color: "#F5F5F7" },
+        extraCssText: "backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 10px 30px rgba(0,0,0,0.45);" },
         legend: { textStyle: { color: "#CBD5E1" }, type: "scroll" }, grid: { left: 56, right: 24, top: 40, bottom: 40, containLabel: true } });
 
     /* Small multiples on one UTC time axis. rows: [{time: "YYYY-MM-DD hh:mm:ss", ...}] (10-minute
