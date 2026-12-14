@@ -78,6 +78,7 @@ The main navigation has three entries: **Alarm investigation 告警调查**, **T
 | Turbine 风机详情 | `/turbine/1`, `/turbine/6` | 3D model: click a part to see its real signals; alarm calendar; all alarm events; signals 60 min before and 30 min after the selected alarm |
 | Structure 图谱结构 | `/structure` | Schema (6 node types, 5 relationships), component–signal links from the manual table, stable identifiers |
 | Queries 查询 | `/queries` | Q1–Q3 with editable, searchable parameters, path diagram with real node ids, the SPARQL query that was run, charts, result tables; **SPARQL console** (`/queries#sparql`) for any SELECT query, with examples |
+| Q4 (Task 2) | `/queries#q4` | Q4 from the Task 2 query files `q4.rq` and `q4_components.rq`, switchable between the Task 1 graph alone and Task 1 + Task 2: codes and components named in the alarm messages, the conditions stated, unresolved names, the SPARQL that was run and the source row of each code |
 | Statistics 统计 | `/statistics` | Alarms per month, top alarm codes, observations and missing values per signal, records outside the scope |
 | Data checks 数据检查 | `/checks` | Integrity checks, rebuild and repeated import, SHACL validation of the RDF graph, the 50 sampled facts with the author's manual verdicts |
 | Task 2 evaluation Task 2 评估 | `/evaluation` | Held-out scores of the baseline and the LLM method with 95% bootstrap intervals, F1 per relation type, every scored error, the Q5 coverage funnel and the 8-channel what-if; read from the Task 2 result files, nothing recomputed |

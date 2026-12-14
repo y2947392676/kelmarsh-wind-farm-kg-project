@@ -136,6 +136,14 @@ def query_q3(event_id: str | None = Query(None, pattern=r"^event:Kelmarsh_\d+:L\
                  before_min=before_min, after_min=after_min)
 
 
+# GET /api/kg/query/q4?graph=task1|task2 : Q4 (Task 2 query files q4.rq and q4_components.rq) on the
+# Task 1 graph alone or on Task 1 + Task 2, so the page can show the answer before and after Task 2.
+# GET /api/kg/query/q4?graph=task1|task2：在 Task 1 图谱或 Task 1 + Task 2 上运行 Q4，页面据此展示前后对比。
+@router.get("/query/q4")
+def query_q4(graph: str = Query("task2", pattern=r"^task[12]$")):
+    return _call(store.query_q4, graph)
+
+
 # GET /api/kg/task2/event?event_id= : what Task 2 (knowledge extracted from text) adds to one alarm.
 # {"available": false} when Task2/out/rdf/kelmarsh_task2.nt is not there; Task 1 answers never change.
 # GET /api/kg/task2/event?event_id=：Task 2（从文本抽取的知识）为一条告警增加的内容。

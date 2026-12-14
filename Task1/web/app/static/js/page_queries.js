@@ -226,6 +226,8 @@ ORDER BY ?month ?turbine` },
             hint = r.note || "";
             document.getElementById("q2Hint").textContent = hint;
             params = { code: r.code };
+        } else if (name === "q4") {
+            params = { graph: q4Graph };
         } else {
             if (!q3Event) { note.textContent = T("q.pickEvent"); return; }
             params = { event_id: q3Event.event_id, turbine: q3Event.turbine, event_start: q3Event.start,
@@ -246,6 +248,17 @@ ORDER BY ?month ?turbine` },
         }
         render();
     }
+
+    /* Q4: switch between the Task 1 graph alone and Task 1 + Task 2; each switch reruns the query.
+       Q4：在“只看 Task 1”和“Task 1 + Task 2”之间切换，每次切换都重新运行查询。 */
+    let q4Graph = "task2";
+    document.getElementById("q4Graph").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-graph]");
+        if (!b) return;
+        q4Graph = b.dataset.graph;
+        document.querySelectorAll("#q4Graph [data-graph]").forEach((x) => x.classList.toggle("is-active", x === b));
+        run("q4");
+    });
 
     /* Q2 result row -> open that alarm in Q3 / 从 Q2 的结果行打开对应的 Q3 告警。 */
     function openInQ3(row) {
@@ -338,6 +351,40 @@ ORDER BY ?month ?turbine` },
             tableEl.classList.remove("kg-clickable");
         }
 
+        if (r.query === "q4") {
+            const st = r.stats, after = r.params.graph === "task2";
+            document.getElementById("queryNote").textContent = after
+                ? tf("q.q4NoteAfter", { a: st.with_component, n: st.codes, c: st.components, k: st.with_condition, z: st.without_component, u: st.unresolved.length })
+                : tf("q.q4NoteBefore", { n: st.codes });
+            const first = r.rows.find((x) => x.components) || r.rows[0] || {};
+            pathDiagram(diagram, [
+                { type: "Event", id: "event:…", count: `${fmt(r.rows.reduce((s, x) => s + x.events_kelmarsh_1 + x.events_kelmarsh_6, 0))}` },
+                { type: "EventCode", id: first.code !== undefined ? `code:${first.code}` : "–", count: `${st.codes}` },
+                { type: "Mention", id: after ? T("q.q4Mention") : "–", count: "" },
+                { type: "Component / Condition", id: after && first.components ? first.components.split(";")[0].trim() : "–", count: after ? `${st.components}` : "0" },
+            ], [{ from: 0, to: 1, rel: "HAS_CODE" }, { from: 1, to: 2, rel: "HAS_MENTION" }, { from: 2, to: 3, rel: "REFERS_TO" }], 1);
+            const kpi = (label, v) => `<div class="kg-kpi"><span>${T(label)}</span><strong>${v}</strong></div>`;
+            extra.innerHTML = `<div class="kg-kpis" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+                ${kpi("q.q4kCodes", `${st.with_component} / ${st.codes}`)}${kpi("q.q4kComps", st.components)}
+                ${kpi("q.q4kConds", `${st.with_condition} / ${st.codes}`)}${kpi("q.q4kUnres", st.unresolved.length ? esc(st.unresolved.join(", ")) : "0")}</div>
+                <h4>${T("q.q4ByComp")}</h4><div id="q4comp"></div><h4>${T("q.q4ByCode")}</h4>`;
+            const ids = (s) => (s ? s.split(";").map((x) => `<code>${esc(x.trim().replace(/^(component|condition):/, ""))}</code>`).join(" ") : `<span class="kg-muted">–</span>`);
+            table(document.getElementById("q4comp"), [
+                { labelText: T("q.component"), render: (x) => `<code>${esc(x.component.replace("component:", ""))}</code> <span class="kg-muted kg-small">${esc(x.name)}</span>` },
+                { labelText: T("q.q4Codes"), num: true, render: (x) => fmt(x.codes) },
+                { labelText: T("q.code"), render: (x) => esc(x.code_list) },
+                { labelText: T("q.q4Conditions"), render: (x) => ids(x.conditions) },
+                { labelText: T("q.q4Events"), num: true, render: (x) => fmt(x.events) }], r.components, { empty: "q.q4None" });
+            table(tableEl, [
+                { key: "code", labelText: "code" }, { key: "message", labelText: "message" },
+                { labelText: "components", render: (x) => ids(x.components) },
+                { labelText: "conditions", render: (x) => ids(x.conditions) },
+                { labelText: "unresolved", render: (x) => (x.unresolved ? esc(x.unresolved) : "") },
+                { labelText: "Kelmarsh 1", num: true, render: (x) => fmt(x.events_kelmarsh_1) },
+                { labelText: "Kelmarsh 6", num: true, render: (x) => fmt(x.events_kelmarsh_6) },
+                { labelText: T("q.evidence"), render: (x) => sourceButton(x.source_file, x.source_line, "Code|Message") }], r.rows, { limit: 100 });
+        }
+
         if (r.query === "q3") {
             const m = [null, r.event_id];
             const sigCols = r.columns.filter((c) => c !== "time" && c !== "scada_source_line");
@@ -371,5 +418,5 @@ ORDER BY ?month ?turbine` },
     await fillQ1Days();
     L.onChange(() => { fillQ1Components(); fillQ2Codes(); fillQ1Days(); if (!document.querySelector('[data-pane="q3"]').hidden) renderQ3Events(); render(); });
     const start = (location.hash || "#q1").slice(1);
-    showTab(/^(q[123]|sparql)$/.test(start) ? start : "q1");
+    showTab(/^(q[1234]|sparql)$/.test(start) ? start : "q1");
 })();

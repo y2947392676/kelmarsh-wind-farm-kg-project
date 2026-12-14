@@ -314,3 +314,22 @@ def test_task2_evaluation_matches_the_report(client):
     assert [f["codes"] for f in r["funnel"]] == [58, 44, 21, 7, 6]
     assert r["channels"][0]["total_events"] == 15
     assert r["channels"][-1]["total_events"] == 159
+
+
+@task2
+def test_q4_before_and_after_task2(client):
+    """Q4 runs the Task 2 files q4.rq and q4_components.rq: on the Task 1 graph alone no code is linked
+    to a part; with Task 2 the numbers are those of the report (Section 9) and of 06_queries.py, with
+    one row per code (the union of the two graphs must not repeat rows).
+    Q4 运行 Task 2 的 q4.rq 和 q4_components.rq：只用 Task 1 时没有代码关联到部件；加上 Task 2 后数字与报告
+    第 9 节和 06_queries.py 相同，每个代码一行（两个图的并集不得产生重复行）。"""
+    before = client.get("/api/kg/query/q4", params={"graph": "task1"}).json()
+    assert before["stats"]["codes"] == 58 and before["stats"]["with_component"] == 0 and before["components"] == []
+    after = client.get("/api/kg/query/q4", params={"graph": "task2"}).json()
+    st = after["stats"]
+    assert (st["codes"], st["with_component"], st["with_condition"], st["components"], st["without_component"]) == (58, 44, 45, 30, 14)
+    assert len({r["code"] for r in after["rows"]}) == len(after["rows"]) == 58
+    assert after["sparql_files"] == ["Task2/rdf/queries/q4.rq", "Task2/rdf/queries/q4_components.rq"]
+    l842 = next(r for r in after["rows"] if r["code"] == 1050)
+    assert "component:drivetrain" in l842["components"] and "condition:oscillation" in l842["conditions"]
+    assert client.get("/api/kg/query/q4", params={"graph": "x"}).status_code == 422

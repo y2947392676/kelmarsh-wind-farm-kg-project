@@ -14,6 +14,7 @@
     <button class="kg-tab" data-tab="q1" data-i18n="q.tab1"></button>
     <button class="kg-tab" data-tab="q2" data-i18n="q.tab2"></button>
     <button class="kg-tab" data-tab="q3" data-i18n="q.tab3"></button>
+    <button class="kg-tab" data-tab="q4" data-i18n="q.tabQ4"></button>
     <button class="kg-tab" data-tab="sparql" data-i18n="q.tab4"></button>
 </div>
 
@@ -56,6 +57,18 @@
     <div id="q3Events" class="kg-clickable"></div>
 </section>
 
+<!-- Q4 (Task 2): the same two query files on the Task 1 graph alone or on Task 1 + Task 2 /
+     Q4（Task 2）：同样两个查询文件，只在 Task 1 图谱上运行，或在 Task 1 + Task 2 上运行。 -->
+<section class="kg-panel" data-pane="q4" hidden>
+    <p class="kg-why" data-i18n="q.whyQ4"></p>
+    <form class="kg-form" data-query="q4" autocomplete="off">
+        <div class="kg-tabs" role="tablist" id="q4Graph">
+            <button type="button" class="kg-tab" data-graph="task1" data-i18n="q.q4Task1"></button>
+            <button type="button" class="kg-tab is-active" data-graph="task2" data-i18n="q.q4Task2"></button>
+        </div>
+    </form>
+</section>
+
 <!-- SPARQL console: any SELECT query over the RDF graph / SPARQL 控制台支持对 RDF 图执行 SELECT 查询。 -->
 <section class="kg-panel" data-pane="sparql" hidden>
     <p class="kg-why" data-i18n="q.why4"></p>
@@ -88,4 +101,4 @@
     <div id="resultTable"></div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/static/js/page_queries.js?v=5"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/page_queries.js?v=6"></script>{% endblock %}

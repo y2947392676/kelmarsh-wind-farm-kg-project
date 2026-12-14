@@ -1057,3 +1057,49 @@ def task2_evaluation() -> dict:
     return {"available": True, "title": scores.get("title"), "methods": scores["methods"],
             "errors": errors, "funnel": funnel, "channels": channels,
             "files": {k: rel(p) for k, p in paths.items() if p.exists()}}
+
+
+# ---------------------------------------------------------------- Q4 (Task 2) on the query page
+# 查询页上的 Q4（Task 2）
+# Q4: which turbine parts and abnormal conditions do the alarm messages name? The page runs the two
+# Task 2 query files as they are (q4.rq by code, q4_components.rq by component), either on the Task 1
+# graph alone (the default graph) or on Task 1 + Task 2 (default graph and the Task 2 named graph
+# together), so the same query shows the answer before and after Task 2. Same files and same result
+# as Task2/build/06_queries.py (out/results/q4_codes.csv, q4_components.csv).
+# Q4：告警原文提到了哪些部件和异常状态？页面原样运行两个 Task 2 查询文件（q4.rq 按代码、q4_components.rq
+# 按部件），可以只在 Task 1 图谱（默认图）上运行，也可以在 Task 1 + Task 2（默认图加 Task 2 命名图）上运行，
+# 同一个查询给出 Task 2 前后的答案。所用文件和结果与 Task2/build/06_queries.py 相同。
+def query_q4(graph: str = "task2") -> dict:
+    """Q4 by code and by component, on 'task1' (Task 1 only) or 'task2' (Task 1 + Task 2). / 在 Task 1 或 Task 1+Task 2 上运行 Q4。"""
+    if graph not in ("task1", "task2"):
+        raise ValueError("graph must be task1 or task2")
+    if not task2_available():
+        return {"available": False, "query": "q4"}
+    run = sparql_union if graph == "task2" else sparql
+    q_codes, q_comp = _task2_query("q4"), _task2_query("q4_components")
+    # In union mode a triple stored in both graphs (the code's own triples) yields the same solution
+    # more than once; the rows are identical, so keep the first of each (order of the query kept).
+    # 并集模式下两个图中都有的三元组（代码本身的三元组）会让同一解重复出现；这些行完全相同，只保留第一行。
+    def distinct(rows):
+        seen, out = set(), []
+        for r in rows:
+            key = tuple(sorted(r.items()))
+            if key not in seen:
+                seen.add(key)
+                out.append(r)
+        return out
+    codes = distinct(run(q_codes))
+    comps = distinct(run(q_comp))
+    for r in codes:
+        for k in ("events_kelmarsh_1", "events_kelmarsh_6"):
+            r[k] = int(r[k]) if r.get(k) is not None else 0
+    unresolved = sorted({u.strip() for r in codes if r.get("unresolved") for u in r["unresolved"].split(";")})
+    stats = {"codes": len(codes),
+             "with_component": sum(1 for r in codes if r.get("components")),
+             "with_condition": sum(1 for r in codes if r.get("conditions")),
+             "components": len(comps),
+             "unresolved": unresolved}
+    stats["without_component"] = stats["codes"] - stats["with_component"]
+    return {"available": True, "query": "q4", "params": {"graph": graph}, "rows": codes, "components": comps,
+            "count": len(codes), "stats": stats, "sparql": q_codes + "\n\n" + q_comp,
+            "sparql_files": ["Task2/rdf/queries/q4.rq", "Task2/rdf/queries/q4_components.rq"]}
