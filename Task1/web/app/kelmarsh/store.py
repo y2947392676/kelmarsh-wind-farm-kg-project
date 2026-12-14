@@ -1013,3 +1013,47 @@ def text_knowledge(event_id: str) -> dict:
             "mentions": mentions, "relations": relations, "parents": parents, "signals": signal_rows,
             "graph": {"nodes": list(nodes.values()), "edges": edges},
             "sparql": q5_text, "sparql_files": ["Task2/rdf/queries/q5_signals.rq"], "task2": dict(_loaded_task2)}
+
+
+# ---------------------------------------------------------------- Task 2 evaluation page
+# Task 2 评估页
+# The evaluation page only reads result files that the Task 2 scripts have written; nothing is
+# recomputed here and the graph is not queried, so the page shows exactly the numbers of the report.
+#   Task2/eval/results/scores.json, errors.csv   (build/04_score.py)
+#   Task2/out/results/coverage_events.csv, coverage_channels.csv   (build/07_coverage.py)
+# 评估页只读取 Task 2 脚本已写好的结果文件，这里不重新计算、也不查询图谱，所以页面上的数字与报告完全一致。
+EVAL_FILES = {"scores": ("eval", "results", "scores.json"), "errors": ("eval", "results", "errors.csv"),
+              "coverage_events": ("out", "results", "coverage_events.csv"),
+              "coverage_channels": ("out", "results", "coverage_channels.csv")}
+
+
+def task2_evaluation() -> dict:
+    """Scores, errors and Q5 coverage of Task 2, read from its result files. / 从 Task 2 结果文件读取评分、错误和 Q5 覆盖率。"""
+    paths = {k: TASK2_DIR.joinpath(*p) for k, p in EVAL_FILES.items()}
+    if not paths["scores"].exists():
+        return {"available": False, "task2_dir": str(TASK2_DIR)}
+    scores = json.loads(paths["scores"].read_text(encoding="utf-8"))
+    errors = _read_csv(paths["errors"])
+    for e in errors:
+        try:
+            e["item"] = json.loads(e["item"])
+        except (ValueError, KeyError):
+            pass
+
+    # coverage funnel: each event counted once at every step (the flags written by 07_coverage.py)
+    # 覆盖漏斗：每个事件在每一步只计一次（07_coverage.py 写出的标记）
+    ev = _read_csv(paths["coverage_events"])
+    funnel = []
+    if ev:
+        steps = [("all", None), ("names_component", "names_component"), ("linked_signal", "linked_signal"),
+                 ("signal_loaded", "signal_loaded"), ("reading_in_window", "reading_in_window")]
+        for key, flag in steps:
+            rows = [r for r in ev if flag is None or r[flag] == "True"]
+            funnel.append({"step": key, "events": len(rows), "codes": len({r["code"] for r in rows})})
+    channels = [{**r, "step": int(r["step"]), "new_events": int(r["new_events"]),
+                 "total_events": int(r["total_events"])} for r in _read_csv(paths["coverage_channels"])]
+
+    rel = lambda p: p.relative_to(TASK2_DIR.parent).as_posix() if p.is_relative_to(TASK2_DIR.parent) else str(p)
+    return {"available": True, "title": scores.get("title"), "methods": scores["methods"],
+            "errors": errors, "funnel": funnel, "channels": channels,
+            "files": {k: rel(p) for k, p in paths.items() if p.exists()}}

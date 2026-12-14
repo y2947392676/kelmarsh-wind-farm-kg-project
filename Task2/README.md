@@ -171,5 +171,6 @@ Requirements: Python 3.11+, `openpyxl` (labelling sheet), plus the Task 1 requir
 
 `Task1/web` loads `out/rdf/kelmarsh_task2.nt` next to the Task 1 graph (in a separate named graph, so the
 Task 1 answers stay as submitted) and shows the Task 2 path of an alarm in the tab *Related signals (Q5)* of
-the alarm investigation page. See the section "Task 2 in the web app" of the main README. The web view is
+the alarm investigation page. The page `/evaluation` draws the scores, errors and coverage from
+`eval/results/` and `out/results/`. See the section "Task 2 in the web app" of the main README. The web view is
 not used for scoring; all results come from the scripts above.

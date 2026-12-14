@@ -80,6 +80,7 @@ The main navigation has three entries: **Alarm investigation 告警调查**, **T
 | Queries 查询 | `/queries` | Q1–Q3 with editable, searchable parameters, path diagram with real node ids, the SPARQL query that was run, charts, result tables; **SPARQL console** (`/queries#sparql`) for any SELECT query, with examples |
 | Statistics 统计 | `/statistics` | Alarms per month, top alarm codes, observations and missing values per signal, records outside the scope |
 | Data checks 数据检查 | `/checks` | Integrity checks, rebuild and repeated import, SHACL validation of the RDF graph, the 50 sampled facts with the author's manual verdicts |
+| Task 2 evaluation Task 2 评估 | `/evaluation` | Held-out scores of the baseline and the LLM method with 95% bootstrap intervals, F1 per relation type, every scored error, the Q5 coverage funnel and the 8-channel what-if; read from the Task 2 result files, nothing recomputed |
 
 **Searching in the queries.** Q1 suggests only the loaded alarm days of the chosen turbine
 (with their alarm counts) and finds a component by English or Chinese words (`gear`, `发电机`).

@@ -18,7 +18,7 @@ def client():
     return TestClient(app)
 
 
-@pytest.mark.parametrize("path", ["/", "/method", "/turbine/1", "/turbine/6", "/structure", "/queries", "/statistics", "/checks"])
+@pytest.mark.parametrize("path", ["/", "/method", "/turbine/1", "/turbine/6", "/structure", "/queries", "/statistics", "/checks", "/evaluation"])
 def test_pages_load(client, path):
     r = client.get(path)
     assert r.status_code == 200
@@ -294,3 +294,23 @@ def test_task2_event_path(client):
     assert {"task1", "text"} <= layers
     assert r["sparql_files"] == ["Task2/rdf/queries/q5_signals.rq"]
     assert client.get("/api/kg/task2/event", params={"event_id": "bad"}).status_code == 422
+
+
+@task2
+def test_task2_evaluation_matches_the_report(client):
+    """The evaluation page reads the Task 2 result files; its numbers are those of the report
+    (Table 4 and Table 9). / 评估页读取 Task 2 结果文件，数字与报告表 4、表 9 相同。"""
+    assert "/evaluation" in client.get("/checks").text
+    assert client.get("/evaluation").status_code == 200
+    r = client.get("/api/kg/task2/evaluation").json()
+    assert r["available"]
+    b, l = r["methods"]["baseline"], r["methods"]["llm"]
+    assert (b["relations"]["all"]["f1"], l["relations"]["all"]["f1"]) == (0.917, 0.995)
+    assert (b["entities"]["all"]["f1"], l["entities"]["all"]["f1"]) == (0.952, 0.988)
+    assert (b["matching"]["correct"], b["matching"]["checked"], l["matching"]["correct"]) == (44, 47, 53)
+    assert sum(e["method"] == "baseline" for e in r["errors"]) == 28
+    assert sum(e["method"] == "llm" for e in r["errors"]) == 3
+    assert [f["events"] for f in r["funnel"]] == [547, 395, 162, 16, 15]
+    assert [f["codes"] for f in r["funnel"]] == [58, 44, 21, 7, 6]
+    assert r["channels"][0]["total_events"] == 15
+    assert r["channels"][-1]["total_events"] == 159

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{# Task 2 evaluation: held-out scores, errors and Q5 coverage, read from the Task 2 result files.
+   Task 2 评估：留出样本评分、错误和 Q5 覆盖率，读自 Task 2 的结果文件。 #}
+{% block content %}
+<section class="kg-hero">
+    <p class="kg-eyebrow" data-i18n="ev.eyebrow"></p>
+    <h1 data-i18n="ev.title"></h1>
+    <p data-i18n="ev.lead"></p>
+    <p class="kg-note" data-i18n="ev.reference" style="margin-top: 8px;"></p>
+</section>
+
+<div id="evMissing" hidden><p class="kg-muted" data-i18n="ev.missing"></p></div>
+
+<div id="evBody">
+<section class="kg-kpis" id="evKpis" style="grid-template-columns: repeat(4, minmax(0, 1fr));"></section>
+
+<section class="kg-section kg-panel">
+    <h3 data-i18n="ev.scores"></h3>
+    <p class="kg-panel-sub" data-i18n="ev.scoresSub"></p>
+    <div id="scoreTable"></div>
+</section>
+
+<section class="kg-grid kg-grid-2 kg-section">
+    <div class="kg-panel"><h3 data-i18n="ev.byRelation"></h3><p class="kg-panel-sub" data-i18n="ev.byRelationSub"></p><div class="kg-chart" id="relChart"></div></div>
+    <div class="kg-panel"><h3 data-i18n="ev.errorTypes"></h3><p class="kg-panel-sub" data-i18n="ev.errorTypesSub"></p><div class="kg-chart" id="errChart"></div></div>
+</section>
+
+<section class="kg-section kg-panel">
+    <h3 data-i18n="ev.errors"></h3>
+    <div class="kg-tabs" role="tablist" id="errTabs">
+        <button type="button" class="kg-tab is-active" data-method="baseline" data-i18n="ev.baseline"></button>
+        <button type="button" class="kg-tab" data-method="llm" data-i18n="ev.llm"></button>
+    </div>
+    <div id="errTable"></div>
+</section>
+
+<section class="kg-grid kg-grid-2 kg-section">
+    <div class="kg-panel"><h3 data-i18n="ev.funnel"></h3><p class="kg-panel-sub" data-i18n="ev.funnelSub"></p><div class="kg-chart" id="funnelChart"></div></div>
+    <div class="kg-panel"><h3 data-i18n="ev.channels"></h3><p class="kg-panel-sub" data-i18n="ev.channelsSub"></p><div class="kg-chart" id="channelChart"></div></div>
+</section>
+
+<section class="kg-section kg-panel">
+    <h3 data-i18n="ev.channelTable"></h3>
+    <div id="channelTable"></div>
+</section>
+
+<section class="kg-section">
+    <p class="kg-muted kg-small"><span data-i18n="ev.files"></span> <span id="evFiles" class="kg-mono"></span></p>
+</section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/page_evaluation.js?v=2"></script>{% endblock %}

@@ -17,7 +17,8 @@ templates = Jinja2Templates(directory=str(TEMPLATE_DIR))
 # three entries in the main navigation; each page belongs to one of them
 # 主导航有三个入口，每个页面归入其中一个入口。
 GROUP = {"investigate": "investigate", "turbine": "turbines",
-         "overview": "method", "structure": "method", "queries": "method", "statistics": "method", "checks": "method"}
+         "overview": "method", "structure": "method", "queries": "method", "statistics": "method", "checks": "method",
+         "evaluation": "method"}
 
 
 def _page(request: Request, name: str, active: str, **context):
@@ -67,3 +68,9 @@ def statistics_page(request: Request):
 @router.get("/checks", response_class=HTMLResponse)
 def checks_page(request: Request):
     return _page(request, "checks.html", "checks")
+
+
+@router.get("/evaluation", response_class=HTMLResponse)
+def evaluation_page(request: Request):
+    """Task 2 evaluation: held-out scores, errors and Q5 coverage. / Task 2 评估：留出样本评分、错误和 Q5 覆盖率。"""
+    return _page(request, "evaluation.html", "evaluation")

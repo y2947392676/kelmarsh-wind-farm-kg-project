@@ -107,8 +107,8 @@ About 1,850 lines of Python, RDF and SPARQL.
 | File | Role |
 |---|---|
 | `app/kelmarsh/store.py` | Loads `kelmarsh_task1.nt.gz` and `ontology.ttl` into an in-memory Oxigraph store; every data request is a SPARQL query, and Q1–Q3 run the course project's own `.rq` files. Loads `Task2/out/rdf/kelmarsh_task2.nt`, when present, into a separate named graph (see below) |
-| `app/routers/kg_api.py` | The `/api/kg/...` JSON endpoints over `store.py` (Task 2: `/api/kg/task2/event`) |
-| `app/static/js/page_*.js` | One script per page: alarm investigation, turbine, queries, structure, statistics, checks, overview |
+| `app/routers/kg_api.py` | The `/api/kg/...` JSON endpoints over `store.py` (Task 2: `/api/kg/task2/event`, `/api/kg/task2/evaluation`) |
+| `app/static/js/page_*.js` | One script per page: alarm investigation, turbine, queries, structure, statistics, checks, overview, Task 2 evaluation |
 | `app/templates/*.html` except `base.html` | Page content and labels |
 | `tests/test_kg_web.py` | Tests of the API against the graph |
 
@@ -141,6 +141,9 @@ answers are produced by the scripts in `Task2/` and saved in `Task2/out/` and `T
   component catalogue), the message with the extracted spans marked, every mention with its matching result
   (resolved or left unresolved), the relations stated in the message, and the related signals, which one
   click adds to the trend charts. Each item keeps its source line and extraction method.
+- **Evaluation page.** `/evaluation` (Method & validation → Task 2 evaluation) draws the held-out scores,
+  F1 per relation type, every scored error, the Q5 coverage funnel (547 → 15) and the 8-channel what-if
+  (15 → 159). It only reads the files written by `Task2/build/04_score.py` and `07_coverage.py`.
 - **Before and after.** A switch shows the same alarm with the Task 1 graph only (the code has no path to any
   component or signal) and with Task 1 + Task 2.
 - **Task 1 answers do not change.** The Task 2 file is loaded into its own named graph. Task 1 pages and

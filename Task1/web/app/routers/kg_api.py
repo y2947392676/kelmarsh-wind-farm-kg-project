@@ -145,6 +145,15 @@ def task2_event(event_id: str = Query(..., pattern=r"^event:Kelmarsh_\d+:L\d+$")
     return _call(store.text_knowledge, event_id)
 
 
+# GET /api/kg/task2/evaluation : the Task 2 scores, errors and Q5 coverage, read from the result files
+# of the Task 2 scripts (04_score.py, 07_coverage.py); nothing is recomputed. {"available": false}
+# when Task2/eval/results/scores.json is not there.
+# GET /api/kg/task2/evaluation：Task 2 的评分、错误和 Q5 覆盖率，读自 Task 2 脚本的结果文件，不重新计算。
+@router.get("/task2/evaluation")
+def task2_evaluation():
+    return _call(store.task2_evaluation)
+
+
 # GET /api/kg/evidence?file=&line= : the evidence drawer. The file name is checked again in
 # store._allowed_source (only Kelmarsh source files and the manual table).
 # GET /api/kg/evidence?file=&line=：原文抽屉。文件名会在 store._allowed_source 中再次检查
