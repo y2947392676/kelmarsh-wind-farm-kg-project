@@ -46,7 +46,9 @@
             ? `<a href="https://github.com/y2947392676/kelmarsh-wind-farm-kg/commit/${esc(s.kg_commit)}" target="_blank" rel="noopener">${esc(s.kg_commit_short)}</a>${s.kg_dirty ? ` ${T("ver.dirty")}` : ""}`
             : T("ver.noGit");
         const hash = s.export_sha256 ? `<span title="${esc(s.export_file)} · SHA-256 ${esc(s.export_sha256)}">${esc(s.export_sha256.slice(0, 12))}…</span>` : "–";
-        el.innerHTML = `${T("ver.graph")} kelmarsh-wind-farm-kg @ ${commit} · ${T("ver.export")} ${hash}`;
+        /* Task 2 file, when loaded (store._load_task2) / 已载入时显示 Task 2 文件 */
+        const t2 = s.task2 ? ` · Task 2 <span title="${esc(s.task2.export_file)} · SHA-256 ${esc(s.task2.export_sha256)}">${esc(s.task2.export_sha256.slice(0, 12))}…</span>` : "";
+        el.innerHTML = `${T("ver.graph")} kelmarsh-wind-farm-kg @ ${commit} · ${T("ver.export")} ${hash}${t2}`;
     }
     async function waitForGraph() {
         for (;;) {

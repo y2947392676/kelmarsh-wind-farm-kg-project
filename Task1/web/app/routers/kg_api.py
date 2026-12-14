@@ -136,6 +136,15 @@ def query_q3(event_id: str | None = Query(None, pattern=r"^event:Kelmarsh_\d+:L\
                  before_min=before_min, after_min=after_min)
 
 
+# GET /api/kg/task2/event?event_id= : what Task 2 (knowledge extracted from text) adds to one alarm.
+# {"available": false} when Task2/out/rdf/kelmarsh_task2.nt is not there; Task 1 answers never change.
+# GET /api/kg/task2/event?event_id=：Task 2（从文本抽取的知识）为一条告警增加的内容。
+# 没有 Task2/out/rdf/kelmarsh_task2.nt 时返回 {"available": false}；Task 1 的答案不受影响。
+@router.get("/task2/event")
+def task2_event(event_id: str = Query(..., pattern=r"^event:Kelmarsh_\d+:L\d+$")):
+    return _call(store.text_knowledge, event_id)
+
+
 # GET /api/kg/evidence?file=&line= : the evidence drawer. The file name is checked again in
 # store._allowed_source (only Kelmarsh source files and the manual table).
 # GET /api/kg/evidence?file=&line=：原文抽屉。文件名会在 store._allowed_source 中再次检查

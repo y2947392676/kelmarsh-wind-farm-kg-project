@@ -125,7 +125,9 @@ def rdf_store():
                 # page can show the exact file behind every answer (see provenance()).
                 # 在载入前按内容记录要载入的导出文件，页面据此显示每个答案背后的确切文件（见 provenance()）。
                 _loaded_export.update(_file_sha256(kg_rdf.NT_EXPORT))
-                _store = kg_rdf.open_store()
+                store = kg_rdf.open_store()
+                _load_task2(store)
+                _store = store
     return _store
 
 
@@ -173,7 +175,7 @@ def _kg_commit() -> dict:
 
 def provenance() -> dict:
     """Commit of the kelmarsh_kg clone and SHA-256 of the loaded RDF export (empty until loaded). / 课程仓库提交号与已载入 RDF 导出文件的 SHA-256（载入前为空）。"""
-    return {**_kg_commit(), **_loaded_export}
+    return {**_kg_commit(), **_loaded_export, "task2": dict(_loaded_task2) or None}
 
 
 def sparql(query: str) -> list[dict]:
@@ -835,3 +837,179 @@ def source_line(file_name: str, line: int) -> dict:
     values = next(csv.reader([text]))
     return {"file": file_name, "line": line, "header_line": header_line, "header": header,
             "values": values, "raw": text[:400]}
+
+
+# ---------------------------------------------------------------- Task 2: knowledge from text
+# Task 2：从文本抽取的知识
+#
+# Task 2 (folder Task2/ of the combined repository) writes the facts it extracts from the alarm
+# messages and signal names to Task2/out/rdf/kelmarsh_task2.nt. When that file exists it is loaded
+# into the SAME store, but into its own named graph (TASK2_GRAPH). Two consequences:
+#   - every Task 1 query keeps reading the default graph only, so the Task 1 pages and Q1-Q3 give
+#     exactly the answers that were submitted for Task 1;
+#   - the Task 2 queries below run over the union of both graphs (use_default_graph_as_union), so
+#     they can walk from a Task 1 alarm to the components named in its message.
+# Without the file the web app behaves as before (task2_available() is False).
+# Task 2 把从告警原文和信号名中抽取的事实写入 Task2/out/rdf/kelmarsh_task2.nt。文件存在时载入同一个存储，
+# 但放在单独的命名图（TASK2_GRAPH）中：Task 1 的查询仍只读默认图，Task 1 页面和 Q1-Q3 的答案与提交时完全相同；
+# 下面的 Task 2 查询在两个图的并集上运行，因此能从 Task 1 的告警走到其原文提到的部件。没有该文件时网页与之前一样。
+TASK2_GRAPH = "urn:kelmarsh:task2"
+_loaded_task2: dict = {}
+
+
+def _find_task2_dir() -> Path:
+    if os.environ.get("KELMARSH_TASK2_DIR"):
+        return Path(os.environ["KELMARSH_TASK2_DIR"])
+    return KG_DIR.parent.parent / "Task2"          # <repo>/Task1/kelmarsh_kg -> <repo>/Task2
+
+
+TASK2_DIR = _find_task2_dir().resolve()
+TASK2_NT = TASK2_DIR / "out" / "rdf" / "kelmarsh_task2.nt"
+TASK2_ONTOLOGY = TASK2_DIR / "rdf" / "ontology_task2.ttl"
+TASK2_QUERIES = TASK2_DIR / "rdf" / "queries"
+
+
+def _load_task2(store) -> None:
+    """Load the Task 2 facts and ontology into the named graph TASK2_GRAPH (if the file exists). / 如有 Task 2 文件，载入命名图。"""
+    if not TASK2_NT.exists():
+        return
+    import pyoxigraph as ox
+    g = ox.NamedNode(TASK2_GRAPH)
+    info = _file_sha256(TASK2_NT)
+    store.bulk_load(path=str(TASK2_NT), format=ox.RdfFormat.N_TRIPLES, to_graph=g)
+    if TASK2_ONTOLOGY.exists():
+        store.bulk_load(path=str(TASK2_ONTOLOGY), format=ox.RdfFormat.TURTLE, to_graph=g)
+    info["export_file"] = TASK2_NT.relative_to(TASK2_DIR.parent).as_posix() if TASK2_NT.is_relative_to(TASK2_DIR.parent) else str(TASK2_NT)
+    info["triples"] = sum(1 for _ in store.quads_for_pattern(None, None, None, g))
+    _loaded_task2.update(info)
+
+
+def task2_available() -> bool:
+    rdf_store()
+    return bool(_loaded_task2)
+
+
+def sparql_union(query: str) -> list[dict]:
+    """SELECT over Task 1 + Task 2 (default graph and the Task 2 named graph together). / 在 Task 1 与 Task 2 的并集上执行 SELECT。"""
+    kg_rdf, _ = rdf_modules()
+    if "PREFIX" not in query:
+        query = kg_rdf.SPARQL_PREFIXES + query
+    res = rdf_store().query(query, use_default_graph_as_union=True)
+    names = [v.value for v in res.variables]
+    return [{n: kg_rdf.term_value(sol[n]) for n in names} for sol in res]
+
+
+def _task2_query(name: str, **params) -> str:
+    """Text of Task2/rdf/queries/<name>.rq with its '# parameters' VALUES line replaced (same convention as Task 1). / 读取 Task 2 查询文件并替换参数行。"""
+    text = (TASK2_QUERIES / f"{name}.rq").read_text(encoding="utf-8")
+    out = []
+    for line in text.splitlines():
+        if params and line.rstrip().endswith("# parameters"):
+            head = line[:line.index("{")]
+            names = [t.lstrip("?") for t in head.replace("VALUES", "").replace("(", " ").replace(")", " ").split()]
+            line = f"{head}{{ ({' '.join(lit(params[n]) for n in names)}) }}  # parameters"
+        out.append(line)
+    return "\n".join(out)
+
+
+def text_knowledge(event_id: str) -> dict:
+    """What Task 2 adds to one alarm: the mentions in the message of its code, the entities they
+    refer to, the relations stated in the message, the catalogue parents of the components and the
+    signals linked to them (Task 2 query q5_signals.rq). Also a small node/edge list for the page's
+    diagram, each edge tagged with its layer: task1, text (extracted from text), catalogue or manual.
+
+    一条告警在 Task 2 中增加的内容：其代码原文中的提及、提及所指的实体、原文陈述的关系、部件在目录中的上级部件，
+    以及与这些部件相连的信号（Task 2 的 q5_signals.rq）。另给出页面关系图用的节点和边，每条边标明所属层：
+    task1、text（文本抽取）、catalogue（部件目录）或 manual（Task 1 人工映射表）。
+    """
+    if not task2_available():
+        return {"available": False}
+    ev = lit(event_id)
+    head = sparql(f"""
+        SELECT ?code ?message ?code_file ?code_line WHERE {{
+          ?e dcterms:identifier {ev} ; km:hasCode ?c .
+          ?c km:code ?code ; skos:prefLabel ?message .
+          OPTIONAL {{ ?c prov:wasDerivedFrom ?r . ?r km:sourceFile ?code_file ; km:sourceLine ?code_line }}
+        }} LIMIT 1""")
+    if not head:
+        return {"available": True, "found": False}
+    h = head[0]
+    text_id = f"msg:{h['code']}"
+    mentions = sparql_union(f"""
+        SELECT ?mention ?label ?kind ?resolution (GROUP_CONCAT(DISTINCT ?sp; separator="|") AS ?spans)
+               ?target ?target_type ?target_label ?method ?file ?line WHERE {{
+          ?e dcterms:identifier {ev} ; km:hasCode ?c .
+          ?c km:hasMention ?m .
+          ?m dcterms:identifier ?mention ; rdfs:label ?label ; km:mentionKind ?kind ; km:resolution ?resolution .
+          OPTIONAL {{ ?m km:span ?sp }}
+          OPTIONAL {{ ?m km:refersTo ?t . ?t dcterms:identifier ?target ; rdfs:label ?target_label .
+                     BIND(IF(EXISTS {{ ?t a km:Condition }}, "Condition", "Component") AS ?target_type) }}
+          OPTIONAL {{ ?st rdf:subject ?m ; rdf:predicate km:hasMention ; km:method ?method }}
+          OPTIONAL {{ ?st2 rdf:subject ?c ; rdf:predicate km:hasMention ; rdf:object ?m ; km:method ?method }}
+          OPTIONAL {{ ?m prov:wasDerivedFrom ?r . ?r km:sourceFile ?file ; km:sourceLine ?line }}
+        }} GROUP BY ?mention ?label ?kind ?resolution ?target ?target_type ?target_label ?method ?file ?line
+        ORDER BY ?mention""")
+    relations = sparql_union(f"""
+        SELECT ?predicate ?subject ?object ?evidence ?method (GROUP_CONCAT(DISTINCT ?sp; separator="|") AS ?spans) WHERE {{
+          ?st a rdf:Statement ; km:textId {lit(text_id)} ; rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o ; km:evidence ?evidence .
+          VALUES ?p {{ km:mentions km:indicates km:hasCondition }}
+          ?s dcterms:identifier ?subject . ?o dcterms:identifier ?object .
+          OPTIONAL {{ ?st km:method ?method }}
+          OPTIONAL {{ ?st km:span ?sp }}
+          BIND(STRAFTER(STR(?p), "#") AS ?predicate)
+        }} GROUP BY ?predicate ?subject ?object ?evidence ?method ORDER BY ?predicate ?subject ?object""")
+    comp_ids = sorted({m["target"] for m in mentions if m.get("target_type") == "Component"})
+    parents = []
+    if comp_ids:
+        vals = " ".join(lit(c) for c in comp_ids)
+        parents = sparql_union(f"""
+            SELECT ?component ?parent ?parent_label WHERE {{
+              VALUES ?component {{ {vals} }}
+              ?x dcterms:identifier ?component ; km:partOf ?p . ?p dcterms:identifier ?parent ; rdfs:label ?parent_label .
+            }} ORDER BY ?component ?parent""")
+    q5_text = _task2_query("q5_signals", selected=event_id)
+    # one row per (component, signal, link, evidence): the query returns a row per supporting statement
+    # 每个（部件、信号、关系、证据）组合保留一行：查询对每条支持陈述各返回一行
+    seen, signal_rows = set(), []
+    for r in sparql_union(q5_text):
+        key = (r.get("mentioned"), r.get("signal_id"), r.get("link_type"), r.get("evidence"))
+        if r.get("signal_id") and key not in seen:
+            seen.add(key)
+            signal_rows.append(r)
+    cols = {r["id"]: r for r in sparql("SELECT ?id ?col WHERE { ?s a km:Signal ; dcterms:identifier ?id ; km:scadaColumn ?col }")}
+    for r in signal_rows:
+        r["scada_column"] = cols.get(r["signal_id"], {}).get("col")
+
+    # diagram: event -> code (Task 1) -> mention -> entity (text) -> signal (manual / text); parent (catalogue)
+    # 关系图：事件 -> 代码（Task 1）-> 提及 -> 实体（文本）-> 信号（人工表或文本）；上级部件（目录）
+    nodes, edges = {}, []
+    def node(i, typ, label, col):
+        nodes.setdefault(i, {"id": i, "type": typ, "label": label, "col": col})
+    def edge(a, b, rel, layer):
+        if (a, b, rel) not in {(e["source"], e["target"], e["rel"]) for e in edges}:
+            edges.append({"source": a, "target": b, "rel": rel, "layer": layer})
+    code_id = f"code:{h['code']}"
+    node(event_id, "Event", event_id.split(":")[-1], 0)
+    node(code_id, "EventCode", f"{h['code']} {h['message']}", 1)
+    edge(event_id, code_id, "HAS_CODE", "task1")
+    for m in mentions:
+        node(m["mention"], "Mention", f"\u201c{m['label']}\u201d", 2)
+        edge(code_id, m["mention"], "HAS_MENTION", "text")
+        if m.get("target"):
+            node(m["target"], m["target_type"], m["target_label"], 3)
+            edge(m["mention"], m["target"], "REFERS_TO", "text")
+    for r in relations:
+        if r["predicate"] == "hasCondition" and r["subject"] in nodes and r["object"] in nodes:
+            edge(r["subject"], r["object"], "HAS_CONDITION", "text")
+    for p in parents:
+        node(p["parent"], "Component", p["parent_label"], 4)
+        edge(p["component"], p["parent"], "PART_OF", "catalogue")
+    for r in signal_rows:
+        node(r["signal_id"], "Signal", r["signal"], 4)
+        layer = {"manual": "manual", "text_extraction": "text", "catalogue": "catalogue"}.get(r.get("evidence"), "text")
+        edge(r["signal_id"], r["mentioned"], r["link_type"], layer)
+    return {"available": True, "found": True, "event_id": event_id, "code": h["code"], "message": h["message"],
+            "text_id": text_id, "code_source": {"file": h.get("code_file"), "line": h.get("code_line")},
+            "mentions": mentions, "relations": relations, "parents": parents, "signals": signal_rows,
+            "graph": {"nodes": list(nodes.values()), "edges": edges},
+            "sparql": q5_text, "sparql_files": ["Task2/rdf/queries/q5_signals.rq"], "task2": dict(_loaded_task2)}

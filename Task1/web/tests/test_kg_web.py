@@ -263,3 +263,34 @@ def test_signal_counts_per_turbine(client):
     k6 = {s["id"]: s["observations"] for s in client.get("/api/kg/signals", params={"turbine": 6}).json()}
     assert all(k1[i] + k6[i] == both[i] for i in both)
     assert sum(both.values()) == 413879
+
+
+# ---------------------------------------------------------------- Task 2 in the web app
+# Task 2 在网页中的部分
+task2 = pytest.mark.skipif(not store.TASK2_NT.exists(), reason="Task2/out/rdf/kelmarsh_task2.nt not built")
+
+
+@task2
+def test_task2_is_kept_out_of_task1_queries(client):
+    """The Task 2 facts sit in their own named graph: Task 1 queries (default graph) do not see them,
+    the Task 2 queries (union) do. So every Task 1 answer stays the submitted one.
+    Task 2 事实在单独的命名图中：Task 1 查询（默认图）看不到，Task 2 查询（并集）能看到。"""
+    q = "SELECT (COUNT(*) AS ?n) WHERE { ?c km:hasMention ?m }"
+    assert store.sparql(q)[0]["n"] == 0
+    assert store.sparql_union(q)[0]["n"] > 0
+    assert client.get("/api/kg/query/q2", params={"code": 1050}).json()["count"] == 10
+    assert client.get("/api/kg/status").json()["task2"]["triples"] > 0
+
+
+@task2
+def test_task2_event_path(client):
+    """Report example L842 (code 1050, a development text, not a held-out one): the message gives
+    mentions linked to entities, and the diagram has both Task 1 and text-extracted edges.
+    报告示例 L842（代码 1050，属于开发集而非留出样本）：原文给出已对齐的提及，关系图同时有 Task 1 边和文本抽取边。"""
+    r = client.get("/api/kg/task2/event", params={"event_id": "event:Kelmarsh_6:L842"}).json()
+    assert r["available"] and r["found"] and r["text_id"] == "msg:1050"
+    assert r["mentions"] and all(m["file"] and m["line"] for m in r["mentions"])
+    layers = {e["layer"] for e in r["graph"]["edges"]}
+    assert {"task1", "text"} <= layers
+    assert r["sparql_files"] == ["Task2/rdf/queries/q5_signals.rq"]
+    assert client.get("/api/kg/task2/event", params={"event_id": "bad"}).status_code == 422

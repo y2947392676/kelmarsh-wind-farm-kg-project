@@ -21,7 +21,7 @@
    为什么处处用 event_id 标识告警：两条告警可能在同一秒开始（Kelmarsh 6，2021-02-05 08:40:36，
    L863 和 L864）；用 ID 才能在列表、地址和 Q3 请求中把它们区分开。 */
 (async () => {
-    const { api, fmt, esc, sourceButton, table, pathDiagram, T, timeCharts, COLORS } = window.kg;
+    const { api, fmt, esc, sourceButton, table, pathDiagram, T, timeCharts, COLORS, chart } = window.kg;
     const L = window.kgI18n;
     const tf = (key, vars) => T(key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
@@ -55,7 +55,8 @@
        或信号名，会被忽略而不会让页面出错。state.token 用于统计 Q3 请求，见 loadWindow。 */
     const FILTERS = ["turbine", "status", "q", "from", "to"];
     const state = { turbine: "", status: "", q: "", from: "", to: "", desc: false, event: null, closedBy: null,
-        before: 60, after: 30, signals: [...DEFAULT_SIGNALS], view: "all", window: null, token: 0 };
+        before: 60, after: 30, signals: [...DEFAULT_SIGNALS], view: "all", window: null, token: 0,
+        t2: null, t2token: 0, t2scope: "both" };
     function readHash() {
         const h = new URLSearchParams(location.hash.slice(1));
         for (const k of FILTERS) state[k] = h.get(k) || "";
@@ -196,7 +197,9 @@
             r.setAttribute("aria-selected", on);
             if (on) { revealRow(r); list.setAttribute("aria-activedescendant", r.id); }
         });
+        state.t2 = null;
         renderDetail();
+        if (state.view === "related") loadT2();
         const loaded = loadWindow();
         if (reveal) { toDetail(); loaded.then(toDetail); }
     }
@@ -310,6 +313,7 @@
         });
         document.querySelectorAll("[data-pane-view]").forEach((p) => { p.hidden = p.dataset.paneView !== state.view; });
         if (state.view === "all") renderWindow();
+        if (state.view === "related") loadT2();
     }
 
     /* loadWindow: fetch Q3 for the selected alarm. Clicking quickly through the ledger sends
@@ -461,6 +465,160 @@
         el.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => select(b.dataset.pick)));
     }
 
+    /* ---------------------------------------------------------- Task 2: knowledge from the alarm text / Task 2：告警原文中的知识 */
+    /* loadT2: GET /api/kg/task2/event for the selected alarm, only when the "Related signals (Q5)" tab
+       is open; the same token rule as loadWindow drops answers for an alarm that is no longer selected.
+       loadT2：只在打开“相关信号（Q5）”标签时为选中告警请求 /api/kg/task2/event；与 loadWindow 相同的 token 规则
+       会丢弃已不再选中的告警的响应。 */
+    async function loadT2() {
+        const id = state.event;
+        if (!id) return;
+        if (state.t2 && state.t2.event_id === id) { renderT2(); return; }
+        const token = ++state.t2token;
+        state.t2 = null;
+        renderT2();
+        try {
+            const r = await api("task2/event", { event_id: id }, { quiet: true });
+            if (token !== state.t2token) return;
+            state.t2 = { ...r, event_id: id };
+        } catch (err) {
+            if (token !== state.t2token) return;
+            document.getElementById("invT2").innerHTML = `<p class="inv-related-note">${esc(`${err.status || ""} ${err.message}`)}</p>`;
+            return;
+        }
+        renderT2();
+    }
+
+    /* message with the extracted spans marked (longest first, case-insensitive)
+       在告警原文中标出抽取到的片段（先长后短，不区分大小写） */
+    function markSpans(text, mentions) {
+        const spans = [...new Set(mentions.flatMap((m) => (m.spans || m.label || "").split("|")).filter(Boolean))].sort((a, b) => b.length - a.length);
+        let html = esc(text);
+        spans.forEach((sp) => {
+            const re = new RegExp(`(${esc(sp).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "i");
+            html = html.replace(re, (m0) => `<mark>${m0}</mark>`);
+        });
+        return html;
+    }
+    const LAYER_COLOR = { task1: "#8e9bb0", text: "#ff9f0a", manual: "#30d158", catalogue: "#bf5af2" };
+    const TYPE_COLOR = { Event: "#64b5ff", EventCode: "#0a84ff", Mention: "#ffd60a", Component: "#30d158", Condition: "#ff453a", Signal: "#5ac8fa" };
+
+    /* drawT2Graph: a left-to-right layered diagram (column = step on the path), drawn with ECharts.
+       Edge colour = layer, so a viewer sees which links come from Task 1 and which from the text.
+       drawT2Graph：用 ECharts 画从左到右的分层关系图（列 = 路径上的一步）。边的颜色表示所属层，
+       一眼可见哪些连接来自 Task 1、哪些来自文本抽取。 */
+    function drawT2Graph(el, g, scope) {
+        const edges = g.edges.filter((e) => scope === "both" || e.layer === "task1");
+        const keep = new Set(edges.flatMap((e) => [e.source, e.target]));
+        const nodes = g.nodes.filter((n) => scope === "both" ? true : keep.has(n.id) || n.type === "Event" || n.type === "EventCode");
+        const cols = {};
+        nodes.forEach((n) => (cols[n.col] ||= []).push(n));
+        const W = 190, H = 70;
+        const data = nodes.map((n) => {
+            const col = cols[n.col], i = col.indexOf(n);
+            return { id: n.id, name: n.id, value: n.type, x: n.col * W, y: (i - (col.length - 1) / 2) * H,
+                symbolSize: n.type === "Mention" ? 14 : 20, itemStyle: { color: TYPE_COLOR[n.type] || "#999", borderColor: "rgba(255,255,255,0.6)", borderWidth: 1 },
+                label: { show: true, position: "bottom", color: "#f5f5f7", fontSize: 11, formatter: () => `${n.type}\n${n.label.length > 26 ? n.label.slice(0, 25) + "…" : n.label}` } };
+        });
+        /* two invisible corner points fix the drawing area, so the scale is the same with 2 nodes
+           (Task 1 only) or 10 (Task 1 + Task 2) / 两个不可见的角点固定绘图范围，2 个节点和 10 个节点时比例一致 */
+        const rows = Math.max(3, ...Object.values(cols).map((c) => c.length));
+        [[0, -(rows - 1) / 2 * H], [4 * W, (rows - 1) / 2 * H]].forEach(([x, y], i) => data.push({ id: `_corner${i}`, name: "", x, y,
+            symbolSize: 0, label: { show: false }, tooltip: { show: false }, silent: true }));
+        const links = edges.map((e) => ({ source: e.source, target: e.target, value: e.rel,
+            lineStyle: { color: LAYER_COLOR[e.layer] || "#999", width: 2, type: e.layer === "catalogue" ? "dashed" : "solid", curveness: 0 } }));
+        const c = chart(el);
+        c.setOption({ animationDurationUpdate: 400, tooltip: { formatter: (p) => p.dataType === "edge" ? p.data.value : (p.data.value ? `${p.data.value}<br>${esc(p.data.id)}` : ""),
+                backgroundColor: "rgba(28,32,42,0.8)", borderColor: "rgba(255,255,255,0.12)", textStyle: { color: "#f5f5f7" } },
+            series: [{ type: "graph", layout: "none", roam: true, nodeScaleRatio: 0, data, links, edgeSymbol: ["none", "arrow"], edgeSymbolSize: 7,
+                left: 60, right: 90, top: 30, bottom: 44, emphasis: { focus: "adjacency" },
+                edgeLabel: { show: true, formatter: (p) => p.data.value, fontSize: 10, color: "rgba(235,235,245,0.62)" } }] }, true);
+        return c;
+    }
+
+    /* renderT2: the Task 2 pane. Without the Task 2 file it keeps the old note. In "Task 1 only"
+       scope it shows that the code has no path to components or signals; in "Task 1 + Task 2" the
+       diagram, the message with marked spans, the mentions (resolved / unresolved), the stated
+       relations and the related signals, each with its evidence layer and method.
+       renderT2：Task 2 面板。没有 Task 2 文件时保持原来的提示。“只看 Task 1”时说明代码到部件或信号没有路径；
+       “Task 1 + Task 2”时显示关系图、标出片段的原文、提及（已对齐 / 未解决）、原文陈述的关系和相关信号，
+       每项都注明证据层和抽取方法。 */
+    function renderT2() {
+        const el = document.getElementById("invT2");
+        const r = state.t2;
+        if (!r) { el.innerHTML = `<p class="inv-related-note">${T("t2.loading")}</p>`; return; }
+        if (!r.available) { el.innerHTML = `<p class="inv-related-note">${T("inv.relatedTodo")}</p>`; return; }
+        if (!r.found) { el.innerHTML = `<p class="inv-related-note">${T("t2.noMentions")}</p>`; return; }
+        const both = state.t2scope === "both";
+        const kind = (k) => T(k === "condition" || k === "Condition" ? "t2.condition" : "t2.component");
+        const ev = (e) => `<span class="t2-ev t2-ev-${esc(e)}">${esc(T(`t2.ev.${e}`) !== `t2.ev.${e}` ? T(`t2.ev.${e}`) : e)}</span>`;
+        const methods = [...new Set(r.mentions.map((m) => m.method).filter(Boolean))];
+        el.innerHTML = `
+            <div class="t2-bar">
+                <h3 class="t2-title">${T("t2.title")}</h3>
+                <div class="kg-tabs t2-scope" role="group" aria-label="${esc(T("t2.scope"))}">
+                    <button type="button" class="kg-tab ${!both ? "is-active" : ""}" data-scope="task1" aria-pressed="${!both}">${T("t2.scope1")}</button>
+                    <button type="button" class="kg-tab ${both ? "is-active" : ""}" data-scope="both" aria-pressed="${both}">${T("t2.scope2")}</button>
+                </div>
+            </div>
+            <p class="t2-lead">${esc(tf("t2.lead", { c: r.code }))}</p>
+            <div class="t2-graph" id="t2Graph" role="img" aria-label="${esc(T("t2.title"))}"></div>
+            <div class="t2-legend">${["task1", "text", "manual", "catalogue"].map((l) =>
+                `<span><i style="background:${LAYER_COLOR[l]}"></i>${T(`t2.layer.${l}`)}</span>`).join("")}</div>
+            ${!both ? `<p class="inv-related-note">${T("t2.only1")}</p>` : `
+            <div class="t2-block">
+                <h4>${T("t2.message")}</h4>
+                <p class="t2-message">“${markSpans(r.message, r.mentions)}” ${r.code_source.file ? sourceButton(r.code_source.file, r.code_source.line, "Code|Message") : ""}</p>
+            </div>
+            <div class="t2-block">
+                <h4>${T("t2.mentions")}</h4>
+                <div id="t2Mentions"></div>
+            </div>
+            <div class="t2-block">
+                <h4>${T("t2.relations")}</h4>
+                ${r.relations.length ? `<ul class="t2-rels">${r.relations.map((x) => `<li><code>${esc(x.subject)}</code>
+                    <b>${esc(x.predicate.replace(/([A-Z])/g, "_$1").toUpperCase())}</b> <code>${esc(x.object)}</code>
+                    ${ev(x.evidence)} <span class="kg-muted">${esc((x.spans || "").split("|").map((sp) => `“${sp}”`).join(" "))}</span></li>`).join("")}</ul>`
+                    : `<p class="kg-muted">${T("t2.noMentions")}</p>`}
+            </div>
+            <div class="t2-block">
+                <h4>${T("t2.signals")}</h4>
+                <div id="t2Signals"></div>
+            </div>
+            <p class="kg-small kg-muted t2-foot">${T("t2.method")}: ${esc(methods.join("; ") || "–")} · ${T("t2.note")}<br>
+                ${T("t2.file")}: <code>${esc(r.task2.export_file)}</code> · SHA-256 <code>${esc(r.task2.export_sha256.slice(0, 12))}…</code> · ${fmt(r.task2.triples)} triples</p>
+            <details class="inv-section"><summary><b>${T("t2.sparql")}</b><span>${esc(r.sparql_files.join(", "))}</span></summary>
+                <pre class="kg-sparql-text">${esc(r.sparql)}</pre></details>`}`;
+        drawT2Graph(document.getElementById("t2Graph"), r.graph, state.t2scope);
+        el.querySelectorAll("[data-scope]").forEach((b) => b.addEventListener("click", () => { state.t2scope = b.dataset.scope; renderT2(); }));
+        if (!both) return;
+        if (r.mentions.length) {
+            table(document.getElementById("t2Mentions"), [
+                { labelText: T("t2.span"), render: (m) => esc((m.spans || m.label).split("|").map((sp) => `“${sp}”`).join(" ")) },
+                { labelText: T("t2.kind"), render: (m) => esc(kind(m.kind)) },
+                { labelText: T("t2.entity"), render: (m) => m.target ? `<code>${esc(m.target)}</code>` : "–" },
+                { labelText: T("t2.status"), render: (m) => `<span class="t2-res t2-res-${esc(m.resolution)}">${T(m.resolution === "resolved" ? "t2.resolved" : "t2.unresolved")}</span>` },
+                { labelText: T("q.evidence"), render: (m) => m.file ? sourceButton(m.file, m.line, "Message") : "–" },
+            ], r.mentions);
+        } else document.getElementById("t2Mentions").innerHTML = `<p class="kg-muted">${T("t2.noMentions")}</p>`;
+        const sigEl = document.getElementById("t2Signals");
+        if (!r.signals.length) { sigEl.innerHTML = `<p class="kg-muted">${T("t2.noSignals")}</p>`; return; }
+        const usable = [...new Set(r.signals.filter((s) => s.observed && SIGNAL_COLS.includes(s.scada_column)).map((s) => s.scada_column))];
+        sigEl.innerHTML = `<div id="t2SigTable"></div>${usable.length ? `<button type="button" class="kg-btn-ghost t2-show" id="t2Show">${T("t2.show")}</button>` : ""}`;
+        table(document.getElementById("t2SigTable"), [
+            { labelText: T("t2.signal"), render: (s) => `${esc(s.signal)} <code>${esc(s.signal_id)}</code>` },
+            { labelText: T("t2.entity"), render: (s) => `<code>${esc(s.mentioned)}</code>` },
+            { labelText: T("t2.link"), render: (s) => esc(s.link_type) },
+            { labelText: T("t2.evidence"), render: (s) => `${ev(s.evidence)}<div class="kg-small kg-muted">${esc(s.explanation || "")}</div>` },
+            { labelText: T("t2.observed"), render: (s) => T(s.observed ? "t2.yes" : "t2.no") },
+        ], r.signals);
+        document.getElementById("t2Show")?.addEventListener("click", () => {
+            state.signals = [...new Set([...usable, ...state.signals])].sort((a, b) => SIGNAL_COLS.indexOf(a) - SIGNAL_COLS.indexOf(b));
+            state.view = "all"; showView(); writeHash();
+            document.querySelector(".inv-trend").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    }
+
     /* ---------------------------------------------------------- detail: place in the graph / 详情中的图谱位置 */
     /* renderPath: the alarm's place in the graph, Code <- Event <- Turbine -> Observation -> Signal,
        with the SPARQL text that produced the window (taken from the API answer, not rewritten here).
@@ -510,5 +668,6 @@
         const before = state.event;
         readHash(); fillFilters(); renderList();
         if (state.event && state.event !== before) select(state.event); else if (!state.event) closeEvent(null);
+        if (state.event) showView();
     });
 })();

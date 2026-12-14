@@ -70,8 +70,12 @@
                     <div class="inv-charts" id="invCharts"></div>
                     <div class="inv-window-alarms" id="invWindowAlarms"></div>
                 </div>
+                {# Task 2 view, filled by renderT2() in page_investigate.js from GET /api/kg/task2/event.
+                   Without the Task 2 graph file it shows inv.relatedTodo, as before.
+                   Task 2 视图，由 page_investigate.js 的 renderT2() 根据 GET /api/kg/task2/event 填充；
+                   没有 Task 2 图谱文件时与之前一样显示 inv.relatedTodo。 #}
                 <div data-pane-view="related" hidden>
-                    <p class="inv-related-note" data-i18n="inv.relatedTodo"></p>
+                    <div id="invT2"><p class="inv-related-note" data-i18n="inv.relatedTodo"></p></div>
                 </div>
             </section>
 
@@ -93,4 +97,4 @@
     </section>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/page_investigate.js?v=10"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/page_investigate.js?v=13"></script>{% endblock %}
