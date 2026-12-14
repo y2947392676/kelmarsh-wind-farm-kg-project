@@ -1,0 +1,59 @@
+component_id,name,aliases,part_of,category,note
+drivetrain,drivetrain,drivetrain|drive train,,assembly,Task 1 entity (component:drivetrain)
+rotor,rotor,rotor,drivetrain,assembly,Task 1 entity (component:rotor)
+rotor_hub,rotor hub,hub|rotor hub,rotor,part,
+blade,rotor blade,blade|rotor blade,rotor,part,Use when no blade number is given
+blade_1,rotor blade 1,blade 1|blade A,blade,part,Greenbyte titles name the blades A/B/C; manufacturer titles number them 1/2/3
+blade_2,rotor blade 2,blade 2|blade B,blade,part,
+blade_3,rotor blade 3,blade 3|blade C,blade,part,
+rotor_bearing,rotor (main) bearing,rotor bearing|main bearing,drivetrain,part,Task 1 entity (component:rotor_bearing)
+axle_bearing,axle bearing,axle bearing,drivetrain,part,Front/rear axle bearings are not split
+gearbox,gearbox,gearbox|gearb.|gear,drivetrain,assembly,Task 1 entity (component:gearbox)
+gear_bearing,gearbox bearing,gear bearing|gearbox bearing,gearbox,part,Not the same entity as generator_bearing or rotor_bearing; bearing numbers are not split
+gear_oil_system,gear oil system,gear oil|gear pump|gear oil pump,gearbox,part,Lubrication circuit of the gearbox (oil, pump, inlet)
+generator,generator,generator,drivetrain,assembly,Task 1 entity (component:generator)
+generator_bearing,generator bearing,generator bearing,generator,part,Task 1 entity (component:generator_bearing); front/rear (bearing 1/2) not split
+generator_stator,generator stator,stator|generator stator,generator,part,
+generator_fan,generator fan,generator fan,generator,part,Use when no fan number is given
+generator_fan_1,generator fan 1,generator fan 1,generator_fan,part,
+generator_fan_2,generator fan 2,generator fan 2,generator_fan,part,
+generator_fan_3,generator fan 3,generator fan 3,generator_fan,part,
+generator_heater,generator heater,generator heating,generator,part,
+mechanical_brake,mechanical (rotor) brake,brake|rotor brake,drivetrain,part,"""brake"" can also mean the electrical brake resistor of the converter: decide from context"
+brake_pads,brake pads,brake pads,mechanical_brake,part,
+brake_accumulator,brake accumulator,brake accumulator,mechanical_brake,part,Hydraulic accumulator of the brake
+hydraulic_system,hydraulic system,hydraulic|hydraulics|hydraulic oil,,assembly,
+pitch_system,pitch system,pitch|pitch system,rotor,assembly,
+pitch_drive_1,pitch drive of axis 1,axis 1|pitch axis 1|A1,pitch_system,part,"One pitch drive per blade (motor, limit switch, battery circuit of that axis)"
+pitch_drive_2,pitch drive of axis 2,axis 2|pitch axis 2|A2,pitch_system,part,
+pitch_drive_3,pitch drive of axis 3,axis 3|pitch axis 3|A3,pitch_system,part,
+pitch_motor,pitch motor,pitch motor|motor axis,pitch_system,part,Use only when no axis number is given
+pitch_battery,pitch battery,pitch battery|pitch batteries,pitch_system,part,"Backup batteries of the pitch system; a bare ""battery"" may also be the UPS battery"
+pitch_limit_switch,pitch limit switch,limit switch,pitch_system,part,
+pitch_measuring_system,pitch measuring system,pitch measuring system,pitch_system,part,
+yaw_system,yaw system,yaw|yaw system,nacelle,assembly,
+yaw_motor,yaw motor,yaw motor,yaw_system,part,
+yaw_bearing,yaw bearing,yaw bearing,yaw_system,part,
+nacelle,nacelle,nacelle,,assembly,
+power_cable,power cable loop,cable|cable loop,tower,part,Hanging cable that twists when the nacelle yaws
+frequency_converter,frequency converter,converter|frequency converter,,assembly,
+brake_resistor,converter brake resistor (chopper),brake resistor|chopper|CHP,frequency_converter,part,Electrical brake; not the mechanical brake
+transformer,transformer,transformer|transf.,,assembly,
+transformer_cell,transformer cell,transformer cell,transformer,part,
+top_box,top box,top box,nacelle,assembly,Control cabinet in the nacelle
+top_box_heating_fan,top box heating/fan,heating/fan top box|top box heating|top box fan,top_box,part,
+controller,turbine controller,controller|CPU,top_box,part,
+ups,uninterruptible power supply,UPS,,assembly,
+safety_chain,safety chain,safety chain,,assembly,
+obstacle_light,obstacle light,obstacle light,nacelle,part,
+lightning_protection,lightning protection,lightning protection,,assembly,
+anemometer,anemometer,anemometer|wind speed sensor,nacelle,sensor,Use when no sensor number is given
+anemometer_1,anemometer 1,anemometer 1|wind speed sensor 1|wind speed 1,anemometer,sensor,
+anemometer_2,anemometer 2,anemometer 2|wind speed sensor 2|wind speed 2,anemometer,sensor,
+wind_vane,wind vane,vane|wind vane,nacelle,sensor,Use when no vane number is given
+wind_vane_1,wind vane 1,vane 1,wind_vane,sensor,
+wind_vane_2,wind vane 2,vane 2,wind_vane,sensor,
+metal_particle_sensor,metal particle sensor,metal particle|metalscan,gear_oil_system,sensor,
+tower,tower,tower,,assembly,Task 1 entity (component:tower)
+grid_connection,grid connection,grid|line,,external,The external grid at the turbine terminals
+park_master,park master (wind farm controller),park master,,external,

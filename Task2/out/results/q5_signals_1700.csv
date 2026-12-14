@@ -1,0 +1,2 @@
+event_id,code,message,mentioned,signal_id,greenbyte_id,signal,link_type,evidence,explanation,observed
+event:Kelmarsh_6:L593,1700,High temp. gear bearing 1,component:gear_bearing,,,,,,,

@@ -1,0 +1,4 @@
+method,text_id,spans,note
+llm,msg:707,battery,a bare battery can be the pitch battery or the UPS battery
+llm,msg:710,Battery,a bare battery can be the pitch battery or the UPS battery
+llm,msg:8400,FPM,FPM is not in the catalogue and its meaning is not given

@@ -1,0 +1,465 @@
+{
+  "title": "Development labels (written by Claude; NOT evidence, trial run of the scoring only)",
+  "methods": {
+    "baseline": {
+      "texts": 55,
+      "entities": {
+        "component": {
+          "correct": 48,
+          "incorrect": 0,
+          "missed": 1,
+          "precision": 1.0,
+          "recall": 0.98,
+          "f1": 0.99
+        },
+        "condition": {
+          "correct": 23,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "all": {
+          "correct": 71,
+          "incorrect": 0,
+          "missed": 1,
+          "precision": 1.0,
+          "recall": 0.986,
+          "f1": 0.993
+        }
+      },
+      "relations": {
+        "HAS_CONDITION": {
+          "correct": 15,
+          "incorrect": 4,
+          "missed": 3,
+          "precision": 0.789,
+          "recall": 0.833,
+          "f1": 0.811
+        },
+        "INDICATES": {
+          "correct": 23,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MEASURED_BY": {
+          "correct": 1,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MEASURES_ON": {
+          "correct": 24,
+          "incorrect": 5,
+          "missed": 0,
+          "precision": 0.828,
+          "recall": 1.0,
+          "f1": 0.906
+        },
+        "MENTIONS": {
+          "correct": 21,
+          "incorrect": 0,
+          "missed": 1,
+          "precision": 1.0,
+          "recall": 0.955,
+          "f1": 0.977
+        },
+        "all": {
+          "correct": 84,
+          "incorrect": 9,
+          "missed": 4,
+          "precision": 0.903,
+          "recall": 0.955,
+          "f1": 0.928
+        }
+      },
+      "matching": {
+        "checked": 48,
+        "correct": 45,
+        "incorrect": 3,
+        "unresolved_by_method": 0,
+        "gold_unresolved": 0
+      },
+      "by_kind": {
+        "message": {
+          "texts": 23,
+          "entities": {
+            "component": {
+              "correct": 21,
+              "incorrect": 0,
+              "missed": 1,
+              "precision": 1.0,
+              "recall": 0.955,
+              "f1": 0.977
+            },
+            "condition": {
+              "correct": 23,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "all": {
+              "correct": 44,
+              "incorrect": 0,
+              "missed": 1,
+              "precision": 1.0,
+              "recall": 0.978,
+              "f1": 0.989
+            }
+          },
+          "relations": {
+            "HAS_CONDITION": {
+              "correct": 15,
+              "incorrect": 4,
+              "missed": 3,
+              "precision": 0.789,
+              "recall": 0.833,
+              "f1": 0.811
+            },
+            "INDICATES": {
+              "correct": 23,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "MENTIONS": {
+              "correct": 21,
+              "incorrect": 0,
+              "missed": 1,
+              "precision": 1.0,
+              "recall": 0.955,
+              "f1": 0.977
+            },
+            "all": {
+              "correct": 59,
+              "incorrect": 4,
+              "missed": 4,
+              "precision": 0.937,
+              "recall": 0.937,
+              "f1": 0.937
+            }
+          },
+          "matching": {
+            "checked": 21,
+            "correct": 21,
+            "incorrect": 0,
+            "unresolved_by_method": 0,
+            "gold_unresolved": 0
+          }
+        },
+        "signal": {
+          "texts": 32,
+          "entities": {
+            "component": {
+              "correct": 27,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "condition": {
+              "correct": 0,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "all": {
+              "correct": 27,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "relations": {
+            "MEASURED_BY": {
+              "correct": 1,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "MEASURES_ON": {
+              "correct": 24,
+              "incorrect": 5,
+              "missed": 0,
+              "precision": 0.828,
+              "recall": 1.0,
+              "f1": 0.906
+            },
+            "all": {
+              "correct": 25,
+              "incorrect": 5,
+              "missed": 0,
+              "precision": 0.833,
+              "recall": 1.0,
+              "f1": 0.909
+            }
+          },
+          "matching": {
+            "checked": 27,
+            "correct": 24,
+            "incorrect": 3,
+            "unresolved_by_method": 0,
+            "gold_unresolved": 0
+          }
+        }
+      },
+      "bootstrap": {
+        "entities_f1_95": [
+          0.977,
+          1.0
+        ],
+        "relations_f1_95": [
+          0.882,
+          0.973
+        ]
+      }
+    },
+    "llm": {
+      "texts": 55,
+      "entities": {
+        "component": {
+          "correct": 49,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "condition": {
+          "correct": 23,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "all": {
+          "correct": 72,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "relations": {
+        "HAS_CONDITION": {
+          "correct": 18,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INDICATES": {
+          "correct": 23,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MEASURED_BY": {
+          "correct": 1,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MEASURES_ON": {
+          "correct": 24,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MENTIONS": {
+          "correct": 22,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "all": {
+          "correct": 88,
+          "incorrect": 0,
+          "missed": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "matching": {
+        "checked": 49,
+        "correct": 49,
+        "incorrect": 0,
+        "unresolved_by_method": 0,
+        "gold_unresolved": 0
+      },
+      "by_kind": {
+        "message": {
+          "texts": 23,
+          "entities": {
+            "component": {
+              "correct": 22,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "condition": {
+              "correct": 23,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "all": {
+              "correct": 45,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "relations": {
+            "HAS_CONDITION": {
+              "correct": 18,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "INDICATES": {
+              "correct": 23,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "MENTIONS": {
+              "correct": 22,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "all": {
+              "correct": 63,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "matching": {
+            "checked": 22,
+            "correct": 22,
+            "incorrect": 0,
+            "unresolved_by_method": 0,
+            "gold_unresolved": 0
+          }
+        },
+        "signal": {
+          "texts": 32,
+          "entities": {
+            "component": {
+              "correct": 27,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "condition": {
+              "correct": 0,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "all": {
+              "correct": 27,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "relations": {
+            "MEASURED_BY": {
+              "correct": 1,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "MEASURES_ON": {
+              "correct": 24,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "all": {
+              "correct": 25,
+              "incorrect": 0,
+              "missed": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "matching": {
+            "checked": 27,
+            "correct": 27,
+            "incorrect": 0,
+            "unresolved_by_method": 0,
+            "gold_unresolved": 0
+          }
+        }
+      },
+      "bootstrap": {
+        "entities_f1_95": [
+          1.0,
+          1.0
+        ],
+        "relations_f1_95": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

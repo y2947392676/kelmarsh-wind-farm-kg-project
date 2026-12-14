@@ -1,0 +1,10 @@
+step,column,gb,new_events,total_events
+0,the Task 1 channels linked to a component (11 of 13),,15,15
+1,Wind speed Sensor 2,1479,37,52
+2,Cable windings from calibration point,450,34,86
+3,Ambient temperature (converter),359,18,104
+4,Motor current axis 3,415,15,119
+5,Motor current axis 1,413,14,133
+6,Motor current axis 2,414,14,147
+7,Grid current,297,11,158
+8,Blade angle (pitch position) A,80,1,159

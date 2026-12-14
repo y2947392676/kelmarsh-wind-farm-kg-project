@@ -1,0 +1,63 @@
+{"text_id": "msg:20", "components": "", "conditions": "Manual stop => manual_stop", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:25", "components": "", "conditions": "Manual stop => manual_stop", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:59", "components": "", "conditions": "Max. acceleration => oscillation", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:100", "components": "Safety chain => safety_chain", "conditions": "open => fault", "has_condition": "safety_chain > fault", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:210", "components": "brake => mechanical_brake", "conditions": "Manual brake => manual_stop", "has_condition": "", "measures_on": "", "measured_by": "", "note": "手动制动描述整机操作，未明确制动器自身状态。"}
+{"text_id": "msg:440", "components": "", "conditions": "error => fault", "has_condition": "", "measures_on": "", "measured_by": "", "note": "BP 0 未明确指向目录部件。"}
+{"text_id": "msg:570", "components": "Pitch => pitch_system", "conditions": "too slow => deviation", "has_condition": "pitch_system > deviation", "measures_on": "", "measured_by": "", "note": "按变桨速度低于预期处理，未明示超时。"}
+{"text_id": "msg:683", "components": "Limit switch => pitch_limit_switch ; axis 3 => pitch_drive_3", "conditions": "error => fault", "has_condition": "pitch_limit_switch > fault", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:707", "components": "battery => ?", "conditions": "test => test", "has_condition": "", "measures_on": "", "measured_by": "", "note": "未区分变桨电池与 UPS 电池，Stop 未说明停机方式。"}
+{"text_id": "msg:710", "components": "Battery => ?", "conditions": "test => test", "has_condition": "", "measures_on": "", "measured_by": "", "note": "未区分变桨电池与 UPS 电池。"}
+{"text_id": "msg:716", "components": "Battery => pitch_battery ; axis 1 => pitch_drive_1", "conditions": "error => fault", "has_condition": "pitch_battery > fault", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:718", "components": "Battery => pitch_battery ; axis 3 => pitch_drive_3", "conditions": "error => fault", "has_condition": "pitch_battery > fault", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:720", "components": "Pitch batteries => pitch_battery", "conditions": "charging cycle => maintenance_operation", "has_condition": "pitch_battery > maintenance_operation", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:1070", "components": "Drive train => drivetrain", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": "监测级别未说明具体异常类型。"}
+{"text_id": "msg:2000", "components": "Brake pads => brake_pads", "conditions": "worn => wear", "has_condition": "brake_pads > wear", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:2125", "components": "brake => mechanical_brake", "conditions": "Timeout => timeout", "has_condition": "mechanical_brake > timeout", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:2550", "components": "generator fan 1 => generator_fan_1", "conditions": "Overload => overload", "has_condition": "generator_fan_1 > overload", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:2674", "components": "generator heating => generator_heater", "conditions": "Overload => overload", "has_condition": "generator_heater > overload", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:2950", "components": "Lightning protection => lightning_protection", "conditions": "defect => fault", "has_condition": "lightning_protection > fault", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:3265", "components": "Converter => frequency_converter", "conditions": "<> => deviation", "has_condition": "frequency_converter > deviation", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:3570", "components": "Grid => grid_connection", "conditions": "error => fault", "has_condition": "grid_connection > fault", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:4500", "components": "Tower => tower", "conditions": "resonance => oscillation", "has_condition": "tower > oscillation", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:4520", "components": "Tower => tower", "conditions": "oscillation => oscillation", "has_condition": "tower > oscillation", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:4540", "components": "Tower => tower", "conditions": "oscillation => oscillation", "has_condition": "tower > oscillation", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:5510", "components": "hydraulic => hydraulic_system", "conditions": "Low hydraulic pressure => low_pressure", "has_condition": "hydraulic_system > low_pressure", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:5720", "components": "Brake accumulator => brake_accumulator", "conditions": "defect => fault", "has_condition": "brake_accumulator > fault", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:6052", "components": "yaw motor => yaw_motor", "conditions": "High yaw motor current => high_current", "has_condition": "yaw_motor > high_current", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:6120", "components": "yaw => yaw_system", "conditions": "Uncontrolled yaw movement => uncontrolled_movement", "has_condition": "yaw_system > uncontrolled_movement", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:6525", "components": "anemometer 2 => anemometer_2", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": "仅列电流范围，未明示故障或越限。"}
+{"text_id": "msg:6540", "components": "anemometer => anemometer", "conditions": "Icing => icing", "has_condition": "", "measures_on": "", "measured_by": "", "note": "括号可能指检测来源，未明确风速仪本身结冰。"}
+{"text_id": "msg:6635", "components": "vane 2 => wind_vane_2", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": "仅列电流范围，未明示故障或越限。"}
+{"text_id": "msg:6682", "components": "", "conditions": "Icing => icing ; dev. => deviation", "has_condition": "", "measures_on": "", "measured_by": "", "note": "将 dev. 理解为电功率偏差，可能是结冰判据。"}
+{"text_id": "msg:7324", "components": "", "conditions": "Check => check_required", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "msg:7325", "components": "", "conditions": "failed => fault ; error => fault", "has_condition": "", "measures_on": "", "measured_by": "", "note": "两处均明示故障，未明确通信中断。"}
+{"text_id": "msg:8400", "components": "FPM => ?", "conditions": "Comm. failure => communication_failure", "has_condition": "", "measures_on": "", "measured_by": "", "note": "目录未解释 FPM，无法确认是否指场站控制器。"}
+{"text_id": "sig:323", "components": "", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "sig:80", "components": "Blade|blade 1 => blade_1 ; pitch|Pitch => pitch_system", "conditions": "", "has_condition": "", "measures_on": "blade_1 ; pitch_system", "measured_by": "", "note": ""}
+{"text_id": "sig:450", "components": "Cable => power_cable", "conditions": "", "has_condition": "", "measures_on": "power_cable", "measured_by": "", "note": ""}
+{"text_id": "sig:1624", "components": "CPU => controller", "conditions": "", "has_condition": "", "measures_on": "controller", "measured_by": "", "note": ""}
+{"text_id": "sig:49", "components": "", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "sig:51", "components": "", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "sig:90", "components": "", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "sig:9", "components": "Front bearing|Axle bearing => axle_bearing", "conditions": "", "has_condition": "", "measures_on": "axle_bearing", "measured_by": "", "note": "第二个名称明确为轴承，前后共用同一 ID。"}
+{"text_id": "sig:455", "components": "Gear oil pump|gear pump => gear_oil_system", "conditions": "", "has_condition": "", "measures_on": "gear_oil_system", "measured_by": "", "note": ""}
+{"text_id": "sig:298", "components": "Grid|Line => grid_connection", "conditions": "", "has_condition": "", "measures_on": "grid_connection", "measured_by": "", "note": ""}
+{"text_id": "sig:294", "components": "Hub|Rotor hub => rotor_hub", "conditions": "", "has_condition": "", "measures_on": "rotor_hub", "measured_by": "", "note": ""}
+{"text_id": "sig:1618", "components": "Metal particle|Metalscan => metal_particle_sensor ; g.oil => gear_oil_system", "conditions": "", "has_condition": "", "measures_on": "gear_oil_system", "measured_by": "metal_particle_sensor", "note": "将 g.oil 解作齿轮油，Metalscan 为测量传感器。"}
+{"text_id": "sig:413", "components": "axis 1 => pitch_drive_1", "conditions": "", "has_condition": "", "measures_on": "pitch_drive_1", "measured_by": "", "note": ""}
+{"text_id": "sig:414", "components": "axis 2 => pitch_drive_2", "conditions": "", "has_condition": "", "measures_on": "pitch_drive_2", "measured_by": "", "note": ""}
+{"text_id": "sig:415", "components": "axis 3 => pitch_drive_3", "conditions": "", "has_condition": "", "measures_on": "pitch_drive_3", "measured_by": "", "note": ""}
+{"text_id": "sig:24", "components": "Nacelle|nacelle => nacelle", "conditions": "", "has_condition": "", "measures_on": "nacelle", "measured_by": "", "note": "测量机舱处的室外空气温度。"}
+{"text_id": "sig:25", "components": "Nacelle|nacelle => nacelle", "conditions": "", "has_condition": "", "measures_on": "nacelle", "measured_by": "", "note": ""}
+{"text_id": "sig:91", "components": "", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "sig:7", "components": "", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "sig:10", "components": "Rear bearing|Axle bearing => axle_bearing", "conditions": "", "has_condition": "", "measures_on": "axle_bearing", "measured_by": "", "note": "第二个名称明确为轴承，前后共用同一 ID。"}
+{"text_id": "sig:1621", "components": "motor axis 1|Motor A1 => pitch_drive_1", "conditions": "", "has_condition": "", "measures_on": "pitch_drive_1", "measured_by": "", "note": ""}
+{"text_id": "sig:1622", "components": "motor axis 2|Motor A2 => pitch_drive_2", "conditions": "", "has_condition": "", "measures_on": "pitch_drive_2", "measured_by": "", "note": ""}
+{"text_id": "sig:449", "components": "Transformer cell|transformer cell => transformer_cell", "conditions": "", "has_condition": "", "measures_on": "transformer_cell", "measured_by": "", "note": ""}
+{"text_id": "sig:34", "components": "Transformer|transf. => transformer", "conditions": "", "has_condition": "", "measures_on": "transformer", "measured_by": "", "note": ""}
+{"text_id": "sig:46", "components": "", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": ""}
+{"text_id": "sig:2", "components": "", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "", "note": "仅给出风向，未指明传感器。"}
+{"text_id": "sig:1475", "components": "Wind speed Sensor 1|Wind speed 1 => anemometer_1", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "anemometer_1", "note": ""}
+{"text_id": "sig:1479", "components": "Wind speed Sensor 2|Wind speed 2 => anemometer_2", "conditions": "", "has_condition": "", "measures_on": "", "measured_by": "anemometer_2", "note": ""}

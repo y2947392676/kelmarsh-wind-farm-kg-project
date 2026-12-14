@@ -1,0 +1,12 @@
+# SHA-256 of the method files and outputs, recorded on 2026-12-01T09:57Z before the held-out labels were written.
+# Check later with: sha256sum -c eval/frozen_outputs.sha256 (run in Task2/)
+c9fbf6d6068558bbe14792eddfe82e56487b144fb978f493ddb20e06322c1cfe  data/texts.csv
+612423f7ded86f486a9e37b8fa5cffe31b6bb2b23c9e364bc207d446b0ee8023  eval/split.csv
+08c410fe17d0d010a34bb0ac1d3fc41f0ffc1d0e4b4ee54ca903487319c94b99  data/component_catalogue.csv
+dedf8788fb35c78098e70a2bc9b739a1d7c8f64092e9502cf4c7bbcd26a1b2a5  data/condition_types.csv
+b820dc3525c87f93c977c3d30bc6759373bb81507b15c728d79d67ee58b47652  build/02_baseline.py
+be65cbab95435c0239b22e2970e8c425fa17305b1fc6421e3acdfcf8f1d15328  build/t2common.py
+0878bc6f587ea8889738a32df0ef051a9520debeb64b8ee16354efafbb4e1ed1  llm/prompt.md
+a65a246ea32a298e9463a104190926ac038088a2f4886e5423f69bd4b2071531  llm/raw/claude_outputs.jsonl
+cbfba2f18536ef488be72a8b12ea3ba408d61ef8ce5f98043fd20f6ce0883528  out/baseline_raw.jsonl
+51359bacac861f09a86c95c6fd5a0692f255ad7dbb1f0c33deb15fa323a3ab43  out/llm_validated.jsonl

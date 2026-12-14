@@ -1,0 +1,56 @@
+text_id,components,conditions,has_condition,measures_on,measured_by,note
+msg:63,,Deviation => deviation,,,,wind direction is a quantity
+msg:68,,Deviation => deviation,,,,
+msg:675,Pitch measuring system => pitch_measuring_system,1><2 => deviation,pitch_measuring_system > deviation,,,
+msg:681,Limit switch => pitch_limit_switch ; axis 1 => pitch_drive_1,error => fault,pitch_limit_switch > fault,,,
+msg:682,Limit switch => pitch_limit_switch ; axis 2 => pitch_drive_2,error => fault,pitch_limit_switch > fault,,,
+msg:717,Battery => pitch_battery ; axis 2 => pitch_drive_2,error => fault,pitch_battery > fault,,,
+msg:785,brake resistor CHP => brake_resistor,Error => fault,brake_resistor > fault,,,
+msg:1050,Drivetrain => drivetrain,oscillations => oscillation,drivetrain > oscillation,,,
+msg:1055,drivetrain => drivetrain,oscillations => oscillation,drivetrain > oscillation,,,
+msg:1700,gear bearing 1 => gear_bearing,High temp. => high_temperature,gear_bearing > high_temperature,,,
+msg:3000,Frequency converter => frequency_converter,not ready => not_ready,frequency_converter > not_ready,,,
+msg:3110,Frequency converter => frequency_converter,error => fault,frequency_converter > fault,,,
+msg:3125,,Timeout => timeout,,,,connection is not clear enough to be a component
+msg:3500,Grid => grid_connection,loss => power_loss,grid_connection > power_loss,,,
+msg:4510,Tower => tower,oscillation => oscillation,tower > oscillation,,,
+msg:5000,obstacle light => obstacle_light,Breakdown => fault,obstacle_light > fault,,,
+msg:5760,Hydraulic oil => hydraulic_system,flushing operation => maintenance_operation,hydraulic_system > maintenance_operation,,,
+msg:6054,yaw => yaw_system,Easy yaw => maintenance_operation,yaw_system > maintenance_operation,,,
+msg:6200,Cable => power_cable,autounwind => maintenance_operation,power_cable > maintenance_operation,,,
+msg:6530,Anemometer => anemometer,defect => fault,anemometer > fault,,,
+msg:6690,,Icing => icing,,,,
+msg:7057,Heating/fan top box => top_box_heating_fan,faulty => fault,top_box_heating_fan > fault,,,
+msg:8000,Park master => park_master,stop => external_stop,,,,the stop is the turbine's state
+sig:359,converter => frequency_converter,,,frequency_converter,,air at the converter inlet
+sig:81,Blade|blade 2 => blade_2 ; pitch|Pitch => pitch_system,,,blade_2 ; pitch_system,,
+sig:82,Blade|blade 3 => blade_3 ; pitch|Pitch => pitch_system,,,blade_3 ; pitch_system,,
+sig:50,,,,,,no component named
+sig:4,,,,,,
+sig:297,Grid|Line => grid_connection,,,grid_connection,,
+sig:85,Grid => grid_connection,,,grid_connection,,
+sig:3,Nacelle => nacelle,,,nacelle,,
+sig:6,,,,,,
+sig:87,,,,,,
+sig:22,Stator|generator stator => generator_stator,,,generator_stator,,
+sig:260,top box => top_box,,,top_box,,
+sig:1623,motor axis 3|Motor A3 => pitch_drive_3,,,pitch_drive_3,,
+sig:492,Tower => tower,,,tower,,
+sig:1702,,,,,,
+sig:1625,Vane => wind_vane,,,,wind_vane,both vanes together
+sig:47,,,,,,
+sig:48,,,,,,
+sig:451,Yaw bearing => yaw_bearing,,,yaw_bearing,,
+sig:456,Drive train => drivetrain,,,drivetrain,,Task 1 manual table
+sig:317,Gear oil => gear_oil_system ; gearb. => gearbox,,,gear_oil_system,,Task 1 manual table links it to gearbox
+sig:117,Gear oil => gear_oil_system ; gearb. => gearbox,,,gear_oil_system,,Task 1 manual table links it to gearbox
+sig:178,Gear oil => gear_oil_system,,,gear_oil_system,,Task 1 manual table links it to gearbox
+sig:448,Gearbox => gearbox,,,gearbox,,
+sig:119,Generator bearing|bearing 1 => generator_bearing,,,generator_bearing,,
+sig:118,Generator bearing|bearing 2 => generator_bearing,,,generator_bearing,,
+sig:86,Generator => generator,,,generator,,
+sig:5,,,,,,
+sig:447,Rotor bearing => rotor_bearing,,,rotor_bearing,,
+sig:54,Rotor => rotor,,,rotor,,
+sig:491,Tower => tower,,,tower,,
+sig:1,,,,,,wind speed alone does not name the sensor

@@ -1,0 +1,3 @@
+source_id,graph_id,label,property,source_file,source_line
+KWF6,turbine:Kelmarsh_6,Kelmarsh 6,alias,Kelmarsh_WT_static.csv,7
+456,signal:drive_train_acceleration,Drive train acceleration,greenbyteSignalId,Kelmarsh_WT_dataSignalMapping.csv,12

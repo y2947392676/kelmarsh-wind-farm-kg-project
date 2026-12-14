@@ -1,0 +1,10 @@
+# Keep LF line endings so the SHA-256 values in eval/frozen_outputs.sha256 match on every checkout
+* text=auto eol=lf
+*.xlsx binary
+# Original Zenodo files: keep their bytes (and MD5) unchanged
+data/source/*.csv -text
+# Frozen files whose recorded SHA-256 (eval/frozen_outputs.sha256, 2026-12-01) is of their CRLF bytes:
+# keep the bytes as they were frozen, so the check passes on a fresh clone
+data/texts.csv -text
+eval/split.csv -text
+build/02_baseline.py -text

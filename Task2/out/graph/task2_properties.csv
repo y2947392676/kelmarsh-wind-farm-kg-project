@@ -1,0 +1,41 @@
+node,property,value,datatype,source_file,source_line
+turbine:Kelmarsh_1,alias,KWF1,,Kelmarsh_WT_static.csv,2
+turbine:Kelmarsh_1,alias,SEN 93420,,Kelmarsh_WT_static.csv,2
+turbine:Kelmarsh_1,manufacturer,Senvion,,Kelmarsh_WT_static.csv,2
+turbine:Kelmarsh_1,ratedPowerKW,2050,decimal,Kelmarsh_WT_static.csv,2
+turbine:Kelmarsh_1,hubHeightM,78.5,decimal,Kelmarsh_WT_static.csv,2
+turbine:Kelmarsh_1,rotorDiameterM,92,decimal,Kelmarsh_WT_static.csv,2
+turbine:Kelmarsh_1,commercialOperationsDate,15/04/2016,,Kelmarsh_WT_static.csv,2
+turbine:Kelmarsh_6,alias,KWF6,,Kelmarsh_WT_static.csv,7
+turbine:Kelmarsh_6,alias,SEN 93425,,Kelmarsh_WT_static.csv,7
+turbine:Kelmarsh_6,manufacturer,Senvion,,Kelmarsh_WT_static.csv,7
+turbine:Kelmarsh_6,ratedPowerKW,2050,decimal,Kelmarsh_WT_static.csv,7
+turbine:Kelmarsh_6,hubHeightM,68.5,decimal,Kelmarsh_WT_static.csv,7
+turbine:Kelmarsh_6,rotorDiameterM,92,decimal,Kelmarsh_WT_static.csv,7
+turbine:Kelmarsh_6,commercialOperationsDate,15/04/2016,,Kelmarsh_WT_static.csv,7
+signal:drive_train_acceleration,greenbyteSignalId,456,,Kelmarsh_WT_dataSignalMapping.csv,12
+signal:drive_train_acceleration,manufacturerName,Drive train osc. z 10min,,Kelmarsh_WT_dataSignalMapping.csv,12
+signal:gear_oil_inlet_pressure,greenbyteSignalId,317,,Kelmarsh_WT_dataSignalMapping.csv,16
+signal:gear_oil_inlet_pressure,manufacturerName,Pressure gearb.inlet 1s,,Kelmarsh_WT_dataSignalMapping.csv,16
+signal:gear_oil_inlet_temperature,greenbyteSignalId,117,,Kelmarsh_WT_dataSignalMapping.csv,17
+signal:gear_oil_inlet_temperature,manufacturerName,Temp. gearb. inlet 1s,,Kelmarsh_WT_dataSignalMapping.csv,17
+signal:gear_oil_temperature,greenbyteSignalId,178,,Kelmarsh_WT_dataSignalMapping.csv,19
+signal:gear_oil_temperature,manufacturerName,Gear oil temperature,,Kelmarsh_WT_dataSignalMapping.csv,19
+signal:gearbox_speed,greenbyteSignalId,448,,Kelmarsh_WT_dataSignalMapping.csv,20
+signal:gearbox_speed,manufacturerName,Gearbox speed,,Kelmarsh_WT_dataSignalMapping.csv,20
+signal:generator_bearing_front_temperature,greenbyteSignalId,119,,Kelmarsh_WT_dataSignalMapping.csv,21
+signal:generator_bearing_front_temperature,manufacturerName,Temperature of bearing 1,,Kelmarsh_WT_dataSignalMapping.csv,21
+signal:generator_bearing_rear_temperature,greenbyteSignalId,118,,Kelmarsh_WT_dataSignalMapping.csv,22
+signal:generator_bearing_rear_temperature,manufacturerName,Temperature of bearing 2,,Kelmarsh_WT_dataSignalMapping.csv,22
+signal:generator_rpm,greenbyteSignalId,86,,Kelmarsh_WT_dataSignalMapping.csv,23
+signal:generator_rpm,manufacturerName,Generator speed,,Kelmarsh_WT_dataSignalMapping.csv,23
+signal:power,greenbyteSignalId,5,,Kelmarsh_WT_dataSignalMapping.csv,35
+signal:power,manufacturerName,Actual value of active power,,Kelmarsh_WT_dataSignalMapping.csv,35
+signal:rotor_bearing_temperature,greenbyteSignalId,447,,Kelmarsh_WT_dataSignalMapping.csv,41
+signal:rotor_bearing_temperature,manufacturerName,Temperature of rotor bearing,,Kelmarsh_WT_dataSignalMapping.csv,41
+signal:rotor_speed,greenbyteSignalId,54,,Kelmarsh_WT_dataSignalMapping.csv,42
+signal:rotor_speed,manufacturerName,Value of rotor speed,,Kelmarsh_WT_dataSignalMapping.csv,42
+signal:tower_acceleration_x,greenbyteSignalId,491,,Kelmarsh_WT_dataSignalMapping.csv,48
+signal:tower_acceleration_x,manufacturerName,Tower oscill. x 1s,,Kelmarsh_WT_dataSignalMapping.csv,48
+signal:wind_speed,greenbyteSignalId,1,,Kelmarsh_WT_dataSignalMapping.csv,58
+signal:wind_speed,manufacturerName,Wind speed,,Kelmarsh_WT_dataSignalMapping.csv,58

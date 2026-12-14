@@ -1,0 +1,549 @@
+rel,source,target,evidence,method,text_id,text,spans,greenbyte_signal_id,source_file,source_line
+PART_OF,component:rotor,component:drivetrain,catalogue,,,,,,component_catalogue.csv,3
+PART_OF,component:rotor_hub,component:rotor,catalogue,,,,,,component_catalogue.csv,4
+PART_OF,component:blade,component:rotor,catalogue,,,,,,component_catalogue.csv,5
+PART_OF,component:blade_1,component:blade,catalogue,,,,,,component_catalogue.csv,6
+PART_OF,component:blade_2,component:blade,catalogue,,,,,,component_catalogue.csv,7
+PART_OF,component:blade_3,component:blade,catalogue,,,,,,component_catalogue.csv,8
+PART_OF,component:rotor_bearing,component:drivetrain,catalogue,,,,,,component_catalogue.csv,9
+PART_OF,component:axle_bearing,component:drivetrain,catalogue,,,,,,component_catalogue.csv,10
+PART_OF,component:gearbox,component:drivetrain,catalogue,,,,,,component_catalogue.csv,11
+PART_OF,component:gear_bearing,component:gearbox,catalogue,,,,,,component_catalogue.csv,12
+PART_OF,component:gear_oil_system,component:gearbox,catalogue,,,,,,component_catalogue.csv,13
+PART_OF,component:generator,component:drivetrain,catalogue,,,,,,component_catalogue.csv,14
+PART_OF,component:generator_bearing,component:generator,catalogue,,,,,,component_catalogue.csv,15
+PART_OF,component:generator_stator,component:generator,catalogue,,,,,,component_catalogue.csv,16
+PART_OF,component:generator_fan,component:generator,catalogue,,,,,,component_catalogue.csv,17
+PART_OF,component:generator_fan_1,component:generator_fan,catalogue,,,,,,component_catalogue.csv,18
+PART_OF,component:generator_fan_2,component:generator_fan,catalogue,,,,,,component_catalogue.csv,19
+PART_OF,component:generator_fan_3,component:generator_fan,catalogue,,,,,,component_catalogue.csv,20
+PART_OF,component:generator_heater,component:generator,catalogue,,,,,,component_catalogue.csv,21
+PART_OF,component:mechanical_brake,component:drivetrain,catalogue,,,,,,component_catalogue.csv,22
+PART_OF,component:brake_pads,component:mechanical_brake,catalogue,,,,,,component_catalogue.csv,23
+PART_OF,component:brake_accumulator,component:mechanical_brake,catalogue,,,,,,component_catalogue.csv,24
+PART_OF,component:pitch_system,component:rotor,catalogue,,,,,,component_catalogue.csv,26
+PART_OF,component:pitch_drive_1,component:pitch_system,catalogue,,,,,,component_catalogue.csv,27
+PART_OF,component:pitch_drive_2,component:pitch_system,catalogue,,,,,,component_catalogue.csv,28
+PART_OF,component:pitch_drive_3,component:pitch_system,catalogue,,,,,,component_catalogue.csv,29
+PART_OF,component:pitch_motor,component:pitch_system,catalogue,,,,,,component_catalogue.csv,30
+PART_OF,component:pitch_battery,component:pitch_system,catalogue,,,,,,component_catalogue.csv,31
+PART_OF,component:pitch_limit_switch,component:pitch_system,catalogue,,,,,,component_catalogue.csv,32
+PART_OF,component:pitch_measuring_system,component:pitch_system,catalogue,,,,,,component_catalogue.csv,33
+PART_OF,component:yaw_system,component:nacelle,catalogue,,,,,,component_catalogue.csv,34
+PART_OF,component:yaw_motor,component:yaw_system,catalogue,,,,,,component_catalogue.csv,35
+PART_OF,component:yaw_bearing,component:yaw_system,catalogue,,,,,,component_catalogue.csv,36
+PART_OF,component:power_cable,component:tower,catalogue,,,,,,component_catalogue.csv,38
+PART_OF,component:brake_resistor,component:frequency_converter,catalogue,,,,,,component_catalogue.csv,40
+PART_OF,component:transformer_cell,component:transformer,catalogue,,,,,,component_catalogue.csv,42
+PART_OF,component:top_box,component:nacelle,catalogue,,,,,,component_catalogue.csv,43
+PART_OF,component:top_box_heating_fan,component:top_box,catalogue,,,,,,component_catalogue.csv,44
+PART_OF,component:controller,component:top_box,catalogue,,,,,,component_catalogue.csv,45
+PART_OF,component:obstacle_light,component:nacelle,catalogue,,,,,,component_catalogue.csv,48
+PART_OF,component:anemometer,component:nacelle,catalogue,,,,,,component_catalogue.csv,50
+PART_OF,component:anemometer_1,component:anemometer,catalogue,,,,,,component_catalogue.csv,51
+PART_OF,component:anemometer_2,component:anemometer,catalogue,,,,,,component_catalogue.csv,52
+PART_OF,component:wind_vane,component:nacelle,catalogue,,,,,,component_catalogue.csv,53
+PART_OF,component:wind_vane_1,component:wind_vane,catalogue,,,,,,component_catalogue.csv,54
+PART_OF,component:wind_vane_2,component:wind_vane,catalogue,,,,,,component_catalogue.csv,55
+PART_OF,component:metal_particle_sensor,component:gear_oil_system,catalogue,,,,,,component_catalogue.csv,56
+HAS_MENTION,code:100,mention:msg:100:1,text_extraction,llm,msg:100,Safety chain open,Safety chain,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1400
+REFERS_TO,mention:msg:100:1,component:safety_chain,text_extraction,llm,msg:100,Safety chain open,Safety chain,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1400
+HAS_MENTION,code:100,mention:msg:100:2,text_extraction,llm,msg:100,Safety chain open,open,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1400
+REFERS_TO,mention:msg:100:2,condition:fault,text_extraction,llm,msg:100,Safety chain open,open,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1400
+MENTIONS,code:100,component:safety_chain,text_extraction,llm,msg:100,Safety chain open,Safety chain,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1400
+INDICATES,code:100,condition:fault,text_extraction,llm,msg:100,Safety chain open,open,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1400
+HAS_CONDITION,component:safety_chain,condition:fault,text_extraction,llm,msg:100,Safety chain open,Safety chain | open,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1400
+HAS_MENTION,code:1050,mention:msg:1050:1,text_extraction,llm,msg:1050,Drivetrain oscillations,Drivetrain,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,842
+REFERS_TO,mention:msg:1050:1,component:drivetrain,text_extraction,llm,msg:1050,Drivetrain oscillations,Drivetrain,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,842
+HAS_MENTION,code:1050,mention:msg:1050:2,text_extraction,llm,msg:1050,Drivetrain oscillations,oscillations,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,842
+REFERS_TO,mention:msg:1050:2,condition:oscillation,text_extraction,llm,msg:1050,Drivetrain oscillations,oscillations,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,842
+MENTIONS,code:1050,component:drivetrain,text_extraction,llm,msg:1050,Drivetrain oscillations,Drivetrain,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,842
+INDICATES,code:1050,condition:oscillation,text_extraction,llm,msg:1050,Drivetrain oscillations,oscillations,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,842
+HAS_CONDITION,component:drivetrain,condition:oscillation,text_extraction,llm,msg:1050,Drivetrain oscillations,Drivetrain | oscillations,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,842
+HAS_MENTION,code:1055,mention:msg:1055:1,text_extraction,llm,msg:1055,Max. drivetrain oscillations,drivetrain,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,874
+REFERS_TO,mention:msg:1055:1,component:drivetrain,text_extraction,llm,msg:1055,Max. drivetrain oscillations,drivetrain,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,874
+HAS_MENTION,code:1055,mention:msg:1055:2,text_extraction,llm,msg:1055,Max. drivetrain oscillations,Max. drivetrain oscillations,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,874
+REFERS_TO,mention:msg:1055:2,condition:oscillation,text_extraction,llm,msg:1055,Max. drivetrain oscillations,Max. drivetrain oscillations,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,874
+MENTIONS,code:1055,component:drivetrain,text_extraction,llm,msg:1055,Max. drivetrain oscillations,drivetrain,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,874
+INDICATES,code:1055,condition:oscillation,text_extraction,llm,msg:1055,Max. drivetrain oscillations,Max. drivetrain oscillations,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,874
+HAS_CONDITION,component:drivetrain,condition:oscillation,text_extraction,llm,msg:1055,Max. drivetrain oscillations,drivetrain | Max. drivetrain oscillations,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,874
+HAS_MENTION,code:1070,mention:msg:1070:1,text_extraction,llm,msg:1070,Drive train monitor level 2,Drive train,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,856
+REFERS_TO,mention:msg:1070:1,component:drivetrain,text_extraction,llm,msg:1070,Drive train monitor level 2,Drive train,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,856
+MENTIONS,code:1070,component:drivetrain,text_extraction,llm,msg:1070,Drive train monitor level 2,Drive train,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,856
+HAS_MENTION,code:1700,mention:msg:1700:1,text_extraction,llm,msg:1700,High temp. gear bearing 1,gear bearing 1,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,593
+REFERS_TO,mention:msg:1700:1,component:gear_bearing,text_extraction,llm,msg:1700,High temp. gear bearing 1,gear bearing 1,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,593
+HAS_MENTION,code:1700,mention:msg:1700:2,text_extraction,llm,msg:1700,High temp. gear bearing 1,High temp.,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,593
+REFERS_TO,mention:msg:1700:2,condition:high_temperature,text_extraction,llm,msg:1700,High temp. gear bearing 1,High temp.,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,593
+MENTIONS,code:1700,component:gear_bearing,text_extraction,llm,msg:1700,High temp. gear bearing 1,gear bearing 1,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,593
+INDICATES,code:1700,condition:high_temperature,text_extraction,llm,msg:1700,High temp. gear bearing 1,High temp.,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,593
+HAS_CONDITION,component:gear_bearing,condition:high_temperature,text_extraction,llm,msg:1700,High temp. gear bearing 1,gear bearing 1 | High temp.,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,593
+HAS_MENTION,code:20,mention:msg:20:1,text_extraction,llm,msg:20,Manual stop - on site,Manual stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1102
+REFERS_TO,mention:msg:20:1,condition:manual_stop,text_extraction,llm,msg:20,Manual stop - on site,Manual stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1102
+INDICATES,code:20,condition:manual_stop,text_extraction,llm,msg:20,Manual stop - on site,Manual stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1102
+HAS_MENTION,code:2000,mention:msg:2000:1,text_extraction,llm,msg:2000,Brake pads worn,Brake pads,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1313
+REFERS_TO,mention:msg:2000:1,component:brake_pads,text_extraction,llm,msg:2000,Brake pads worn,Brake pads,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1313
+HAS_MENTION,code:2000,mention:msg:2000:2,text_extraction,llm,msg:2000,Brake pads worn,worn,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1313
+REFERS_TO,mention:msg:2000:2,condition:wear,text_extraction,llm,msg:2000,Brake pads worn,worn,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1313
+MENTIONS,code:2000,component:brake_pads,text_extraction,llm,msg:2000,Brake pads worn,Brake pads,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1313
+INDICATES,code:2000,condition:wear,text_extraction,llm,msg:2000,Brake pads worn,worn,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1313
+HAS_CONDITION,component:brake_pads,condition:wear,text_extraction,llm,msg:2000,Brake pads worn,Brake pads | worn,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1313
+HAS_MENTION,code:210,mention:msg:210:1,text_extraction,llm,msg:210,Manual brake,brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1114
+REFERS_TO,mention:msg:210:1,component:mechanical_brake,text_extraction,llm,msg:210,Manual brake,brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1114
+HAS_MENTION,code:210,mention:msg:210:2,text_extraction,llm,msg:210,Manual brake,Manual brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1114
+REFERS_TO,mention:msg:210:2,condition:manual_stop,text_extraction,llm,msg:210,Manual brake,Manual brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1114
+MENTIONS,code:210,component:mechanical_brake,text_extraction,llm,msg:210,Manual brake,brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1114
+INDICATES,code:210,condition:manual_stop,text_extraction,llm,msg:210,Manual brake,Manual brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1114
+HAS_MENTION,code:2125,mention:msg:2125:1,text_extraction,llm,msg:2125,Timeout brake closed,brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1132
+REFERS_TO,mention:msg:2125:1,component:mechanical_brake,text_extraction,llm,msg:2125,Timeout brake closed,brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1132
+HAS_MENTION,code:2125,mention:msg:2125:2,text_extraction,llm,msg:2125,Timeout brake closed,Timeout,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1132
+REFERS_TO,mention:msg:2125:2,condition:timeout,text_extraction,llm,msg:2125,Timeout brake closed,Timeout,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1132
+MENTIONS,code:2125,component:mechanical_brake,text_extraction,llm,msg:2125,Timeout brake closed,brake,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1132
+INDICATES,code:2125,condition:timeout,text_extraction,llm,msg:2125,Timeout brake closed,Timeout,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1132
+HAS_CONDITION,component:mechanical_brake,condition:timeout,text_extraction,llm,msg:2125,Timeout brake closed,brake | Timeout,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1132
+HAS_MENTION,code:25,mention:msg:25:1,text_extraction,llm,msg:25,Manual stop without login,Manual stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8871
+REFERS_TO,mention:msg:25:1,condition:manual_stop,text_extraction,llm,msg:25,Manual stop without login,Manual stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8871
+INDICATES,code:25,condition:manual_stop,text_extraction,llm,msg:25,Manual stop without login,Manual stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8871
+HAS_MENTION,code:2550,mention:msg:2550:1,text_extraction,llm,msg:2550,Overload generator fan 1,generator fan 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6639
+REFERS_TO,mention:msg:2550:1,component:generator_fan_1,text_extraction,llm,msg:2550,Overload generator fan 1,generator fan 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6639
+HAS_MENTION,code:2550,mention:msg:2550:2,text_extraction,llm,msg:2550,Overload generator fan 1,Overload,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6639
+REFERS_TO,mention:msg:2550:2,condition:overload,text_extraction,llm,msg:2550,Overload generator fan 1,Overload,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6639
+MENTIONS,code:2550,component:generator_fan_1,text_extraction,llm,msg:2550,Overload generator fan 1,generator fan 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6639
+INDICATES,code:2550,condition:overload,text_extraction,llm,msg:2550,Overload generator fan 1,Overload,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6639
+HAS_CONDITION,component:generator_fan_1,condition:overload,text_extraction,llm,msg:2550,Overload generator fan 1,generator fan 1 | Overload,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6639
+HAS_MENTION,code:2674,mention:msg:2674:1,text_extraction,llm,msg:2674,Overload generator heating,generator heating,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1204
+REFERS_TO,mention:msg:2674:1,component:generator_heater,text_extraction,llm,msg:2674,Overload generator heating,generator heating,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1204
+HAS_MENTION,code:2674,mention:msg:2674:2,text_extraction,llm,msg:2674,Overload generator heating,Overload,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1204
+REFERS_TO,mention:msg:2674:2,condition:overload,text_extraction,llm,msg:2674,Overload generator heating,Overload,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1204
+MENTIONS,code:2674,component:generator_heater,text_extraction,llm,msg:2674,Overload generator heating,generator heating,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1204
+INDICATES,code:2674,condition:overload,text_extraction,llm,msg:2674,Overload generator heating,Overload,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1204
+HAS_CONDITION,component:generator_heater,condition:overload,text_extraction,llm,msg:2674,Overload generator heating,generator heating | Overload,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1204
+HAS_MENTION,code:2950,mention:msg:2950:1,text_extraction,llm,msg:2950,Lightning protection defect,Lightning protection,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,975
+REFERS_TO,mention:msg:2950:1,component:lightning_protection,text_extraction,llm,msg:2950,Lightning protection defect,Lightning protection,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,975
+HAS_MENTION,code:2950,mention:msg:2950:2,text_extraction,llm,msg:2950,Lightning protection defect,defect,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,975
+REFERS_TO,mention:msg:2950:2,condition:fault,text_extraction,llm,msg:2950,Lightning protection defect,defect,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,975
+MENTIONS,code:2950,component:lightning_protection,text_extraction,llm,msg:2950,Lightning protection defect,Lightning protection,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,975
+INDICATES,code:2950,condition:fault,text_extraction,llm,msg:2950,Lightning protection defect,defect,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,975
+HAS_CONDITION,component:lightning_protection,condition:fault,text_extraction,llm,msg:2950,Lightning protection defect,Lightning protection | defect,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,975
+HAS_MENTION,code:3000,mention:msg:3000:1,text_extraction,llm,msg:3000,Frequency converter not ready,Frequency converter,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,618
+REFERS_TO,mention:msg:3000:1,component:frequency_converter,text_extraction,llm,msg:3000,Frequency converter not ready,Frequency converter,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,618
+HAS_MENTION,code:3000,mention:msg:3000:2,text_extraction,llm,msg:3000,Frequency converter not ready,not ready,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,618
+REFERS_TO,mention:msg:3000:2,condition:not_ready,text_extraction,llm,msg:3000,Frequency converter not ready,not ready,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,618
+MENTIONS,code:3000,component:frequency_converter,text_extraction,llm,msg:3000,Frequency converter not ready,Frequency converter,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,618
+INDICATES,code:3000,condition:not_ready,text_extraction,llm,msg:3000,Frequency converter not ready,not ready,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,618
+HAS_CONDITION,component:frequency_converter,condition:not_ready,text_extraction,llm,msg:3000,Frequency converter not ready,Frequency converter | not ready,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,618
+HAS_MENTION,code:3110,mention:msg:3110:1,text_extraction,llm,msg:3110,Frequency converter error,Frequency converter,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8932
+REFERS_TO,mention:msg:3110:1,component:frequency_converter,text_extraction,llm,msg:3110,Frequency converter error,Frequency converter,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8932
+HAS_MENTION,code:3110,mention:msg:3110:2,text_extraction,llm,msg:3110,Frequency converter error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8932
+REFERS_TO,mention:msg:3110:2,condition:fault,text_extraction,llm,msg:3110,Frequency converter error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8932
+MENTIONS,code:3110,component:frequency_converter,text_extraction,llm,msg:3110,Frequency converter error,Frequency converter,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8932
+INDICATES,code:3110,condition:fault,text_extraction,llm,msg:3110,Frequency converter error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8932
+HAS_CONDITION,component:frequency_converter,condition:fault,text_extraction,llm,msg:3110,Frequency converter error,Frequency converter | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8932
+HAS_MENTION,code:3125,mention:msg:3125:1,text_extraction,llm,msg:3125,Timeout ready for connection,Timeout,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,636
+REFERS_TO,mention:msg:3125:1,condition:timeout,text_extraction,llm,msg:3125,Timeout ready for connection,Timeout,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,636
+INDICATES,code:3125,condition:timeout,text_extraction,llm,msg:3125,Timeout ready for connection,Timeout,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,636
+HAS_MENTION,code:3265,mention:msg:3265:1,text_extraction,llm,msg:3265,Converter torque <> setpoint,Converter,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,831
+REFERS_TO,mention:msg:3265:1,component:frequency_converter,text_extraction,llm,msg:3265,Converter torque <> setpoint,Converter,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,831
+HAS_MENTION,code:3265,mention:msg:3265:2,text_extraction,llm,msg:3265,Converter torque <> setpoint,<>,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,831
+REFERS_TO,mention:msg:3265:2,condition:deviation,text_extraction,llm,msg:3265,Converter torque <> setpoint,<>,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,831
+MENTIONS,code:3265,component:frequency_converter,text_extraction,llm,msg:3265,Converter torque <> setpoint,Converter,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,831
+INDICATES,code:3265,condition:deviation,text_extraction,llm,msg:3265,Converter torque <> setpoint,<>,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,831
+HAS_CONDITION,component:frequency_converter,condition:deviation,text_extraction,llm,msg:3265,Converter torque <> setpoint,Converter | <>,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,831
+HAS_MENTION,code:3500,mention:msg:3500:1,text_extraction,llm,msg:3500,Grid loss,Grid,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,2855
+REFERS_TO,mention:msg:3500:1,component:grid_connection,text_extraction,llm,msg:3500,Grid loss,Grid,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,2855
+HAS_MENTION,code:3500,mention:msg:3500:2,text_extraction,llm,msg:3500,Grid loss,loss,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,2855
+REFERS_TO,mention:msg:3500:2,condition:power_loss,text_extraction,llm,msg:3500,Grid loss,loss,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,2855
+MENTIONS,code:3500,component:grid_connection,text_extraction,llm,msg:3500,Grid loss,Grid,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,2855
+INDICATES,code:3500,condition:power_loss,text_extraction,llm,msg:3500,Grid loss,loss,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,2855
+HAS_CONDITION,component:grid_connection,condition:power_loss,text_extraction,llm,msg:3500,Grid loss,Grid | loss,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,2855
+HAS_MENTION,code:3570,mention:msg:3570:1,text_extraction,llm,msg:3570,Grid error,Grid,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,834
+REFERS_TO,mention:msg:3570:1,component:grid_connection,text_extraction,llm,msg:3570,Grid error,Grid,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,834
+HAS_MENTION,code:3570,mention:msg:3570:2,text_extraction,llm,msg:3570,Grid error,error,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,834
+REFERS_TO,mention:msg:3570:2,condition:fault,text_extraction,llm,msg:3570,Grid error,error,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,834
+MENTIONS,code:3570,component:grid_connection,text_extraction,llm,msg:3570,Grid error,Grid,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,834
+INDICATES,code:3570,condition:fault,text_extraction,llm,msg:3570,Grid error,error,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,834
+HAS_CONDITION,component:grid_connection,condition:fault,text_extraction,llm,msg:3570,Grid error,Grid | error,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,834
+HAS_MENTION,code:440,mention:msg:440:1,text_extraction,llm,msg:440,Repeating error BP 0,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9397
+REFERS_TO,mention:msg:440:1,condition:fault,text_extraction,llm,msg:440,Repeating error BP 0,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9397
+INDICATES,code:440,condition:fault,text_extraction,llm,msg:440,Repeating error BP 0,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9397
+HAS_MENTION,code:4500,mention:msg:4500:1,text_extraction,llm,msg:4500,Tower resonance,Tower,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,5091
+REFERS_TO,mention:msg:4500:1,component:tower,text_extraction,llm,msg:4500,Tower resonance,Tower,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,5091
+HAS_MENTION,code:4500,mention:msg:4500:2,text_extraction,llm,msg:4500,Tower resonance,resonance,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,5091
+REFERS_TO,mention:msg:4500:2,condition:oscillation,text_extraction,llm,msg:4500,Tower resonance,resonance,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,5091
+MENTIONS,code:4500,component:tower,text_extraction,llm,msg:4500,Tower resonance,Tower,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,5091
+INDICATES,code:4500,condition:oscillation,text_extraction,llm,msg:4500,Tower resonance,resonance,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,5091
+HAS_CONDITION,component:tower,condition:oscillation,text_extraction,llm,msg:4500,Tower resonance,Tower | resonance,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,5091
+HAS_MENTION,code:4510,mention:msg:4510:1,text_extraction,llm,msg:4510,Tower oscillation Y level 1,Tower,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1419
+REFERS_TO,mention:msg:4510:1,component:tower,text_extraction,llm,msg:4510,Tower oscillation Y level 1,Tower,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1419
+HAS_MENTION,code:4510,mention:msg:4510:2,text_extraction,llm,msg:4510,Tower oscillation Y level 1,oscillation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1419
+REFERS_TO,mention:msg:4510:2,condition:oscillation,text_extraction,llm,msg:4510,Tower oscillation Y level 1,oscillation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1419
+MENTIONS,code:4510,component:tower,text_extraction,llm,msg:4510,Tower oscillation Y level 1,Tower,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1419
+INDICATES,code:4510,condition:oscillation,text_extraction,llm,msg:4510,Tower oscillation Y level 1,oscillation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1419
+HAS_CONDITION,component:tower,condition:oscillation,text_extraction,llm,msg:4510,Tower oscillation Y level 1,Tower | oscillation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1419
+HAS_MENTION,code:4520,mention:msg:4520:1,text_extraction,llm,msg:4520,Tower oscillation X level 1,Tower,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,2811
+REFERS_TO,mention:msg:4520:1,component:tower,text_extraction,llm,msg:4520,Tower oscillation X level 1,Tower,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,2811
+HAS_MENTION,code:4520,mention:msg:4520:2,text_extraction,llm,msg:4520,Tower oscillation X level 1,oscillation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,2811
+REFERS_TO,mention:msg:4520:2,condition:oscillation,text_extraction,llm,msg:4520,Tower oscillation X level 1,oscillation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,2811
+MENTIONS,code:4520,component:tower,text_extraction,llm,msg:4520,Tower oscillation X level 1,Tower,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,2811
+INDICATES,code:4520,condition:oscillation,text_extraction,llm,msg:4520,Tower oscillation X level 1,oscillation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,2811
+HAS_CONDITION,component:tower,condition:oscillation,text_extraction,llm,msg:4520,Tower oscillation X level 1,Tower | oscillation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,2811
+HAS_MENTION,code:4540,mention:msg:4540:1,text_extraction,llm,msg:4540,Tower oscillation X level 2,Tower,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,4592
+REFERS_TO,mention:msg:4540:1,component:tower,text_extraction,llm,msg:4540,Tower oscillation X level 2,Tower,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,4592
+HAS_MENTION,code:4540,mention:msg:4540:2,text_extraction,llm,msg:4540,Tower oscillation X level 2,oscillation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,4592
+REFERS_TO,mention:msg:4540:2,condition:oscillation,text_extraction,llm,msg:4540,Tower oscillation X level 2,oscillation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,4592
+MENTIONS,code:4540,component:tower,text_extraction,llm,msg:4540,Tower oscillation X level 2,Tower,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,4592
+INDICATES,code:4540,condition:oscillation,text_extraction,llm,msg:4540,Tower oscillation X level 2,oscillation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,4592
+HAS_CONDITION,component:tower,condition:oscillation,text_extraction,llm,msg:4540,Tower oscillation X level 2,Tower | oscillation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,4592
+HAS_MENTION,code:5000,mention:msg:5000:1,text_extraction,llm,msg:5000,Breakdown obstacle light,obstacle light,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,1305
+REFERS_TO,mention:msg:5000:1,component:obstacle_light,text_extraction,llm,msg:5000,Breakdown obstacle light,obstacle light,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,1305
+HAS_MENTION,code:5000,mention:msg:5000:2,text_extraction,llm,msg:5000,Breakdown obstacle light,Breakdown,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,1305
+REFERS_TO,mention:msg:5000:2,condition:fault,text_extraction,llm,msg:5000,Breakdown obstacle light,Breakdown,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,1305
+MENTIONS,code:5000,component:obstacle_light,text_extraction,llm,msg:5000,Breakdown obstacle light,obstacle light,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,1305
+INDICATES,code:5000,condition:fault,text_extraction,llm,msg:5000,Breakdown obstacle light,Breakdown,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,1305
+HAS_CONDITION,component:obstacle_light,condition:fault,text_extraction,llm,msg:5000,Breakdown obstacle light,obstacle light | Breakdown,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,1305
+HAS_MENTION,code:5510,mention:msg:5510:1,text_extraction,llm,msg:5510,Low hydraulic pressure,hydraulic,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6628
+REFERS_TO,mention:msg:5510:1,component:hydraulic_system,text_extraction,llm,msg:5510,Low hydraulic pressure,hydraulic,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6628
+HAS_MENTION,code:5510,mention:msg:5510:2,text_extraction,llm,msg:5510,Low hydraulic pressure,Low hydraulic pressure,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6628
+REFERS_TO,mention:msg:5510:2,condition:low_pressure,text_extraction,llm,msg:5510,Low hydraulic pressure,Low hydraulic pressure,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6628
+MENTIONS,code:5510,component:hydraulic_system,text_extraction,llm,msg:5510,Low hydraulic pressure,hydraulic,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6628
+INDICATES,code:5510,condition:low_pressure,text_extraction,llm,msg:5510,Low hydraulic pressure,Low hydraulic pressure,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6628
+HAS_CONDITION,component:hydraulic_system,condition:low_pressure,text_extraction,llm,msg:5510,Low hydraulic pressure,hydraulic | Low hydraulic pressure,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6628
+HAS_MENTION,code:570,mention:msg:570:1,text_extraction,llm,msg:570,Pitch too slow BP180,Pitch,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,497
+REFERS_TO,mention:msg:570:1,component:pitch_system,text_extraction,llm,msg:570,Pitch too slow BP180,Pitch,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,497
+HAS_MENTION,code:570,mention:msg:570:2,text_extraction,llm,msg:570,Pitch too slow BP180,too slow,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,497
+REFERS_TO,mention:msg:570:2,condition:deviation,text_extraction,llm,msg:570,Pitch too slow BP180,too slow,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,497
+MENTIONS,code:570,component:pitch_system,text_extraction,llm,msg:570,Pitch too slow BP180,Pitch,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,497
+INDICATES,code:570,condition:deviation,text_extraction,llm,msg:570,Pitch too slow BP180,too slow,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,497
+HAS_CONDITION,component:pitch_system,condition:deviation,text_extraction,llm,msg:570,Pitch too slow BP180,Pitch | too slow,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,497
+HAS_MENTION,code:5720,mention:msg:5720:1,text_extraction,llm,msg:5720,Brake accumulator defect,Brake accumulator,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,620
+REFERS_TO,mention:msg:5720:1,component:brake_accumulator,text_extraction,llm,msg:5720,Brake accumulator defect,Brake accumulator,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,620
+HAS_MENTION,code:5720,mention:msg:5720:2,text_extraction,llm,msg:5720,Brake accumulator defect,defect,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,620
+REFERS_TO,mention:msg:5720:2,condition:fault,text_extraction,llm,msg:5720,Brake accumulator defect,defect,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,620
+MENTIONS,code:5720,component:brake_accumulator,text_extraction,llm,msg:5720,Brake accumulator defect,Brake accumulator,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,620
+INDICATES,code:5720,condition:fault,text_extraction,llm,msg:5720,Brake accumulator defect,defect,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,620
+HAS_CONDITION,component:brake_accumulator,condition:fault,text_extraction,llm,msg:5720,Brake accumulator defect,Brake accumulator | defect,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,620
+HAS_MENTION,code:5760,mention:msg:5760:1,text_extraction,llm,msg:5760,Hydraulic oil flushing operation,Hydraulic oil,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,47
+REFERS_TO,mention:msg:5760:1,component:hydraulic_system,text_extraction,llm,msg:5760,Hydraulic oil flushing operation,Hydraulic oil,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,47
+HAS_MENTION,code:5760,mention:msg:5760:2,text_extraction,llm,msg:5760,Hydraulic oil flushing operation,flushing operation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,47
+REFERS_TO,mention:msg:5760:2,condition:maintenance_operation,text_extraction,llm,msg:5760,Hydraulic oil flushing operation,flushing operation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,47
+MENTIONS,code:5760,component:hydraulic_system,text_extraction,llm,msg:5760,Hydraulic oil flushing operation,Hydraulic oil,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,47
+INDICATES,code:5760,condition:maintenance_operation,text_extraction,llm,msg:5760,Hydraulic oil flushing operation,flushing operation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,47
+HAS_CONDITION,component:hydraulic_system,condition:maintenance_operation,text_extraction,llm,msg:5760,Hydraulic oil flushing operation,Hydraulic oil | flushing operation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,47
+HAS_MENTION,code:59,mention:msg:59:1,text_extraction,llm,msg:59,Max. acceleration,Max. acceleration,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,3329
+REFERS_TO,mention:msg:59:1,condition:oscillation,text_extraction,llm,msg:59,Max. acceleration,Max. acceleration,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,3329
+INDICATES,code:59,condition:oscillation,text_extraction,llm,msg:59,Max. acceleration,Max. acceleration,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,3329
+HAS_MENTION,code:6052,mention:msg:6052:1,text_extraction,llm,msg:6052,High yaw motor current,yaw motor,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,419
+REFERS_TO,mention:msg:6052:1,component:yaw_motor,text_extraction,llm,msg:6052,High yaw motor current,yaw motor,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,419
+HAS_MENTION,code:6052,mention:msg:6052:2,text_extraction,llm,msg:6052,High yaw motor current,High yaw motor current,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,419
+REFERS_TO,mention:msg:6052:2,condition:high_current,text_extraction,llm,msg:6052,High yaw motor current,High yaw motor current,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,419
+MENTIONS,code:6052,component:yaw_motor,text_extraction,llm,msg:6052,High yaw motor current,yaw motor,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,419
+INDICATES,code:6052,condition:high_current,text_extraction,llm,msg:6052,High yaw motor current,High yaw motor current,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,419
+HAS_CONDITION,component:yaw_motor,condition:high_current,text_extraction,llm,msg:6052,High yaw motor current,yaw motor | High yaw motor current,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,419
+HAS_MENTION,code:6054,mention:msg:6054:1,text_extraction,llm,msg:6054,Easy yaw,yaw,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,421
+REFERS_TO,mention:msg:6054:1,component:yaw_system,text_extraction,llm,msg:6054,Easy yaw,yaw,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,421
+HAS_MENTION,code:6054,mention:msg:6054:2,text_extraction,llm,msg:6054,Easy yaw,Easy yaw,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,421
+REFERS_TO,mention:msg:6054:2,condition:maintenance_operation,text_extraction,llm,msg:6054,Easy yaw,Easy yaw,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,421
+MENTIONS,code:6054,component:yaw_system,text_extraction,llm,msg:6054,Easy yaw,yaw,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,421
+INDICATES,code:6054,condition:maintenance_operation,text_extraction,llm,msg:6054,Easy yaw,Easy yaw,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,421
+HAS_CONDITION,component:yaw_system,condition:maintenance_operation,text_extraction,llm,msg:6054,Easy yaw,yaw | Easy yaw,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,421
+HAS_MENTION,code:6120,mention:msg:6120:1,text_extraction,llm,msg:6120,Uncontrolled yaw movement,yaw,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,8840
+REFERS_TO,mention:msg:6120:1,component:yaw_system,text_extraction,llm,msg:6120,Uncontrolled yaw movement,yaw,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,8840
+HAS_MENTION,code:6120,mention:msg:6120:2,text_extraction,llm,msg:6120,Uncontrolled yaw movement,Uncontrolled yaw movement,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,8840
+REFERS_TO,mention:msg:6120:2,condition:uncontrolled_movement,text_extraction,llm,msg:6120,Uncontrolled yaw movement,Uncontrolled yaw movement,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,8840
+MENTIONS,code:6120,component:yaw_system,text_extraction,llm,msg:6120,Uncontrolled yaw movement,yaw,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,8840
+INDICATES,code:6120,condition:uncontrolled_movement,text_extraction,llm,msg:6120,Uncontrolled yaw movement,Uncontrolled yaw movement,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,8840
+HAS_CONDITION,component:yaw_system,condition:uncontrolled_movement,text_extraction,llm,msg:6120,Uncontrolled yaw movement,yaw | Uncontrolled yaw movement,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,8840
+HAS_MENTION,code:6200,mention:msg:6200:1,text_extraction,llm,msg:6200,Cable autounwind,Cable,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,486
+REFERS_TO,mention:msg:6200:1,component:power_cable,text_extraction,llm,msg:6200,Cable autounwind,Cable,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,486
+HAS_MENTION,code:6200,mention:msg:6200:2,text_extraction,llm,msg:6200,Cable autounwind,autounwind,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,486
+REFERS_TO,mention:msg:6200:2,condition:maintenance_operation,text_extraction,llm,msg:6200,Cable autounwind,autounwind,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,486
+MENTIONS,code:6200,component:power_cable,text_extraction,llm,msg:6200,Cable autounwind,Cable,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,486
+INDICATES,code:6200,condition:maintenance_operation,text_extraction,llm,msg:6200,Cable autounwind,autounwind,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,486
+HAS_CONDITION,component:power_cable,condition:maintenance_operation,text_extraction,llm,msg:6200,Cable autounwind,Cable | autounwind,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,486
+HAS_MENTION,code:63,mention:msg:63:1,text_extraction,llm,msg:63,Deviation of wind direction>45°,Deviation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11931
+REFERS_TO,mention:msg:63:1,condition:deviation,text_extraction,llm,msg:63,Deviation of wind direction>45°,Deviation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11931
+INDICATES,code:63,condition:deviation,text_extraction,llm,msg:63,Deviation of wind direction>45°,Deviation,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11931
+HAS_MENTION,code:6525,mention:msg:6525:1,text_extraction,llm,msg:6525,4-20mA anemometer 2,anemometer 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9366
+REFERS_TO,mention:msg:6525:1,component:anemometer_2,text_extraction,llm,msg:6525,4-20mA anemometer 2,anemometer 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9366
+MENTIONS,code:6525,component:anemometer_2,text_extraction,llm,msg:6525,4-20mA anemometer 2,anemometer 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9366
+HAS_MENTION,code:6530,mention:msg:6530:1,text_extraction,llm,msg:6530,Anemometer defect,Anemometer,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9368
+REFERS_TO,mention:msg:6530:1,component:anemometer,text_extraction,llm,msg:6530,Anemometer defect,Anemometer,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9368
+HAS_MENTION,code:6530,mention:msg:6530:2,text_extraction,llm,msg:6530,Anemometer defect,defect,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9368
+REFERS_TO,mention:msg:6530:2,condition:fault,text_extraction,llm,msg:6530,Anemometer defect,defect,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9368
+MENTIONS,code:6530,component:anemometer,text_extraction,llm,msg:6530,Anemometer defect,Anemometer,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9368
+INDICATES,code:6530,condition:fault,text_extraction,llm,msg:6530,Anemometer defect,defect,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9368
+HAS_CONDITION,component:anemometer,condition:fault,text_extraction,llm,msg:6530,Anemometer defect,Anemometer | defect,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9368
+HAS_MENTION,code:6540,mention:msg:6540:1,text_extraction,llm,msg:6540,Icing (anemometer),anemometer,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,11
+REFERS_TO,mention:msg:6540:1,component:anemometer,text_extraction,llm,msg:6540,Icing (anemometer),anemometer,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,11
+HAS_MENTION,code:6540,mention:msg:6540:2,text_extraction,llm,msg:6540,Icing (anemometer),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,11
+REFERS_TO,mention:msg:6540:2,condition:icing,text_extraction,llm,msg:6540,Icing (anemometer),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,11
+MENTIONS,code:6540,component:anemometer,text_extraction,llm,msg:6540,Icing (anemometer),anemometer,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,11
+INDICATES,code:6540,condition:icing,text_extraction,llm,msg:6540,Icing (anemometer),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,11
+HAS_MENTION,code:6635,mention:msg:6635:1,text_extraction,llm,msg:6635,4-20 mA vane 2,vane 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9367
+REFERS_TO,mention:msg:6635:1,component:wind_vane_2,text_extraction,llm,msg:6635,4-20 mA vane 2,vane 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9367
+MENTIONS,code:6635,component:wind_vane_2,text_extraction,llm,msg:6635,4-20 mA vane 2,vane 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9367
+HAS_MENTION,code:6682,mention:msg:6682:1,text_extraction,llm,msg:6682,Icing (dev. electr. power),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9920
+REFERS_TO,mention:msg:6682:1,condition:icing,text_extraction,llm,msg:6682,Icing (dev. electr. power),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9920
+INDICATES,code:6682,condition:icing,text_extraction,llm,msg:6682,Icing (dev. electr. power),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9920
+HAS_MENTION,code:6690,mention:msg:6690:1,text_extraction,llm,msg:6690,Icing (stop),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9921
+REFERS_TO,mention:msg:6690:1,condition:icing,text_extraction,llm,msg:6690,Icing (stop),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9921
+INDICATES,code:6690,condition:icing,text_extraction,llm,msg:6690,Icing (stop),Icing,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9921
+HAS_MENTION,code:675,mention:msg:675:1,text_extraction,llm,msg:675,Pitch measuring system 1><2,Pitch measuring system,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1215
+REFERS_TO,mention:msg:675:1,component:pitch_measuring_system,text_extraction,llm,msg:675,Pitch measuring system 1><2,Pitch measuring system,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1215
+HAS_MENTION,code:675,mention:msg:675:2,text_extraction,llm,msg:675,Pitch measuring system 1><2,1><2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1215
+REFERS_TO,mention:msg:675:2,condition:deviation,text_extraction,llm,msg:675,Pitch measuring system 1><2,1><2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1215
+MENTIONS,code:675,component:pitch_measuring_system,text_extraction,llm,msg:675,Pitch measuring system 1><2,Pitch measuring system,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1215
+INDICATES,code:675,condition:deviation,text_extraction,llm,msg:675,Pitch measuring system 1><2,1><2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1215
+HAS_CONDITION,component:pitch_measuring_system,condition:deviation,text_extraction,llm,msg:675,Pitch measuring system 1><2,Pitch measuring system | 1><2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1215
+HAS_MENTION,code:68,mention:msg:68:1,text_extraction,llm,msg:68,Deviation winddirection > 60°,Deviation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8692
+REFERS_TO,mention:msg:68:1,condition:deviation,text_extraction,llm,msg:68,Deviation winddirection > 60°,Deviation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8692
+INDICATES,code:68,condition:deviation,text_extraction,llm,msg:68,Deviation winddirection > 60°,Deviation,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8692
+HAS_MENTION,code:681,mention:msg:681:1,text_extraction,llm,msg:681,Limit switch error 95° axis 1,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+REFERS_TO,mention:msg:681:1,component:pitch_limit_switch,text_extraction,llm,msg:681,Limit switch error 95° axis 1,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+HAS_MENTION,code:681,mention:msg:681:2,text_extraction,llm,msg:681,Limit switch error 95° axis 1,axis 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+REFERS_TO,mention:msg:681:2,component:pitch_drive_1,text_extraction,llm,msg:681,Limit switch error 95° axis 1,axis 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+HAS_MENTION,code:681,mention:msg:681:3,text_extraction,llm,msg:681,Limit switch error 95° axis 1,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+REFERS_TO,mention:msg:681:3,condition:fault,text_extraction,llm,msg:681,Limit switch error 95° axis 1,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+MENTIONS,code:681,component:pitch_limit_switch,text_extraction,llm,msg:681,Limit switch error 95° axis 1,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+MENTIONS,code:681,component:pitch_drive_1,text_extraction,llm,msg:681,Limit switch error 95° axis 1,axis 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+INDICATES,code:681,condition:fault,text_extraction,llm,msg:681,Limit switch error 95° axis 1,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+HAS_CONDITION,component:pitch_limit_switch,condition:fault,text_extraction,llm,msg:681,Limit switch error 95° axis 1,Limit switch | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+HAS_MENTION,code:682,mention:msg:682:1,text_extraction,llm,msg:682,Limit switch error 95° axis 2,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+REFERS_TO,mention:msg:682:1,component:pitch_limit_switch,text_extraction,llm,msg:682,Limit switch error 95° axis 2,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+HAS_MENTION,code:682,mention:msg:682:2,text_extraction,llm,msg:682,Limit switch error 95° axis 2,axis 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+REFERS_TO,mention:msg:682:2,component:pitch_drive_2,text_extraction,llm,msg:682,Limit switch error 95° axis 2,axis 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+HAS_MENTION,code:682,mention:msg:682:3,text_extraction,llm,msg:682,Limit switch error 95° axis 2,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+REFERS_TO,mention:msg:682:3,condition:fault,text_extraction,llm,msg:682,Limit switch error 95° axis 2,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+MENTIONS,code:682,component:pitch_limit_switch,text_extraction,llm,msg:682,Limit switch error 95° axis 2,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+MENTIONS,code:682,component:pitch_drive_2,text_extraction,llm,msg:682,Limit switch error 95° axis 2,axis 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+INDICATES,code:682,condition:fault,text_extraction,llm,msg:682,Limit switch error 95° axis 2,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+HAS_CONDITION,component:pitch_limit_switch,condition:fault,text_extraction,llm,msg:682,Limit switch error 95° axis 2,Limit switch | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+HAS_MENTION,code:683,mention:msg:683:1,text_extraction,llm,msg:683,Limit switch error 95° axis 3,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+REFERS_TO,mention:msg:683:1,component:pitch_limit_switch,text_extraction,llm,msg:683,Limit switch error 95° axis 3,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+HAS_MENTION,code:683,mention:msg:683:2,text_extraction,llm,msg:683,Limit switch error 95° axis 3,axis 3,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+REFERS_TO,mention:msg:683:2,component:pitch_drive_3,text_extraction,llm,msg:683,Limit switch error 95° axis 3,axis 3,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+HAS_MENTION,code:683,mention:msg:683:3,text_extraction,llm,msg:683,Limit switch error 95° axis 3,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+REFERS_TO,mention:msg:683:3,condition:fault,text_extraction,llm,msg:683,Limit switch error 95° axis 3,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+MENTIONS,code:683,component:pitch_limit_switch,text_extraction,llm,msg:683,Limit switch error 95° axis 3,Limit switch,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+MENTIONS,code:683,component:pitch_drive_3,text_extraction,llm,msg:683,Limit switch error 95° axis 3,axis 3,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+INDICATES,code:683,condition:fault,text_extraction,llm,msg:683,Limit switch error 95° axis 3,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+HAS_CONDITION,component:pitch_limit_switch,condition:fault,text_extraction,llm,msg:683,Limit switch error 95° axis 3,Limit switch | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+HAS_MENTION,code:7057,mention:msg:7057:1,text_extraction,llm,msg:7057,Heating/fan top box faulty,Heating/fan top box,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11
+REFERS_TO,mention:msg:7057:1,component:top_box_heating_fan,text_extraction,llm,msg:7057,Heating/fan top box faulty,Heating/fan top box,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11
+HAS_MENTION,code:7057,mention:msg:7057:2,text_extraction,llm,msg:7057,Heating/fan top box faulty,faulty,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11
+REFERS_TO,mention:msg:7057:2,condition:fault,text_extraction,llm,msg:7057,Heating/fan top box faulty,faulty,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11
+MENTIONS,code:7057,component:top_box_heating_fan,text_extraction,llm,msg:7057,Heating/fan top box faulty,Heating/fan top box,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11
+INDICATES,code:7057,condition:fault,text_extraction,llm,msg:7057,Heating/fan top box faulty,faulty,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11
+HAS_CONDITION,component:top_box_heating_fan,condition:fault,text_extraction,llm,msg:7057,Heating/fan top box faulty,Heating/fan top box | faulty,,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11
+HAS_MENTION,code:707,mention:msg:707:1,text_extraction,llm,msg:707,Stop battery test,battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8826
+HAS_MENTION,code:707,mention:msg:707:2,text_extraction,llm,msg:707,Stop battery test,battery test,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8826
+REFERS_TO,mention:msg:707:2,condition:test,text_extraction,llm,msg:707,Stop battery test,battery test,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8826
+INDICATES,code:707,condition:test,text_extraction,llm,msg:707,Stop battery test,battery test,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8826
+HAS_MENTION,code:710,mention:msg:710:1,text_extraction,llm,msg:710,Battery test,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,33
+HAS_MENTION,code:710,mention:msg:710:2,text_extraction,llm,msg:710,Battery test,Battery test,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,33
+REFERS_TO,mention:msg:710:2,condition:test,text_extraction,llm,msg:710,Battery test,Battery test,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,33
+INDICATES,code:710,condition:test,text_extraction,llm,msg:710,Battery test,Battery test,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,33
+HAS_MENTION,code:716,mention:msg:716:1,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+REFERS_TO,mention:msg:716:1,component:pitch_battery,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+HAS_MENTION,code:716,mention:msg:716:2,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,axis 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+REFERS_TO,mention:msg:716:2,component:pitch_drive_1,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,axis 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+HAS_MENTION,code:716,mention:msg:716:3,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+REFERS_TO,mention:msg:716:3,condition:fault,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+MENTIONS,code:716,component:pitch_battery,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+MENTIONS,code:716,component:pitch_drive_1,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,axis 1,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+INDICATES,code:716,condition:fault,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+HAS_CONDITION,component:pitch_battery,condition:fault,text_extraction,llm,msg:716,Battery charge cycle axis 1 error,Battery | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+HAS_MENTION,code:717,mention:msg:717:1,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+REFERS_TO,mention:msg:717:1,component:pitch_battery,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+HAS_MENTION,code:717,mention:msg:717:2,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,axis 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+REFERS_TO,mention:msg:717:2,component:pitch_drive_2,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,axis 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+HAS_MENTION,code:717,mention:msg:717:3,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+REFERS_TO,mention:msg:717:3,condition:fault,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+MENTIONS,code:717,component:pitch_battery,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+MENTIONS,code:717,component:pitch_drive_2,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,axis 2,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+INDICATES,code:717,condition:fault,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+HAS_CONDITION,component:pitch_battery,condition:fault,text_extraction,llm,msg:717,Battery charge cycle axis 2 error,Battery | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+HAS_MENTION,code:718,mention:msg:718:1,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+REFERS_TO,mention:msg:718:1,component:pitch_battery,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+HAS_MENTION,code:718,mention:msg:718:2,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,axis 3,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+REFERS_TO,mention:msg:718:2,component:pitch_drive_3,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,axis 3,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+HAS_MENTION,code:718,mention:msg:718:3,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+REFERS_TO,mention:msg:718:3,condition:fault,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+MENTIONS,code:718,component:pitch_battery,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,Battery,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+MENTIONS,code:718,component:pitch_drive_3,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,axis 3,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+INDICATES,code:718,condition:fault,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+HAS_CONDITION,component:pitch_battery,condition:fault,text_extraction,llm,msg:718,Battery charge cycle axis 3 error,Battery | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+HAS_MENTION,code:720,mention:msg:720:1,text_extraction,llm,msg:720,Pitch batteries charging cycle,Pitch batteries,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7600
+REFERS_TO,mention:msg:720:1,component:pitch_battery,text_extraction,llm,msg:720,Pitch batteries charging cycle,Pitch batteries,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7600
+HAS_MENTION,code:720,mention:msg:720:2,text_extraction,llm,msg:720,Pitch batteries charging cycle,charging cycle,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7600
+REFERS_TO,mention:msg:720:2,condition:maintenance_operation,text_extraction,llm,msg:720,Pitch batteries charging cycle,charging cycle,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7600
+MENTIONS,code:720,component:pitch_battery,text_extraction,llm,msg:720,Pitch batteries charging cycle,Pitch batteries,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7600
+INDICATES,code:720,condition:maintenance_operation,text_extraction,llm,msg:720,Pitch batteries charging cycle,charging cycle,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7600
+HAS_CONDITION,component:pitch_battery,condition:maintenance_operation,text_extraction,llm,msg:720,Pitch batteries charging cycle,Pitch batteries | charging cycle,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7600
+HAS_MENTION,code:7324,mention:msg:7324:1,text_extraction,llm,msg:7324,Check time synchronization,Check,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7134
+REFERS_TO,mention:msg:7324:1,condition:check_required,text_extraction,llm,msg:7324,Check time synchronization,Check,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7134
+INDICATES,code:7324,condition:check_required,text_extraction,llm,msg:7324,Check time synchronization,Check,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7134
+HAS_MENTION,code:7325,mention:msg:7325:1,text_extraction,llm,msg:7325,Time sync. failed (SNTP error),failed | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6704
+REFERS_TO,mention:msg:7325:1,condition:fault,text_extraction,llm,msg:7325,Time sync. failed (SNTP error),failed | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6704
+INDICATES,code:7325,condition:fault,text_extraction,llm,msg:7325,Time sync. failed (SNTP error),failed | error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6704
+HAS_MENTION,code:785,mention:msg:785:1,text_extraction,llm,msg:785,Error brake resistor CHP,brake resistor CHP,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7617
+REFERS_TO,mention:msg:785:1,component:brake_resistor,text_extraction,llm,msg:785,Error brake resistor CHP,brake resistor CHP,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7617
+HAS_MENTION,code:785,mention:msg:785:2,text_extraction,llm,msg:785,Error brake resistor CHP,Error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7617
+REFERS_TO,mention:msg:785:2,condition:fault,text_extraction,llm,msg:785,Error brake resistor CHP,Error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7617
+MENTIONS,code:785,component:brake_resistor,text_extraction,llm,msg:785,Error brake resistor CHP,brake resistor CHP,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7617
+INDICATES,code:785,condition:fault,text_extraction,llm,msg:785,Error brake resistor CHP,Error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7617
+HAS_CONDITION,component:brake_resistor,condition:fault,text_extraction,llm,msg:785,Error brake resistor CHP,brake resistor CHP | Error,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7617
+HAS_MENTION,code:8000,mention:msg:8000:1,text_extraction,llm,msg:8000,Park master stop,Park master,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,604
+REFERS_TO,mention:msg:8000:1,component:park_master,text_extraction,llm,msg:8000,Park master stop,Park master,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,604
+HAS_MENTION,code:8000,mention:msg:8000:2,text_extraction,llm,msg:8000,Park master stop,stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,604
+REFERS_TO,mention:msg:8000:2,condition:external_stop,text_extraction,llm,msg:8000,Park master stop,stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,604
+MENTIONS,code:8000,component:park_master,text_extraction,llm,msg:8000,Park master stop,Park master,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,604
+INDICATES,code:8000,condition:external_stop,text_extraction,llm,msg:8000,Park master stop,stop,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,604
+HAS_MENTION,code:8400,mention:msg:8400:1,text_extraction,llm,msg:8400,Comm. failure FPM,FPM,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,610
+HAS_MENTION,code:8400,mention:msg:8400:2,text_extraction,llm,msg:8400,Comm. failure FPM,Comm. failure,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,610
+REFERS_TO,mention:msg:8400:2,condition:communication_failure,text_extraction,llm,msg:8400,Comm. failure FPM,Comm. failure,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,610
+INDICATES,code:8400,condition:communication_failure,text_extraction,llm,msg:8400,Comm. failure FPM,Comm. failure,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,610
+HAS_MENTION,signal:gb_10,mention:sig:10:1,text_extraction,llm,sig:10,Rear bearing temperature | Axle bearing temperature 2,Rear bearing | Axle bearing,,Kelmarsh_WT_dataSignalMapping.csv,40
+REFERS_TO,mention:sig:10:1,component:axle_bearing,text_extraction,llm,sig:10,Rear bearing temperature | Axle bearing temperature 2,Rear bearing | Axle bearing,,Kelmarsh_WT_dataSignalMapping.csv,40
+MEASURES_ON,signal:gb_10,component:axle_bearing,text_extraction,llm,sig:10,Rear bearing temperature | Axle bearing temperature 2,Rear bearing | Axle bearing,10,Kelmarsh_WT_dataSignalMapping.csv,40
+HAS_MENTION,signal:gear_oil_inlet_temperature,mention:sig:117:1,text_extraction,llm,sig:117,Gear oil inlet temperature | Temp. gearb. inlet 1s,Gear oil,,Kelmarsh_WT_dataSignalMapping.csv,17
+REFERS_TO,mention:sig:117:1,component:gear_oil_system,text_extraction,llm,sig:117,Gear oil inlet temperature | Temp. gearb. inlet 1s,Gear oil,,Kelmarsh_WT_dataSignalMapping.csv,17
+HAS_MENTION,signal:gear_oil_inlet_temperature,mention:sig:117:2,text_extraction,llm,sig:117,Gear oil inlet temperature | Temp. gearb. inlet 1s,gearb.,,Kelmarsh_WT_dataSignalMapping.csv,17
+REFERS_TO,mention:sig:117:2,component:gearbox,text_extraction,llm,sig:117,Gear oil inlet temperature | Temp. gearb. inlet 1s,gearb.,,Kelmarsh_WT_dataSignalMapping.csv,17
+MEASURES_ON,signal:gear_oil_inlet_temperature,component:gear_oil_system,text_extraction,llm,sig:117,Gear oil inlet temperature | Temp. gearb. inlet 1s,Gear oil,117,Kelmarsh_WT_dataSignalMapping.csv,17
+HAS_MENTION,signal:generator_bearing_rear_temperature,mention:sig:118:1,text_extraction,llm,sig:118,Generator bearing rear temperature | Temperature of bearing 2,Generator bearing | bearing 2,,Kelmarsh_WT_dataSignalMapping.csv,22
+REFERS_TO,mention:sig:118:1,component:generator_bearing,text_extraction,llm,sig:118,Generator bearing rear temperature | Temperature of bearing 2,Generator bearing | bearing 2,,Kelmarsh_WT_dataSignalMapping.csv,22
+MEASURES_ON,signal:generator_bearing_rear_temperature,component:generator_bearing,text_extraction,llm,sig:118,Generator bearing rear temperature | Temperature of bearing 2,Generator bearing | bearing 2,118,Kelmarsh_WT_dataSignalMapping.csv,22
+HAS_MENTION,signal:generator_bearing_front_temperature,mention:sig:119:1,text_extraction,llm,sig:119,Generator bearing front temperature | Temperature of bearing 1,Generator bearing | bearing 1,,Kelmarsh_WT_dataSignalMapping.csv,21
+REFERS_TO,mention:sig:119:1,component:generator_bearing,text_extraction,llm,sig:119,Generator bearing front temperature | Temperature of bearing 1,Generator bearing | bearing 1,,Kelmarsh_WT_dataSignalMapping.csv,21
+MEASURES_ON,signal:generator_bearing_front_temperature,component:generator_bearing,text_extraction,llm,sig:119,Generator bearing front temperature | Temperature of bearing 1,Generator bearing | bearing 1,119,Kelmarsh_WT_dataSignalMapping.csv,21
+HAS_MENTION,signal:gb_1475,mention:sig:1475:1,text_extraction,llm,sig:1475,Wind speed Sensor 1 | Wind speed 1 1s,Wind speed Sensor 1 | Wind speed 1,,Kelmarsh_WT_dataSignalMapping.csv,59
+REFERS_TO,mention:sig:1475:1,component:anemometer_1,text_extraction,llm,sig:1475,Wind speed Sensor 1 | Wind speed 1 1s,Wind speed Sensor 1 | Wind speed 1,,Kelmarsh_WT_dataSignalMapping.csv,59
+MEASURED_BY,signal:gb_1475,component:anemometer_1,text_extraction,llm,sig:1475,Wind speed Sensor 1 | Wind speed 1 1s,Wind speed Sensor 1 | Wind speed 1,1475,Kelmarsh_WT_dataSignalMapping.csv,59
+HAS_MENTION,signal:gb_1479,mention:sig:1479:1,text_extraction,llm,sig:1479,Wind speed Sensor 2 | Wind speed 2 1s,Wind speed Sensor 2 | Wind speed 2,,Kelmarsh_WT_dataSignalMapping.csv,60
+REFERS_TO,mention:sig:1479:1,component:anemometer_2,text_extraction,llm,sig:1479,Wind speed Sensor 2 | Wind speed 2 1s,Wind speed Sensor 2 | Wind speed 2,,Kelmarsh_WT_dataSignalMapping.csv,60
+MEASURED_BY,signal:gb_1479,component:anemometer_2,text_extraction,llm,sig:1479,Wind speed Sensor 2 | Wind speed 2 1s,Wind speed Sensor 2 | Wind speed 2,1479,Kelmarsh_WT_dataSignalMapping.csv,60
+HAS_MENTION,signal:gb_1618,mention:sig:1618:1,text_extraction,llm,sig:1618,Metal particle count | Metalscan particl. g.oil,Metal particle | Metalscan,,Kelmarsh_WT_dataSignalMapping.csv,28
+REFERS_TO,mention:sig:1618:1,component:metal_particle_sensor,text_extraction,llm,sig:1618,Metal particle count | Metalscan particl. g.oil,Metal particle | Metalscan,,Kelmarsh_WT_dataSignalMapping.csv,28
+HAS_MENTION,signal:gb_1618,mention:sig:1618:2,text_extraction,llm,sig:1618,Metal particle count | Metalscan particl. g.oil,g.oil,,Kelmarsh_WT_dataSignalMapping.csv,28
+REFERS_TO,mention:sig:1618:2,component:gear_oil_system,text_extraction,llm,sig:1618,Metal particle count | Metalscan particl. g.oil,g.oil,,Kelmarsh_WT_dataSignalMapping.csv,28
+MEASURES_ON,signal:gb_1618,component:gear_oil_system,text_extraction,llm,sig:1618,Metal particle count | Metalscan particl. g.oil,g.oil,1618,Kelmarsh_WT_dataSignalMapping.csv,28
+MEASURED_BY,signal:gb_1618,component:metal_particle_sensor,text_extraction,llm,sig:1618,Metal particle count | Metalscan particl. g.oil,Metal particle | Metalscan,1618,Kelmarsh_WT_dataSignalMapping.csv,28
+HAS_MENTION,signal:gb_1621,mention:sig:1621:1,text_extraction,llm,sig:1621,Temperature motor axis 1 | Temp. Motor A1 1s,motor axis 1 | Motor A1,,Kelmarsh_WT_dataSignalMapping.csv,45
+REFERS_TO,mention:sig:1621:1,component:pitch_drive_1,text_extraction,llm,sig:1621,Temperature motor axis 1 | Temp. Motor A1 1s,motor axis 1 | Motor A1,,Kelmarsh_WT_dataSignalMapping.csv,45
+MEASURES_ON,signal:gb_1621,component:pitch_drive_1,text_extraction,llm,sig:1621,Temperature motor axis 1 | Temp. Motor A1 1s,motor axis 1 | Motor A1,1621,Kelmarsh_WT_dataSignalMapping.csv,45
+HAS_MENTION,signal:gb_1622,mention:sig:1622:1,text_extraction,llm,sig:1622,Temperature motor axis 2 | Temp. Motor A2 1s,motor axis 2 | Motor A2,,Kelmarsh_WT_dataSignalMapping.csv,46
+REFERS_TO,mention:sig:1622:1,component:pitch_drive_2,text_extraction,llm,sig:1622,Temperature motor axis 2 | Temp. Motor A2 1s,motor axis 2 | Motor A2,,Kelmarsh_WT_dataSignalMapping.csv,46
+MEASURES_ON,signal:gb_1622,component:pitch_drive_2,text_extraction,llm,sig:1622,Temperature motor axis 2 | Temp. Motor A2 1s,motor axis 2 | Motor A2,1622,Kelmarsh_WT_dataSignalMapping.csv,46
+HAS_MENTION,signal:gb_1623,mention:sig:1623:1,text_extraction,llm,sig:1623,Temperature motor axis 3 | Temp. Motor A3 1s,motor axis 3 | Motor A3,,Kelmarsh_WT_dataSignalMapping.csv,47
+REFERS_TO,mention:sig:1623:1,component:pitch_drive_3,text_extraction,llm,sig:1623,Temperature motor axis 3 | Temp. Motor A3 1s,motor axis 3 | Motor A3,,Kelmarsh_WT_dataSignalMapping.csv,47
+MEASURES_ON,signal:gb_1623,component:pitch_drive_3,text_extraction,llm,sig:1623,Temperature motor axis 3 | Temp. Motor A3 1s,motor axis 3 | Motor A3,1623,Kelmarsh_WT_dataSignalMapping.csv,47
+HAS_MENTION,signal:gb_1624,mention:sig:1624:1,text_extraction,llm,sig:1624,CPU temperature | CPU temperature 1s,CPU,,Kelmarsh_WT_dataSignalMapping.csv,8
+REFERS_TO,mention:sig:1624:1,component:controller,text_extraction,llm,sig:1624,CPU temperature | CPU temperature 1s,CPU,,Kelmarsh_WT_dataSignalMapping.csv,8
+MEASURES_ON,signal:gb_1624,component:controller,text_extraction,llm,sig:1624,CPU temperature | CPU temperature 1s,CPU,1624,Kelmarsh_WT_dataSignalMapping.csv,8
+HAS_MENTION,signal:gb_1625,mention:sig:1625:1,text_extraction,llm,sig:1625,Vane position 1+2 | Vane position 1+2 1s,Vane,,Kelmarsh_WT_dataSignalMapping.csv,53
+REFERS_TO,mention:sig:1625:1,component:wind_vane,text_extraction,llm,sig:1625,Vane position 1+2 | Vane position 1+2 1s,Vane,,Kelmarsh_WT_dataSignalMapping.csv,53
+MEASURED_BY,signal:gb_1625,component:wind_vane,text_extraction,llm,sig:1625,Vane position 1+2 | Vane position 1+2 1s,Vane,1625,Kelmarsh_WT_dataSignalMapping.csv,53
+HAS_MENTION,signal:gear_oil_temperature,mention:sig:178:1,text_extraction,llm,sig:178,Gear oil temperature | Gear oil temperature,Gear oil,,Kelmarsh_WT_dataSignalMapping.csv,19
+REFERS_TO,mention:sig:178:1,component:gear_oil_system,text_extraction,llm,sig:178,Gear oil temperature | Gear oil temperature,Gear oil,,Kelmarsh_WT_dataSignalMapping.csv,19
+MEASURES_ON,signal:gear_oil_temperature,component:gear_oil_system,text_extraction,llm,sig:178,Gear oil temperature | Gear oil temperature,Gear oil,178,Kelmarsh_WT_dataSignalMapping.csv,19
+HAS_MENTION,signal:gb_22,mention:sig:22:1,text_extraction,llm,sig:22,Stator temperature 1 | Temperature for generator stator,Stator | generator stator,,Kelmarsh_WT_dataSignalMapping.csv,43
+REFERS_TO,mention:sig:22:1,component:generator_stator,text_extraction,llm,sig:22,Stator temperature 1 | Temperature for generator stator,Stator | generator stator,,Kelmarsh_WT_dataSignalMapping.csv,43
+MEASURES_ON,signal:gb_22,component:generator_stator,text_extraction,llm,sig:22,Stator temperature 1 | Temperature for generator stator,Stator | generator stator,22,Kelmarsh_WT_dataSignalMapping.csv,43
+HAS_MENTION,signal:gb_24,mention:sig:24:1,text_extraction,llm,sig:24,Nacelle ambient temperature | Outdoor temp. nacelle,Nacelle,,Kelmarsh_WT_dataSignalMapping.csv,32
+REFERS_TO,mention:sig:24:1,component:nacelle,text_extraction,llm,sig:24,Nacelle ambient temperature | Outdoor temp. nacelle,Nacelle,,Kelmarsh_WT_dataSignalMapping.csv,32
+MEASURES_ON,signal:gb_24,component:nacelle,text_extraction,llm,sig:24,Nacelle ambient temperature | Outdoor temp. nacelle,Nacelle,24,Kelmarsh_WT_dataSignalMapping.csv,32
+HAS_MENTION,signal:gb_25,mention:sig:25:1,text_extraction,llm,sig:25,Nacelle temperature | Inside temperature nacelle,Nacelle,,Kelmarsh_WT_dataSignalMapping.csv,34
+REFERS_TO,mention:sig:25:1,component:nacelle,text_extraction,llm,sig:25,Nacelle temperature | Inside temperature nacelle,Nacelle,,Kelmarsh_WT_dataSignalMapping.csv,34
+MEASURES_ON,signal:gb_25,component:nacelle,text_extraction,llm,sig:25,Nacelle temperature | Inside temperature nacelle,Nacelle,25,Kelmarsh_WT_dataSignalMapping.csv,34
+HAS_MENTION,signal:gb_260,mention:sig:260:1,text_extraction,llm,sig:260,Temp. top box | Top box temperature,top box,,Kelmarsh_WT_dataSignalMapping.csv,44
+REFERS_TO,mention:sig:260:1,component:top_box,text_extraction,llm,sig:260,Temp. top box | Top box temperature,top box,,Kelmarsh_WT_dataSignalMapping.csv,44
+MEASURES_ON,signal:gb_260,component:top_box,text_extraction,llm,sig:260,Temp. top box | Top box temperature,top box,260,Kelmarsh_WT_dataSignalMapping.csv,44
+HAS_MENTION,signal:gb_294,mention:sig:294:1,text_extraction,llm,sig:294,Hub temperature | Rotor hub temperature,Hub | Rotor hub,,Kelmarsh_WT_dataSignalMapping.csv,27
+REFERS_TO,mention:sig:294:1,component:rotor_hub,text_extraction,llm,sig:294,Hub temperature | Rotor hub temperature,Hub | Rotor hub,,Kelmarsh_WT_dataSignalMapping.csv,27
+MEASURES_ON,signal:gb_294,component:rotor_hub,text_extraction,llm,sig:294,Hub temperature | Rotor hub temperature,Hub | Rotor hub,294,Kelmarsh_WT_dataSignalMapping.csv,27
+HAS_MENTION,signal:gb_297,mention:sig:297:1,text_extraction,llm,sig:297,Grid current | Line current,Grid | Line,,Kelmarsh_WT_dataSignalMapping.csv,24
+REFERS_TO,mention:sig:297:1,component:grid_connection,text_extraction,llm,sig:297,Grid current | Line current,Grid | Line,,Kelmarsh_WT_dataSignalMapping.csv,24
+MEASURES_ON,signal:gb_297,component:grid_connection,text_extraction,llm,sig:297,Grid current | Line current,Grid | Line,297,Kelmarsh_WT_dataSignalMapping.csv,24
+HAS_MENTION,signal:gb_298,mention:sig:298:1,text_extraction,llm,sig:298,Grid voltage | Line voltage,Grid | Line,,Kelmarsh_WT_dataSignalMapping.csv,26
+REFERS_TO,mention:sig:298:1,component:grid_connection,text_extraction,llm,sig:298,Grid voltage | Line voltage,Grid | Line,,Kelmarsh_WT_dataSignalMapping.csv,26
+MEASURES_ON,signal:gb_298,component:grid_connection,text_extraction,llm,sig:298,Grid voltage | Line voltage,Grid | Line,298,Kelmarsh_WT_dataSignalMapping.csv,26
+HAS_MENTION,signal:gb_3,mention:sig:3:1,text_extraction,llm,sig:3,Nacelle position | Nacelle orientation,Nacelle,,Kelmarsh_WT_dataSignalMapping.csv,33
+REFERS_TO,mention:sig:3:1,component:nacelle,text_extraction,llm,sig:3,Nacelle position | Nacelle orientation,Nacelle,,Kelmarsh_WT_dataSignalMapping.csv,33
+MEASURES_ON,signal:gb_3,component:nacelle,text_extraction,llm,sig:3,Nacelle position | Nacelle orientation,Nacelle,3,Kelmarsh_WT_dataSignalMapping.csv,33
+HAS_MENTION,signal:gear_oil_inlet_pressure,mention:sig:317:1,text_extraction,llm,sig:317,Gear oil inlet pressure | Pressure gearb.inlet 1s,Gear oil,,Kelmarsh_WT_dataSignalMapping.csv,16
+REFERS_TO,mention:sig:317:1,component:gear_oil_system,text_extraction,llm,sig:317,Gear oil inlet pressure | Pressure gearb.inlet 1s,Gear oil,,Kelmarsh_WT_dataSignalMapping.csv,16
+HAS_MENTION,signal:gear_oil_inlet_pressure,mention:sig:317:2,text_extraction,llm,sig:317,Gear oil inlet pressure | Pressure gearb.inlet 1s,gearb.,,Kelmarsh_WT_dataSignalMapping.csv,16
+REFERS_TO,mention:sig:317:2,component:gearbox,text_extraction,llm,sig:317,Gear oil inlet pressure | Pressure gearb.inlet 1s,gearb.,,Kelmarsh_WT_dataSignalMapping.csv,16
+MEASURES_ON,signal:gear_oil_inlet_pressure,component:gear_oil_system,text_extraction,llm,sig:317,Gear oil inlet pressure | Pressure gearb.inlet 1s,Gear oil,317,Kelmarsh_WT_dataSignalMapping.csv,16
+HAS_MENTION,signal:gb_34,mention:sig:34:1,text_extraction,llm,sig:34,Transformer temperature | Temp. transf.,Transformer | transf.,,Kelmarsh_WT_dataSignalMapping.csv,51
+REFERS_TO,mention:sig:34:1,component:transformer,text_extraction,llm,sig:34,Transformer temperature | Temp. transf.,Transformer | transf.,,Kelmarsh_WT_dataSignalMapping.csv,51
+MEASURES_ON,signal:gb_34,component:transformer,text_extraction,llm,sig:34,Transformer temperature | Temp. transf.,Transformer | transf.,34,Kelmarsh_WT_dataSignalMapping.csv,51
+HAS_MENTION,signal:gb_359,mention:sig:359:1,text_extraction,llm,sig:359,Ambient temperature (converter) | Temperature of converter inlet air,converter,,Kelmarsh_WT_dataSignalMapping.csv,2
+REFERS_TO,mention:sig:359:1,component:frequency_converter,text_extraction,llm,sig:359,Ambient temperature (converter) | Temperature of converter inlet air,converter,,Kelmarsh_WT_dataSignalMapping.csv,2
+MEASURES_ON,signal:gb_359,component:frequency_converter,text_extraction,llm,sig:359,Ambient temperature (converter) | Temperature of converter inlet air,converter,359,Kelmarsh_WT_dataSignalMapping.csv,2
+HAS_MENTION,signal:gb_413,mention:sig:413:1,text_extraction,llm,sig:413,Motor current axis 1 | Current axis 1 1s,axis 1,,Kelmarsh_WT_dataSignalMapping.csv,29
+REFERS_TO,mention:sig:413:1,component:pitch_drive_1,text_extraction,llm,sig:413,Motor current axis 1 | Current axis 1 1s,axis 1,,Kelmarsh_WT_dataSignalMapping.csv,29
+MEASURES_ON,signal:gb_413,component:pitch_drive_1,text_extraction,llm,sig:413,Motor current axis 1 | Current axis 1 1s,axis 1,413,Kelmarsh_WT_dataSignalMapping.csv,29
+HAS_MENTION,signal:gb_414,mention:sig:414:1,text_extraction,llm,sig:414,Motor current axis 2 | Current axis 2 1s,axis 2,,Kelmarsh_WT_dataSignalMapping.csv,30
+REFERS_TO,mention:sig:414:1,component:pitch_drive_2,text_extraction,llm,sig:414,Motor current axis 2 | Current axis 2 1s,axis 2,,Kelmarsh_WT_dataSignalMapping.csv,30
+MEASURES_ON,signal:gb_414,component:pitch_drive_2,text_extraction,llm,sig:414,Motor current axis 2 | Current axis 2 1s,axis 2,414,Kelmarsh_WT_dataSignalMapping.csv,30
+HAS_MENTION,signal:gb_415,mention:sig:415:1,text_extraction,llm,sig:415,Motor current axis 3 | Current axis 3 1s,axis 3,,Kelmarsh_WT_dataSignalMapping.csv,31
+REFERS_TO,mention:sig:415:1,component:pitch_drive_3,text_extraction,llm,sig:415,Motor current axis 3 | Current axis 3 1s,axis 3,,Kelmarsh_WT_dataSignalMapping.csv,31
+MEASURES_ON,signal:gb_415,component:pitch_drive_3,text_extraction,llm,sig:415,Motor current axis 3 | Current axis 3 1s,axis 3,415,Kelmarsh_WT_dataSignalMapping.csv,31
+HAS_MENTION,signal:rotor_bearing_temperature,mention:sig:447:1,text_extraction,llm,sig:447,Rotor bearing temp | Temperature of rotor bearing,Rotor bearing,,Kelmarsh_WT_dataSignalMapping.csv,41
+REFERS_TO,mention:sig:447:1,component:rotor_bearing,text_extraction,llm,sig:447,Rotor bearing temp | Temperature of rotor bearing,Rotor bearing,,Kelmarsh_WT_dataSignalMapping.csv,41
+MEASURES_ON,signal:rotor_bearing_temperature,component:rotor_bearing,text_extraction,llm,sig:447,Rotor bearing temp | Temperature of rotor bearing,Rotor bearing,447,Kelmarsh_WT_dataSignalMapping.csv,41
+HAS_MENTION,signal:gearbox_speed,mention:sig:448:1,text_extraction,llm,sig:448,Gearbox speed | Gearbox speed,Gearbox,,Kelmarsh_WT_dataSignalMapping.csv,20
+REFERS_TO,mention:sig:448:1,component:gearbox,text_extraction,llm,sig:448,Gearbox speed | Gearbox speed,Gearbox,,Kelmarsh_WT_dataSignalMapping.csv,20
+MEASURES_ON,signal:gearbox_speed,component:gearbox,text_extraction,llm,sig:448,Gearbox speed | Gearbox speed,Gearbox,448,Kelmarsh_WT_dataSignalMapping.csv,20
+HAS_MENTION,signal:gb_449,mention:sig:449:1,text_extraction,llm,sig:449,Transformer cell temperature | Temp. transformer cell,Transformer cell,,Kelmarsh_WT_dataSignalMapping.csv,50
+REFERS_TO,mention:sig:449:1,component:transformer_cell,text_extraction,llm,sig:449,Transformer cell temperature | Temp. transformer cell,Transformer cell,,Kelmarsh_WT_dataSignalMapping.csv,50
+MEASURES_ON,signal:gb_449,component:transformer_cell,text_extraction,llm,sig:449,Transformer cell temperature | Temp. transformer cell,Transformer cell,449,Kelmarsh_WT_dataSignalMapping.csv,50
+HAS_MENTION,signal:gb_450,mention:sig:450:1,text_extraction,llm,sig:450,Cable windings from calibration point | Cable winding: number of windings from calibration point,Cable,,Kelmarsh_WT_dataSignalMapping.csv,7
+REFERS_TO,mention:sig:450:1,component:power_cable,text_extraction,llm,sig:450,Cable windings from calibration point | Cable winding: number of windings from calibration point,Cable,,Kelmarsh_WT_dataSignalMapping.csv,7
+MEASURES_ON,signal:gb_450,component:power_cable,text_extraction,llm,sig:450,Cable windings from calibration point | Cable winding: number of windings from calibration point,Cable,450,Kelmarsh_WT_dataSignalMapping.csv,7
+HAS_MENTION,signal:gb_451,mention:sig:451:1,text_extraction,llm,sig:451,Yaw bearing angle | Angle of rotation of yaw bearing relative to geographical north,Yaw bearing | yaw bearing,,Kelmarsh_WT_dataSignalMapping.csv,61
+REFERS_TO,mention:sig:451:1,component:yaw_bearing,text_extraction,llm,sig:451,Yaw bearing angle | Angle of rotation of yaw bearing relative to geographical north,Yaw bearing | yaw bearing,,Kelmarsh_WT_dataSignalMapping.csv,61
+MEASURES_ON,signal:gb_451,component:yaw_bearing,text_extraction,llm,sig:451,Yaw bearing angle | Angle of rotation of yaw bearing relative to geographical north,Yaw bearing | yaw bearing,451,Kelmarsh_WT_dataSignalMapping.csv,61
+HAS_MENTION,signal:gb_455,mention:sig:455:1,text_extraction,llm,sig:455,Gear oil pump pressure | Pressure gear pump 1s,Gear oil pump | gear pump,,Kelmarsh_WT_dataSignalMapping.csv,18
+REFERS_TO,mention:sig:455:1,component:gear_oil_system,text_extraction,llm,sig:455,Gear oil pump pressure | Pressure gear pump 1s,Gear oil pump | gear pump,,Kelmarsh_WT_dataSignalMapping.csv,18
+MEASURES_ON,signal:gb_455,component:gear_oil_system,text_extraction,llm,sig:455,Gear oil pump pressure | Pressure gear pump 1s,Gear oil pump | gear pump,455,Kelmarsh_WT_dataSignalMapping.csv,18
+HAS_MENTION,signal:drive_train_acceleration,mention:sig:456:1,text_extraction,llm,sig:456,Drive train acceleration | Drive train osc. z 10min,Drive train,,Kelmarsh_WT_dataSignalMapping.csv,12
+REFERS_TO,mention:sig:456:1,component:drivetrain,text_extraction,llm,sig:456,Drive train acceleration | Drive train osc. z 10min,Drive train,,Kelmarsh_WT_dataSignalMapping.csv,12
+MEASURES_ON,signal:drive_train_acceleration,component:drivetrain,text_extraction,llm,sig:456,Drive train acceleration | Drive train osc. z 10min,Drive train,456,Kelmarsh_WT_dataSignalMapping.csv,12
+HAS_MENTION,signal:tower_acceleration_x,mention:sig:491:1,text_extraction,llm,sig:491,Tower Acceleration X | Tower oscill. x 1s,Tower,,Kelmarsh_WT_dataSignalMapping.csv,48
+REFERS_TO,mention:sig:491:1,component:tower,text_extraction,llm,sig:491,Tower Acceleration X | Tower oscill. x 1s,Tower,,Kelmarsh_WT_dataSignalMapping.csv,48
+MEASURES_ON,signal:tower_acceleration_x,component:tower,text_extraction,llm,sig:491,Tower Acceleration X | Tower oscill. x 1s,Tower,491,Kelmarsh_WT_dataSignalMapping.csv,48
+HAS_MENTION,signal:gb_492,mention:sig:492:1,text_extraction,llm,sig:492,Tower Acceleration Y | Tower oscill. y 1s,Tower,,Kelmarsh_WT_dataSignalMapping.csv,49
+REFERS_TO,mention:sig:492:1,component:tower,text_extraction,llm,sig:492,Tower Acceleration Y | Tower oscill. y 1s,Tower,,Kelmarsh_WT_dataSignalMapping.csv,49
+MEASURES_ON,signal:gb_492,component:tower,text_extraction,llm,sig:492,Tower Acceleration Y | Tower oscill. y 1s,Tower,492,Kelmarsh_WT_dataSignalMapping.csv,49
+HAS_MENTION,signal:rotor_speed,mention:sig:54:1,text_extraction,llm,sig:54,Rotor speed | Value of rotor speed,Rotor,,Kelmarsh_WT_dataSignalMapping.csv,42
+REFERS_TO,mention:sig:54:1,component:rotor,text_extraction,llm,sig:54,Rotor speed | Value of rotor speed,Rotor,,Kelmarsh_WT_dataSignalMapping.csv,42
+MEASURES_ON,signal:rotor_speed,component:rotor,text_extraction,llm,sig:54,Rotor speed | Value of rotor speed,Rotor,54,Kelmarsh_WT_dataSignalMapping.csv,42
+HAS_MENTION,signal:gb_80,mention:sig:80:1,text_extraction,llm,sig:80,Blade angle (pitch position) A | Pitch angle for blade 1,Blade | blade 1,,Kelmarsh_WT_dataSignalMapping.csv,4
+REFERS_TO,mention:sig:80:1,component:blade_1,text_extraction,llm,sig:80,Blade angle (pitch position) A | Pitch angle for blade 1,Blade | blade 1,,Kelmarsh_WT_dataSignalMapping.csv,4
+HAS_MENTION,signal:gb_80,mention:sig:80:2,text_extraction,llm,sig:80,Blade angle (pitch position) A | Pitch angle for blade 1,pitch | Pitch,,Kelmarsh_WT_dataSignalMapping.csv,4
+REFERS_TO,mention:sig:80:2,component:pitch_system,text_extraction,llm,sig:80,Blade angle (pitch position) A | Pitch angle for blade 1,pitch | Pitch,,Kelmarsh_WT_dataSignalMapping.csv,4
+MEASURES_ON,signal:gb_80,component:blade_1,text_extraction,llm,sig:80,Blade angle (pitch position) A | Pitch angle for blade 1,Blade | blade 1,80,Kelmarsh_WT_dataSignalMapping.csv,4
+MEASURES_ON,signal:gb_80,component:pitch_system,text_extraction,llm,sig:80,Blade angle (pitch position) A | Pitch angle for blade 1,pitch | Pitch,80,Kelmarsh_WT_dataSignalMapping.csv,4
+HAS_MENTION,signal:gb_81,mention:sig:81:1,text_extraction,llm,sig:81,Blade angle (pitch position) B | Pitch angle for blade 2,Blade | blade 2,,Kelmarsh_WT_dataSignalMapping.csv,5
+REFERS_TO,mention:sig:81:1,component:blade_2,text_extraction,llm,sig:81,Blade angle (pitch position) B | Pitch angle for blade 2,Blade | blade 2,,Kelmarsh_WT_dataSignalMapping.csv,5
+HAS_MENTION,signal:gb_81,mention:sig:81:2,text_extraction,llm,sig:81,Blade angle (pitch position) B | Pitch angle for blade 2,pitch | Pitch,,Kelmarsh_WT_dataSignalMapping.csv,5
+REFERS_TO,mention:sig:81:2,component:pitch_system,text_extraction,llm,sig:81,Blade angle (pitch position) B | Pitch angle for blade 2,pitch | Pitch,,Kelmarsh_WT_dataSignalMapping.csv,5
+MEASURES_ON,signal:gb_81,component:blade_2,text_extraction,llm,sig:81,Blade angle (pitch position) B | Pitch angle for blade 2,Blade | blade 2,81,Kelmarsh_WT_dataSignalMapping.csv,5
+MEASURES_ON,signal:gb_81,component:pitch_system,text_extraction,llm,sig:81,Blade angle (pitch position) B | Pitch angle for blade 2,pitch | Pitch,81,Kelmarsh_WT_dataSignalMapping.csv,5
+HAS_MENTION,signal:gb_82,mention:sig:82:1,text_extraction,llm,sig:82,Blade angle (pitch position) C | Pitch angle for blade 3,Blade | blade 3,,Kelmarsh_WT_dataSignalMapping.csv,6
+REFERS_TO,mention:sig:82:1,component:blade_3,text_extraction,llm,sig:82,Blade angle (pitch position) C | Pitch angle for blade 3,Blade | blade 3,,Kelmarsh_WT_dataSignalMapping.csv,6
+HAS_MENTION,signal:gb_82,mention:sig:82:2,text_extraction,llm,sig:82,Blade angle (pitch position) C | Pitch angle for blade 3,pitch | Pitch,,Kelmarsh_WT_dataSignalMapping.csv,6
+REFERS_TO,mention:sig:82:2,component:pitch_system,text_extraction,llm,sig:82,Blade angle (pitch position) C | Pitch angle for blade 3,pitch | Pitch,,Kelmarsh_WT_dataSignalMapping.csv,6
+MEASURES_ON,signal:gb_82,component:blade_3,text_extraction,llm,sig:82,Blade angle (pitch position) C | Pitch angle for blade 3,Blade | blade 3,82,Kelmarsh_WT_dataSignalMapping.csv,6
+MEASURES_ON,signal:gb_82,component:pitch_system,text_extraction,llm,sig:82,Blade angle (pitch position) C | Pitch angle for blade 3,pitch | Pitch,82,Kelmarsh_WT_dataSignalMapping.csv,6
+HAS_MENTION,signal:gb_85,mention:sig:85:1,text_extraction,llm,sig:85,Grid frequency | Frequency,Grid,,Kelmarsh_WT_dataSignalMapping.csv,25
+REFERS_TO,mention:sig:85:1,component:grid_connection,text_extraction,llm,sig:85,Grid frequency | Frequency,Grid,,Kelmarsh_WT_dataSignalMapping.csv,25
+MEASURES_ON,signal:gb_85,component:grid_connection,text_extraction,llm,sig:85,Grid frequency | Frequency,Grid,85,Kelmarsh_WT_dataSignalMapping.csv,25
+HAS_MENTION,signal:generator_rpm,mention:sig:86:1,text_extraction,llm,sig:86,Generator RPM | Generator speed,Generator,,Kelmarsh_WT_dataSignalMapping.csv,23
+REFERS_TO,mention:sig:86:1,component:generator,text_extraction,llm,sig:86,Generator RPM | Generator speed,Generator,,Kelmarsh_WT_dataSignalMapping.csv,23
+MEASURES_ON,signal:generator_rpm,component:generator,text_extraction,llm,sig:86,Generator RPM | Generator speed,Generator,86,Kelmarsh_WT_dataSignalMapping.csv,23
+HAS_MENTION,signal:gb_9,mention:sig:9:1,text_extraction,llm,sig:9,Front bearing temperature | Axle bearing temperature 1,Front bearing | Axle bearing,,Kelmarsh_WT_dataSignalMapping.csv,15
+REFERS_TO,mention:sig:9:1,component:axle_bearing,text_extraction,llm,sig:9,Front bearing temperature | Axle bearing temperature 1,Front bearing | Axle bearing,,Kelmarsh_WT_dataSignalMapping.csv,15
+MEASURES_ON,signal:gb_9,component:axle_bearing,text_extraction,llm,sig:9,Front bearing temperature | Axle bearing temperature 1,Front bearing | Axle bearing,9,Kelmarsh_WT_dataSignalMapping.csv,15

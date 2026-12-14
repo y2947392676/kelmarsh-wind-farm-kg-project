@@ -1,0 +1,35 @@
+# Q5 (step 2). Readings of one relevant signal on the alarm's turbine, from ?before until the 10-minute
+# row that contains the alarm start (rows are read as [t, t+10 min) UTC, Task 1 dataset_meta.json).
+# Only the alarm's own turbine, only this time window, and only a signal linked to a component that the
+# alarm message names.
+PREFIX km:      <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?time ?value ?unit ?source_file ?source_line
+WHERE {
+  VALUES (?selected ?signalId ?before) { ("event:Kelmarsh_6:L842" "signal:drive_train_acceleration" "PT60M"^^xsd:dayTimeDuration) }  # parameters
+  ?ev dcterms:identifier ?selected ; km:start ?start .
+  ?t km:hasEvent ?ev .
+  ?s dcterms:identifier ?signalId ; km:unit ?unit .
+  # The signal must be relevant to this alarm on its own terms (the same path as q5_signals.rq):
+  # alarm code -> mention -> component, and the signal MEASURES_ON / is MEASURED_BY that component.
+  # A signal of another component returns no rows, even when the query is run on its own.
+  FILTER EXISTS {
+    ?ev km:hasCode/km:hasMention/km:refersTo ?m .
+    ?m a km:Component .
+    { ?s km:measuresOn ?m } UNION { ?s km:measuredBy ?m }
+  }
+  ?o sosa:hasFeatureOfInterest ?t ;
+     sosa:observedProperty ?s ;
+     sosa:resultTime ?time ;
+     sosa:hasSimpleResult ?value ;
+     prov:wasDerivedFrom [ km:sourceFile ?source_file ; km:sourceLine ?source_line ] .
+  FILTER(?time >= ?start - ?before && ?time <= ?start)
+}
+ORDER BY ?time

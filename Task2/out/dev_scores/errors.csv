@@ -1,0 +1,18 @@
+method,text_id,kind,error,item,text
+baseline,msg:681,message,relation missed,"[""msg:681"", ""HAS_CONDITION"", ""pitch_limit_switch"", ""fault""]",Limit switch error 95° axis 1
+baseline,msg:681,message,relation incorrect,"[""msg:681"", ""HAS_CONDITION"", ""pitch_drive_1"", ""fault""]",Limit switch error 95° axis 1
+baseline,msg:682,message,relation incorrect,"[""msg:682"", ""HAS_CONDITION"", ""pitch_drive_2"", ""fault""]",Limit switch error 95° axis 2
+baseline,msg:682,message,relation missed,"[""msg:682"", ""HAS_CONDITION"", ""pitch_limit_switch"", ""fault""]",Limit switch error 95° axis 2
+baseline,msg:717,message,component missed,"{""spans"": [""Battery""], ""id"": ""pitch_battery""}",Battery charge cycle axis 2 error
+baseline,msg:717,message,relation missed,"[""msg:717"", ""MENTIONS"", ""code:717"", ""pitch_battery""]",Battery charge cycle axis 2 error
+baseline,msg:717,message,relation missed,"[""msg:717"", ""HAS_CONDITION"", ""pitch_battery"", ""fault""]",Battery charge cycle axis 2 error
+baseline,msg:717,message,relation incorrect,"[""msg:717"", ""HAS_CONDITION"", ""pitch_drive_2"", ""fault""]",Battery charge cycle axis 2 error
+baseline,msg:8000,message,relation incorrect,"[""msg:8000"", ""HAS_CONDITION"", ""park_master"", ""external_stop""]",Park master stop
+baseline,sig:81,signal,match incorrect,"{""gold"": ""blade_2"", ""pred"": ""blade"", ""spans"": [""Blade""]}",Blade angle (pitch position) B | Pitch angle for blade 2
+baseline,sig:81,signal,relation incorrect,"[""sig:81"", ""MEASURES_ON"", ""gbsignal:81"", ""blade""]",Blade angle (pitch position) B | Pitch angle for blade 2
+baseline,sig:82,signal,match incorrect,"{""gold"": ""blade_3"", ""pred"": ""blade"", ""spans"": [""Blade""]}",Blade angle (pitch position) C | Pitch angle for blade 3
+baseline,sig:82,signal,relation incorrect,"[""sig:82"", ""MEASURES_ON"", ""gbsignal:82"", ""blade""]",Blade angle (pitch position) C | Pitch angle for blade 3
+baseline,sig:1623,signal,match incorrect,"{""gold"": ""pitch_drive_3"", ""pred"": ""pitch_motor"", ""spans"": [""motor axis""]}",Temperature motor axis 3 | Temp. Motor A3 1s
+baseline,sig:1623,signal,relation incorrect,"[""sig:1623"", ""MEASURES_ON"", ""gbsignal:1623"", ""pitch_motor""]",Temperature motor axis 3 | Temp. Motor A3 1s
+baseline,sig:317,signal,relation incorrect,"[""sig:317"", ""MEASURES_ON"", ""gbsignal:317"", ""gearbox""]",Gear oil inlet pressure | Pressure gearb.inlet 1s
+baseline,sig:117,signal,relation incorrect,"[""sig:117"", ""MEASURES_ON"", ""gbsignal:117"", ""gearbox""]",Gear oil inlet temperature | Temp. gearb. inlet 1s

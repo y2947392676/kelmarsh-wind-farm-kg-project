@@ -12,7 +12,7 @@ an alarm. Every fact keeps the source file and line it came from.
 |---|---|---|
 | Proposal | approved 3 November | [`docs/Kelmarsh_KG_Project_Proposal.pdf`](docs/Kelmarsh_KG_Project_Proposal.pdf) |
 | Task 1: graph from structured data | approved 1 December; approved version = tag [`task1-final`](https://github.com/y2947392676/kelmarsh-wind-farm-kg-project/tree/task1-final) | [`Task1/`](Task1/README.md) |
-| Task 2: knowledge from text | in progress | will be added in `Task2/` |
+| Task 2: knowledge from text | finished 14 December; defense 15 December. Held-out relation F1: baseline 0.917, LLM 0.995 (AI-drafted, AI-reviewed reference) | [`Task2/`](Task2/README.md), report [`Task2/TASK2_REPORT.pdf`](Task2/TASK2_REPORT.pdf) |
 
 ## Data: where it comes from and what is used
 
@@ -58,16 +58,17 @@ SCADA file and a status file for each of the 6 turbines for 2021.
 
 ## Which code is the knowledge graph and which is the web framework
 
-The knowledge graph is built, checked and queried entirely in `Task1/kelmarsh_kg/`. The web app in
-`Task1/web/` builds nothing: it loads the saved RDF export of that graph and shows it. Most of the web code
+The knowledge graph is built, checked and queried entirely in `Task1/kelmarsh_kg/` (Task 1) and
+`Task2/` (Task 2). The web app in `Task1/web/` builds nothing: it loads the saved RDF exports of the graph
+and shows them. Most of the web code
 is a reusable page framework taken from the author's earlier wind-farm demo (its simulated data are not
 used); a smaller part is written for this graph. The graph and its results do not depend on the web app:
-every Task 1 requirement can be checked with the command-line scripts alone.
+every requirement of Task 1 and Task 2 can be checked with the command-line scripts and the saved results alone.
 
 ```
-Kelmarsh CSV files ──> Task1/kelmarsh_kg  (build, checks, queries, RDF export)  ──> output/rdf/kelmarsh_task1.nt.gz
-                                                                                         │ read only
-                       Task1/web  ──  graph-specific layer (SPARQL, API, pages)  <───────┘
+Kelmarsh CSV files ──> Task1/kelmarsh_kg  (build, checks, queries, RDF export)  ──> output/rdf/kelmarsh_task1.nt.gz ──┐
+alarm messages, signal names ──> Task2  (extraction, matching, scoring, integration) ──> out/rdf/kelmarsh_task2.nt ───┤ read only
+                       Task1/web  ──  graph-specific layer (SPARQL, API, pages)  <─────────────────────────────────────┘
                                   └─  framework (server, theme, charts, 3D viewer, libraries)
 ```
 
@@ -88,17 +89,30 @@ Kelmarsh CSV files ──> Task1/kelmarsh_kg  (build, checks, queries, RDF expor
 About 2,200 lines of Python plus about 490 lines of RDF and SPARQL. `tools/` only produces the report
 figures and PDFs; it is not part of the graph.
 
+**1b. Knowledge graph code of Task 2** (`Task2/`, the course work; see [`Task2/README.md`](Task2/README.md))
+
+| File | Role |
+|---|---|
+| `build/01_texts.py` | Texts (58 alarm messages, 60 signal names) and the development / held-out split |
+| `build/02_baseline.py`, `build/03_llm.py`, `llm/` | Baseline (catalogue aliases and cue words) and the LLM method with its prompt and saved raw outputs |
+| `build/04_score.py`, `eval/` | Reference labels drafted and reviewed by Codex, scoring (precision, recall, F1, entity matching) and error list |
+| `build/05_integrate.py` | Adds the extracted facts to the Task 1 graph as `out/rdf/kelmarsh_task2.nt`, each with its source text |
+| `build/06_queries.py`, `rdf/` | Task 2 ontology, SHACL shapes and SPARQL; Q1–Q5 before and after |
+| `tests/test_task2.py` | Tests of Task 2 |
+
+About 1,850 lines of Python, RDF and SPARQL.
+
 **2. Web code written for this graph** (`Task1/web/`, reads the graph, changes nothing)
 
 | File | Role |
 |---|---|
-| `app/kelmarsh/store.py` | Loads `kelmarsh_task1.nt.gz` and `ontology.ttl` into an in-memory Oxigraph store; every data request is a SPARQL query, and Q1–Q3 run the course project's own `.rq` files |
-| `app/routers/kg_api.py` | The `/api/kg/...` JSON endpoints over `store.py` |
+| `app/kelmarsh/store.py` | Loads `kelmarsh_task1.nt.gz` and `ontology.ttl` into an in-memory Oxigraph store; every data request is a SPARQL query, and Q1–Q3 run the course project's own `.rq` files. Loads `Task2/out/rdf/kelmarsh_task2.nt`, when present, into a separate named graph (see below) |
+| `app/routers/kg_api.py` | The `/api/kg/...` JSON endpoints over `store.py` (Task 2: `/api/kg/task2/event`) |
 | `app/static/js/page_*.js` | One script per page: alarm investigation, turbine, queries, structure, statistics, checks, overview |
 | `app/templates/*.html` except `base.html` | Page content and labels |
 | `tests/test_kg_web.py` | Tests of the API against the graph |
 
-About 2,950 lines.
+About 3,350 lines, of which about 400 show Task 2.
 
 **3. Web framework** (`Task1/web/`, reusable, contains no graph knowledge)
 
@@ -112,8 +126,29 @@ About 2,950 lines.
 
 About 3,300 lines written by the author (1,330 of them the 3D viewer), plus the third-party libraries.
 
-To check the course work, read part 1. Part 2 shows how the same graph and the same query files are used
-in a browser. Part 3 can be replaced by any other front end without changing the graph or its results.
+To check the course work, read parts 1 and 1b. Part 2 shows how the same graph and the same query files are
+used in a browser. Part 3 can be replaced by any other front end without changing the graph or its results.
+
+### Task 2 in the web app (optional)
+
+The web app is a viewer, not part of the required work: the Task 2 scores, error analysis and before/after
+answers are produced by the scripts in `Task2/` and saved in `Task2/out/` and `Task2/eval/`.
+
+- **What it shows.** On the alarm investigation page, the tab *Related signals (Q5)* takes the selected alarm
+  along the Task 2 path: alarm → its code → mentions in the code's message → the components and conditions
+  they refer to → the signals linked to those components (Task 2 query `rdf/queries/q5_signals.rq`). It shows a
+  diagram whose edges are coloured by evidence (Task 1 structured data, text extraction, Task 1 manual table,
+  component catalogue), the message with the extracted spans marked, every mention with its matching result
+  (resolved or left unresolved), the relations stated in the message, and the related signals, which one
+  click adds to the trend charts. Each item keeps its source line and extraction method.
+- **Before and after.** A switch shows the same alarm with the Task 1 graph only (the code has no path to any
+  component or signal) and with Task 1 + Task 2.
+- **Task 1 answers do not change.** The Task 2 file is loaded into its own named graph. Task 1 pages and
+  queries read the default graph only; the Task 2 view queries both graphs together. A test checks this
+  (`tests/test_kg_web.py`). Without the Task 2 file the app shows Task 1 only. The page footer shows the
+  SHA-256 of both loaded files.
+- **The Task 1 version** of the web app is kept at tag
+  [`task1-final`](https://github.com/y2947392676/kelmarsh-wind-farm-kg-project/tree/task1-final).
 
 ## Quick start
 

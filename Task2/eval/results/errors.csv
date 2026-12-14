@@ -1,0 +1,32 @@
+method,text_id,kind,error,item,text
+baseline,msg:210,message,relation incorrect,"[""msg:210"", ""HAS_CONDITION"", ""mechanical_brake"", ""manual_stop""]",Manual brake
+baseline,msg:570,message,condition missed,"{""spans"": [""too slow""], ""type"": ""deviation""}",Pitch too slow BP180
+baseline,msg:570,message,relation missed,"[""msg:570"", ""HAS_CONDITION"", ""pitch_system"", ""deviation""]",Pitch too slow BP180
+baseline,msg:570,message,relation missed,"[""msg:570"", ""INDICATES"", ""code:570"", ""deviation""]",Pitch too slow BP180
+baseline,msg:683,message,relation incorrect,"[""msg:683"", ""HAS_CONDITION"", ""pitch_drive_3"", ""fault""]",Limit switch error 95° axis 3
+baseline,msg:683,message,relation missed,"[""msg:683"", ""HAS_CONDITION"", ""pitch_limit_switch"", ""fault""]",Limit switch error 95° axis 3
+baseline,msg:707,message,component missed,"{""spans"": [""battery""], ""id"": ""?""}",Stop battery test
+baseline,msg:710,message,component missed,"{""spans"": [""Battery""], ""id"": ""?""}",Battery test
+baseline,msg:716,message,component missed,"{""spans"": [""Battery""], ""id"": ""pitch_battery""}",Battery charge cycle axis 1 error
+baseline,msg:716,message,relation incorrect,"[""msg:716"", ""HAS_CONDITION"", ""pitch_drive_1"", ""fault""]",Battery charge cycle axis 1 error
+baseline,msg:716,message,relation missed,"[""msg:716"", ""HAS_CONDITION"", ""pitch_battery"", ""fault""]",Battery charge cycle axis 1 error
+baseline,msg:716,message,relation missed,"[""msg:716"", ""MENTIONS"", ""code:716"", ""pitch_battery""]",Battery charge cycle axis 1 error
+baseline,msg:718,message,component missed,"{""spans"": [""Battery""], ""id"": ""pitch_battery""}",Battery charge cycle axis 3 error
+baseline,msg:718,message,relation incorrect,"[""msg:718"", ""HAS_CONDITION"", ""pitch_drive_3"", ""fault""]",Battery charge cycle axis 3 error
+baseline,msg:718,message,relation missed,"[""msg:718"", ""HAS_CONDITION"", ""pitch_battery"", ""fault""]",Battery charge cycle axis 3 error
+baseline,msg:718,message,relation missed,"[""msg:718"", ""MENTIONS"", ""code:718"", ""pitch_battery""]",Battery charge cycle axis 3 error
+baseline,msg:6540,message,relation incorrect,"[""msg:6540"", ""HAS_CONDITION"", ""anemometer"", ""icing""]",Icing (anemometer)
+baseline,msg:6682,message,condition missed,"{""spans"": [""dev.""], ""type"": ""deviation""}",Icing (dev. electr. power)
+baseline,msg:6682,message,relation missed,"[""msg:6682"", ""INDICATES"", ""code:6682"", ""deviation""]",Icing (dev. electr. power)
+baseline,msg:8400,message,component missed,"{""spans"": [""FPM""], ""id"": ""?""}",Comm. failure FPM
+baseline,sig:80,signal,match incorrect,"{""gold"": ""blade_1"", ""pred"": ""blade"", ""spans"": [""Blade""]}",Blade angle (pitch position) A | Pitch angle for blade 1
+baseline,sig:80,signal,relation incorrect,"[""sig:80"", ""MEASURES_ON"", ""gbsignal:80"", ""blade""]",Blade angle (pitch position) A | Pitch angle for blade 1
+baseline,sig:1618,signal,component missed,"{""spans"": [""g.oil""], ""id"": ""gear_oil_system""}",Metal particle count | Metalscan particl. g.oil
+baseline,sig:1618,signal,relation missed,"[""sig:1618"", ""MEASURES_ON"", ""gbsignal:1618"", ""gear_oil_system""]",Metal particle count | Metalscan particl. g.oil
+baseline,sig:1621,signal,match incorrect,"{""gold"": ""pitch_drive_1"", ""pred"": ""pitch_motor"", ""spans"": [""motor axis""]}",Temperature motor axis 1 | Temp. Motor A1 1s
+baseline,sig:1621,signal,relation incorrect,"[""sig:1621"", ""MEASURES_ON"", ""gbsignal:1621"", ""pitch_motor""]",Temperature motor axis 1 | Temp. Motor A1 1s
+baseline,sig:1622,signal,match incorrect,"{""gold"": ""pitch_drive_2"", ""pred"": ""pitch_motor"", ""spans"": [""motor axis""]}",Temperature motor axis 2 | Temp. Motor A2 1s
+baseline,sig:1622,signal,relation incorrect,"[""sig:1622"", ""MEASURES_ON"", ""gbsignal:1622"", ""pitch_motor""]",Temperature motor axis 2 | Temp. Motor A2 1s
+llm,msg:6682,message,condition missed,"{""spans"": [""dev.""], ""type"": ""deviation""}",Icing (dev. electr. power)
+llm,msg:6682,message,relation missed,"[""msg:6682"", ""INDICATES"", ""code:6682"", ""deviation""]",Icing (dev. electr. power)
+llm,msg:7325,message,condition missed,"{""spans"": [""error""], ""type"": ""fault""}",Time sync. failed (SNTP error)

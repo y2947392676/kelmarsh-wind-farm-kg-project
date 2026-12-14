@@ -1,0 +1,25 @@
+# Q4 (by component). For each component named in at least one alarm message: the codes that name it,
+# the conditions stated about it, and the number of Stop/Warning events with those codes.
+PREFIX km:      <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?component ?name ?codes ?code_list ?conditions ?events
+WHERE {
+  { SELECT ?p (COUNT(DISTINCT ?c) AS ?codes) (GROUP_CONCAT(DISTINCT STR(?code); separator=", ") AS ?code_list)
+           (COUNT(DISTINCT ?e) AS ?events)
+    WHERE { ?c km:hasMention/km:refersTo ?p ; km:code ?code . ?p a km:Component . OPTIONAL { ?e km:hasCode ?c } }
+    GROUP BY ?p }
+  # conditions stated about the component in the messages of these codes (an aggregate over a group
+  # with unbound values would be empty, so they are collected in their own subquery)
+  OPTIONAL { SELECT ?p (GROUP_CONCAT(DISTINCT ?kid; separator="; ") AS ?conditions)
+             WHERE { ?st rdf:predicate km:hasCondition ; rdf:subject ?p ; rdf:object ?k .
+                     ?k dcterms:identifier ?kid } GROUP BY ?p }
+  ?p dcterms:identifier ?component ; rdfs:label ?name .
+}
+ORDER BY DESC(?events) ?component

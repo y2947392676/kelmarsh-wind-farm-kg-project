@@ -1,0 +1,20 @@
+condition_type,class,meaning,cue_words
+high_temperature,abnormal,A temperature above its limit,high temp.|overheating|over temperature
+overload,abnormal,A part works above its rated load,overload
+high_current,abnormal,An electric current above its limit,high ... current|overcurrent
+oscillation,abnormal,"Vibration, oscillation, resonance or an acceleration limit",oscillation|oscill.|resonance|max. acceleration
+deviation,abnormal,"Two values disagree, or a value is implausible or off its setpoint",deviation|implausible|<>|1><2|wind < power
+fault,abnormal,"A part is defective, has an error, or has failed",defect|error|faulty|failure|failed|breakdown|open
+icing,abnormal,Ice detected or suspected,icing
+low_pressure,abnormal,A pressure below its limit,low ... pressure
+wear,abnormal,A part is worn,worn
+timeout,abnormal,An expected state was not reached in time,timeout
+not_ready,abnormal,A part reports that it is not ready,not ready
+communication_failure,abnormal,Lost or failed communication,comm. failure|communication
+power_loss,abnormal,Loss of electrical supply,loss
+uncontrolled_movement,abnormal,A movement that the control did not command,uncontrolled
+check_required,abnormal,The message asks the operator to check something,check
+test,operational,A planned test is running,test
+maintenance_operation,operational,"An automatic or service operation (flushing, unwinding, charging cycle, easy yaw)",flushing|autounwind|charging cycle|easy yaw
+manual_stop,operational,Stopped or braked by a person,manual stop|manual brake
+external_stop,operational,Stopped by the wind farm controller or another external command,park master stop

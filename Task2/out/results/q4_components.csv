@@ -1,0 +1,31 @@
+component,name,codes,code_list,conditions,events
+component:yaw_motor,yaw motor,1,6052,condition:high_current,61
+component:pitch_battery,pitch battery,4,"720, 718, 717, 716",condition:maintenance_operation; condition:fault,42
+component:anemometer_2,anemometer 2,1,6525,,37
+component:wind_vane_2,wind vane 2,1,6635,,37
+component:power_cable,power cable loop,1,6200,condition:maintenance_operation,36
+component:obstacle_light,obstacle light,1,5000,condition:fault,25
+component:mechanical_brake,mechanical (rotor) brake,2,"2125, 210",condition:timeout,24
+component:frequency_converter,frequency converter,3,"3265, 3110, 3000",condition:deviation; condition:fault; condition:not_ready,18
+component:hydraulic_system,hydraulic system,2,"5760, 5510",condition:maintenance_operation; condition:low_pressure,18
+component:anemometer,anemometer,2,"6540, 6530",condition:fault,15
+component:pitch_drive_3,pitch drive of axis 3,2,"718, 683",,15
+component:pitch_drive_1,pitch drive of axis 1,2,"716, 681",,14
+component:pitch_drive_2,pitch drive of axis 2,2,"717, 682",,14
+component:yaw_system,yaw system,2,"6120, 6054",condition:uncontrolled_movement; condition:maintenance_operation,13
+component:brake_accumulator,brake accumulator,1,5720,condition:fault,12
+component:drivetrain,drivetrain,3,"1070, 1055, 1050",condition:oscillation,12
+component:grid_connection,grid connection,2,"3570, 3500",condition:fault; condition:power_loss,11
+component:generator_heater,generator heater,1,2674,condition:overload,6
+component:generator_fan_1,generator fan 1,1,2550,condition:overload,5
+component:park_master,park master (wind farm controller),1,8000,,4
+component:pitch_limit_switch,pitch limit switch,3,"683, 682, 681",condition:fault,4
+component:tower,tower,4,"4540, 4520, 4510, 4500",condition:oscillation,4
+component:gear_bearing,gearbox bearing,1,1700,condition:high_temperature,3
+component:top_box_heating_fan,top box heating/fan,1,7057,condition:fault,2
+component:brake_pads,brake pads,1,2000,condition:wear,1
+component:brake_resistor,converter brake resistor (chopper),1,785,condition:fault,1
+component:lightning_protection,lightning protection,1,2950,condition:fault,1
+component:pitch_measuring_system,pitch measuring system,1,675,condition:deviation,1
+component:pitch_system,pitch system,1,570,condition:deviation,1
+component:safety_chain,safety chain,1,100,condition:fault,1

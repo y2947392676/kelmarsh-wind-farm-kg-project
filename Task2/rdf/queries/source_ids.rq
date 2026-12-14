@@ -1,0 +1,23 @@
+# Find a turbine or a signal by the identifiers used in the source files and in the proposal
+# (turbine alias such as KWF6 or SEN 93425 from the static turbine CSV; Greenbyte signal id such as
+# 456 from the signal mapping CSV). Each answer gives the graph id and the source row of the identifier.
+PREFIX km:      <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?source_id ?graph_id ?label ?property ?source_file ?source_line
+WHERE {
+  VALUES (?turbineAlias ?signalId) { ("KWF6" "456") }  # parameters
+  VALUES (?p ?property) { (km:alias "alias") (km:greenbyteSignalId "greenbyteSignalId") }
+  ?n ?p ?source_id .
+  FILTER((?p = km:alias && ?source_id = ?turbineAlias) || (?p = km:greenbyteSignalId && ?source_id = ?signalId))
+  ?st rdf:subject ?n ; rdf:predicate ?p ; rdf:object ?source_id ;
+      prov:wasDerivedFrom [ km:sourceFile ?source_file ; km:sourceLine ?source_line ] .
+  ?n dcterms:identifier ?graph_id ; rdfs:label ?label .
+}
+ORDER BY ?property

@@ -1,0 +1,4 @@
+text_id,text,spans,note
+msg:707,Stop battery test,battery,a bare battery can be the pitch battery or the UPS battery
+msg:710,Battery test,Battery,a bare battery can be the pitch battery or the UPS battery
+msg:8400,Comm. failure FPM,FPM,FPM is not in the catalogue and its meaning is not given

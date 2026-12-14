@@ -1,0 +1,42 @@
+# Q5 (step 1). Which measured signals are relevant to a selected alarm?
+# The alarm's code -> mentions in its message -> the components they refer to (Task 2) -> signals linked to that same
+# component (MEASURES_ON / MEASURED_BY, from the manual Task 1 table or extracted from signal names).
+# Signals linked only to a part, or only to a larger assembly, do not measure the named component and
+# are not returned.
+# Each row gives the link evidence. ?observed says whether the graph holds readings of the signal for
+# the alarm's turbine (only the 13 Task 1 channels are loaded).
+PREFIX km:      <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?event_id ?code ?message ?mentioned ?signal_id ?greenbyte_id ?signal ?link_type ?evidence ?explanation ?observed
+WHERE {
+  VALUES (?selected) { ("event:Kelmarsh_6:L842") }  # parameters
+  ?ev dcterms:identifier ?selected ; km:hasCode ?c .
+  ?t km:hasEvent ?ev .
+  BIND(?selected AS ?event_id)
+  ?c km:code ?code ; skos:prefLabel ?message .
+  OPTIONAL {
+    ?c km:hasMention/km:refersTo ?m .
+    ?m a km:Component .
+    ?m dcterms:identifier ?mentioned .
+    OPTIONAL {
+      ?s ?link ?m .
+      VALUES ?link { km:measuresOn km:measuredBy }
+      ?s dcterms:identifier ?signal_id ; rdfs:label ?signal .
+      OPTIONAL { ?s km:greenbyteSignalId ?greenbyte_id }
+      BIND(IF(?link = km:measuresOn, "MEASURES_ON", "MEASURED_BY") AS ?link_type)
+      ?st rdf:subject ?s ; rdf:predicate ?link ; rdf:object ?m ; km:evidence ?evidence .
+      OPTIONAL { ?st km:justification ?j }
+      OPTIONAL { ?st km:sourceText ?tx }
+      BIND(COALESCE(?j, CONCAT("signal names: ", ?tx)) AS ?explanation)
+      BIND(EXISTS { ?o sosa:observedProperty ?s ; sosa:hasFeatureOfInterest ?t } AS ?observed)
+    }
+  }
+}
+ORDER BY ?mentioned DESC(?observed) ?signal_id ?evidence

@@ -1,0 +1,34 @@
+# Q4. Which turbine parts and abnormal conditions are mentioned in the alarm messages?
+# One row per alarm code: components and conditions extracted from its message (Task 2), and the
+# number of Stop/Warning events of each turbine with that code (Task 1). Codes whose message names
+# no component have an empty ?components; names left unresolved are listed in ?unresolved.
+# Path (proposal): Event -hasCode-> EventCode -hasMention-> Mention -refersTo-> Component / Condition.
+PREFIX km:      <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology#>
+PREFIX sosa:    <http://www.w3.org/ns/sosa/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?code ?message ?components ?conditions ?unresolved ?events_kelmarsh_1 ?events_kelmarsh_6 ?source_file ?source_line
+WHERE {
+  VALUES (?conditionClass) { ("abnormal") }  # parameters
+  ?c skos:inScheme km:StatusCodeScheme ;
+     km:code ?code ;
+     skos:prefLabel ?message ;
+     prov:wasDerivedFrom [ km:sourceFile ?source_file ; km:sourceLine ?source_line ] .
+  OPTIONAL { SELECT ?c (GROUP_CONCAT(DISTINCT ?cid; separator="; ") AS ?components)
+             WHERE { ?c km:hasMention/km:refersTo ?p . ?p a km:Component ; dcterms:identifier ?cid } GROUP BY ?c }
+  OPTIONAL { SELECT ?c (GROUP_CONCAT(DISTINCT ?sp; separator="; ") AS ?unresolved)
+             WHERE { ?c km:hasMention ?u . ?u km:resolution "unresolved" ; rdfs:label ?sp } GROUP BY ?c }
+  OPTIONAL { SELECT ?c ?conditionClass (GROUP_CONCAT(DISTINCT ?kid; separator="; ") AS ?conditions)
+             WHERE { ?c km:hasMention/km:refersTo ?k . ?k a km:Condition ; dcterms:identifier ?kid ; km:conditionClass ?conditionClass }
+             GROUP BY ?c ?conditionClass }
+  OPTIONAL { SELECT ?c (COUNT(?e1) AS ?events_kelmarsh_1)
+             WHERE { ?t1 dcterms:identifier "turbine:Kelmarsh_1" ; km:hasEvent ?e1 . ?e1 km:hasCode ?c } GROUP BY ?c }
+  OPTIONAL { SELECT ?c (COUNT(?e6) AS ?events_kelmarsh_6)
+             WHERE { ?t6 dcterms:identifier "turbine:Kelmarsh_6" ; km:hasEvent ?e6 . ?e6 km:hasCode ?c } GROUP BY ?c }
+}
+ORDER BY ?code

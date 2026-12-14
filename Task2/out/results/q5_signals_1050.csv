@@ -1,0 +1,3 @@
+event_id,code,message,mentioned,signal_id,greenbyte_id,signal,link_type,evidence,explanation,observed
+event:Kelmarsh_6:L842,1050,Drivetrain oscillations,component:drivetrain,signal:drive_train_acceleration,456,Drive train acceleration,MEASURES_ON,manual,Column name states drive train,True
+event:Kelmarsh_6:L842,1050,Drivetrain oscillations,component:drivetrain,signal:drive_train_acceleration,456,Drive train acceleration,MEASURES_ON,text_extraction,signal names: Drive train acceleration | Drive train osc. z 10min,True

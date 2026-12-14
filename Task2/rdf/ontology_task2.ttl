@@ -1,0 +1,85 @@
+# Task 2 additions to the Kelmarsh ontology (Task1/kelmarsh_kg/rdf/ontology.ttl stays unchanged).
+# New: the Condition class and the relationships extracted from alarm messages and signal names.
+
+@prefix km:      <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix ssn:     <http://www.w3.org/ns/ssn/> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology/task2> a owl:Ontology ;
+    rdfs:label "Kelmarsh wind farm KG, Task 2 extension"@en ;
+    owl:imports <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology> .
+
+km:Condition a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Condition"@en ;
+    rdfs:comment "An abnormal or operating state stated in an alarm message (19 types, Task2/data/condition_types.csv)."@en .
+
+km:ConditionScheme a skos:ConceptScheme ;
+    rdfs:label "Condition types of the Kelmarsh alarm messages"@en .
+
+km:mentions a owl:ObjectProperty ;
+    rdfs:label "mentions"@en ;
+    rdfs:domain skos:Concept ; rdfs:range km:Component ;
+    rdfs:comment "The message of an alarm code names the component."@en .
+
+km:indicates a owl:ObjectProperty ;
+    rdfs:label "indicates"@en ;
+    rdfs:domain skos:Concept ; rdfs:range km:Condition ;
+    rdfs:comment "The message of an alarm code states the condition."@en .
+
+km:hasCondition a owl:ObjectProperty ;
+    rdfs:label "has condition"@en ;
+    rdfs:domain km:Component ; rdfs:range km:Condition ;
+    rdfs:comment "An alarm message states the condition about the component. Each link is reified with the message it comes from."@en .
+
+km:measuredBy a owl:ObjectProperty ;
+    rdfs:label "measured by"@en ;
+    rdfs:domain km:Signal ; rdfs:range km:Component ;
+    rdfs:comment "The component is the sensor that produces the signal (e.g. anemometer, wind vane)."@en .
+
+km:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:domain km:Component ; rdfs:range km:Component ;
+    rdfs:comment "Component hierarchy of the catalogue (Task2/data/component_catalogue.csv)."@en .
+
+km:sourceText a owl:DatatypeProperty ; rdfs:label "source text"@en ;
+    rdfs:comment "The text the relationship was extracted from (message, or both names of a signal)."@en .
+km:textId a owl:DatatypeProperty ; rdfs:label "text id"@en .
+km:span a owl:DatatypeProperty ; rdfs:label "span"@en ;
+    rdfs:comment "Exact words of the source text that support the relationship."@en .
+km:method a owl:DatatypeProperty ; rdfs:label "extraction method"@en .
+km:manufacturerName a owl:DatatypeProperty ; rdfs:label "manufacturer signal name"@en .
+km:greenbyteSignalId a owl:DatatypeProperty ; rdfs:label "Greenbyte signal id"@en .
+km:conditionClass a owl:DatatypeProperty ; rdfs:label "condition class (abnormal / operational)"@en .
+
+# ---- Mention (proposal section 4): one extracted name with its exact span
+km:Mention a owl:Class ;
+    rdfs:label "Mention"@en ;
+    rdfs:comment "A name found in an alarm message or a signal name, with its exact span(s) and source row. It refers to one Component or Condition, or stays unresolved."@en .
+
+km:hasMention a owl:ObjectProperty ;
+    rdfs:label "has mention"@en ;
+    rdfs:range km:Mention ;
+    rdfs:comment "An alarm code (its message) or a signal (its names) contains the mention."@en .
+
+km:refersTo a owl:ObjectProperty ;
+    rdfs:label "refers to"@en ;
+    rdfs:domain km:Mention ;
+    rdfs:comment "The entity (Component or Condition) that the mention names. Absent when the mention is unresolved."@en .
+
+km:mentionKind a owl:DatatypeProperty ; rdfs:label "mention kind (component / condition)"@en .
+km:resolution a owl:DatatypeProperty ; rdfs:label "resolution (resolved / unresolved)"@en .
+
+# ---- turbine data from the static turbine CSV (source identifiers of the proposal, e.g. KWF6)
+km:alias a owl:DatatypeProperty ; rdfs:label "alias"@en ;
+    rdfs:comment "Other name of the turbine in the source data (Alternative Title, e.g. KWF6; Identity, e.g. SEN 93425)."@en .
+km:manufacturer a owl:DatatypeProperty ; rdfs:label "manufacturer"@en .
+km:ratedPowerKW a owl:DatatypeProperty ; rdfs:label "rated power (kW)"@en .
+km:hubHeightM a owl:DatatypeProperty ; rdfs:label "hub height (m)"@en .
+km:rotorDiameterM a owl:DatatypeProperty ; rdfs:label "rotor diameter (m)"@en .
+km:commercialOperationsDate a owl:DatatypeProperty ; rdfs:label "commercial operations date (as in the source, DD/MM/YYYY)"@en .

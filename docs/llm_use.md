@@ -1,5 +1,18 @@
 # Use of LLMs
 
+## Task 2 held-out reference labels
+
+On 2026-12-14, Codex (OpenAI GPT-6, build not shown) drafted the 63 reference labels and reviewed
+each row in the same conversation. The author approved the procedure. There was no independent
+human review. All 63 rows retained their original labels, including three unresolved component IDs.
+The [Task 2 evaluation notes](../Task2/README.md#evaluation) describe the scoring limitations.
+
+The other Task 2 work (code, catalogue, annotation guide, the LLM extraction run of 2026-12-01, the report draft)
+was done with Claude Opus 5.5 in Claude Code; see [Task 2 README, Use of LLMs](../Task2/README.md#use-of-llms-in-task-2) and
+section 12 of the Task 2 report.
+
+## Task 1
+
 The author, Wu Haoyang, defined the scope, selected the data, made the design decisions and checked the
 results. AI tools helped with code, documentation and review. No graph fact comes from a model answer:
 every fact is read from the Kelmarsh source files, and the graph and query results can be rebuilt

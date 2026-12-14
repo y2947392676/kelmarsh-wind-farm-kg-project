@@ -1,0 +1,59 @@
+code,message,components,conditions,unresolved,events_kelmarsh_1,events_kelmarsh_6,source_file,source_line
+20,Manual stop - on site,,,,13.0,16.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1102
+25,Manual stop without login,,,,1.0,4.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8871
+59,Max. acceleration,,condition:oscillation,,1.0,2.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,3329
+63,Deviation of wind direction>45°,,condition:deviation,,,1.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11931
+68,Deviation winddirection > 60°,,condition:deviation,,1.0,1.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8692
+100,Safety chain open,component:safety_chain,condition:fault,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1400
+210,Manual brake,component:mechanical_brake,,,3.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1114
+440,Repeating error BP 0,,condition:fault,,3.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9397
+570,Pitch too slow BP180,component:pitch_system,condition:deviation,,,1.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,497
+675,Pitch measuring system 1><2,component:pitch_measuring_system,condition:deviation,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1215
+681,Limit switch error 95° axis 1,component:pitch_limit_switch; component:pitch_drive_1,condition:fault,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1209
+682,Limit switch error 95° axis 2,component:pitch_limit_switch; component:pitch_drive_2,condition:fault,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1210
+683,Limit switch error 95° axis 3,component:pitch_limit_switch; component:pitch_drive_3,condition:fault,,2.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1211
+707,Stop battery test,,,battery,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8826
+710,Battery test,,,Battery,48.0,47.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,33
+716,Battery charge cycle axis 1 error,component:pitch_drive_1; component:pitch_battery,condition:fault,,6.0,7.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1205
+717,Battery charge cycle axis 2 error,component:pitch_drive_2; component:pitch_battery,condition:fault,,6.0,7.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1206
+718,Battery charge cycle axis 3 error,component:pitch_drive_3; component:pitch_battery,condition:fault,,6.0,7.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1207
+720,Pitch batteries charging cycle,component:pitch_battery,,,1.0,2.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7600
+785,Error brake resistor CHP,component:brake_resistor,condition:fault,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7617
+1050,Drivetrain oscillations,component:drivetrain,condition:oscillation,,,10.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,842
+1055,Max. drivetrain oscillations,component:drivetrain,condition:oscillation,,,1.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,874
+1070,Drive train monitor level 2,component:drivetrain,,,,1.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,856
+1700,High temp. gear bearing 1,component:gear_bearing,condition:high_temperature,,,3.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,593
+2000,Brake pads worn,component:brake_pads,condition:wear,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1313
+2125,Timeout brake closed,component:mechanical_brake,condition:timeout,,10.0,11.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1132
+2550,Overload generator fan 1,component:generator_fan_1,condition:overload,,1.0,4.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6639
+2674,Overload generator heating,component:generator_heater,condition:overload,,2.0,4.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1204
+2950,Lightning protection defect,component:lightning_protection,condition:fault,,,1.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,975
+3000,Frequency converter not ready,component:frequency_converter,condition:not_ready,,7.0,8.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,618
+3110,Frequency converter error,component:frequency_converter,condition:fault,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,8932
+3125,Timeout ready for connection,,condition:timeout,,3.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,636
+3265,Converter torque <> setpoint,component:frequency_converter,condition:deviation,,,2.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,831
+3500,Grid loss,component:grid_connection,condition:power_loss,,5.0,4.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,2855
+3570,Grid error,component:grid_connection,condition:fault,,,2.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,834
+4500,Tower resonance,component:tower,condition:oscillation,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,5091
+4510,Tower oscillation Y level 1,component:tower,condition:oscillation,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,1419
+4520,Tower oscillation X level 1,component:tower,condition:oscillation,,,1.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,2811
+4540,Tower oscillation X level 2,component:tower,condition:oscillation,,,1.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,4592
+5000,Breakdown obstacle light,component:obstacle_light,condition:fault,,,25.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,1305
+5510,Low hydraulic pressure,component:hydraulic_system,condition:low_pressure,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6628
+5720,Brake accumulator defect,component:brake_accumulator,condition:fault,,6.0,6.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,620
+5760,Hydraulic oil flushing operation,component:hydraulic_system,,,9.0,8.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,47
+6052,High yaw motor current,component:yaw_motor,condition:high_current,,39.0,22.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,419
+6054,Easy yaw,component:yaw_system,,,9.0,3.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,421
+6120,Uncontrolled yaw movement,component:yaw_system,condition:uncontrolled_movement,,,1.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,8840
+6200,Cable autounwind,component:power_cable,,,18.0,18.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,486
+6525,4-20mA anemometer 2,component:anemometer_2,,,37.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9366
+6530,Anemometer defect,component:anemometer,condition:fault,,12.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9368
+6540,Icing (anemometer),component:anemometer,condition:icing,,3.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,11
+6635,4-20 mA vane 2,component:wind_vane_2,,,37.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9367
+6682,Icing (dev. electr. power),,condition:icing,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9920
+6690,Icing (stop),,condition:icing,,1.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,9921
+7057,Heating/fan top box faulty,component:top_box_heating_fan,condition:fault,,,2.0,Status_Kelmarsh_6_2021-01-01_-_2022-01-01_233.csv,11
+7324,Check time synchronization,,condition:check_required,,1.0,1.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,7134
+7325,Time sync. failed (SNTP error),,condition:fault,,3.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,6704
+8000,Park master stop,component:park_master,,,2.0,2.0,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,604
+8400,Comm. failure FPM,,condition:communication_failure,FPM,3.0,,Status_Kelmarsh_1_2021-01-01_-_2022-01-01_228.csv,610
