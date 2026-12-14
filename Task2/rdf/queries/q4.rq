@@ -14,11 +14,16 @@ PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?code ?message ?components ?conditions ?unresolved ?events_kelmarsh_1 ?events_kelmarsh_6 ?source_file ?source_line
 WHERE {
+  # Q4 keeps one row per code. The default selects abnormal conditions. The report also runs this with operational.
+  # Q4 每个告警代码保留一行。默认查异常状态，报告还会将参数切换为 operational 查询运行状态。
   VALUES (?conditionClass) { ("abnormal") }  # parameters
   ?c skos:inScheme km:StatusCodeScheme ;
      km:code ?code ;
      skos:prefLabel ?message ;
      prov:wasDerivedFrom [ km:sourceFile ?source_file ; km:sourceLine ?source_line ] .
+  # Aggregate components, unresolved names, conditions and event counts separately. This keeps a code
+  # with no component and prevents multiple mentions from multiplying the event count.
+  # 分别汇总部件、未解析名称、状态和两台风机的事件数。没有部件的代码仍会保留，同一代码的多个提及不会放大事件数。
   OPTIONAL { SELECT ?c (GROUP_CONCAT(DISTINCT ?cid; separator="; ") AS ?components)
              WHERE { ?c km:hasMention/km:refersTo ?p . ?p a km:Component ; dcterms:identifier ?cid } GROUP BY ?c }
   OPTIONAL { SELECT ?c (GROUP_CONCAT(DISTINCT ?sp; separator="; ") AS ?unresolved)

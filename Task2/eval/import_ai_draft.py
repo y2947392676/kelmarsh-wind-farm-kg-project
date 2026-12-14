@@ -41,6 +41,8 @@ SIGN_OFF = [
 
 def parse_response(raw: str) -> list[dict]:
     recs = []
+    # Read one JSON object per line. Skip fences and allow a comma after the closing brace.
+    # 每行读取一个 JSON 对象。跳过代码块围栏，允许右花括号后带逗号。
     for line in raw.splitlines():
         line = line.strip().rstrip(",")
         if not line.startswith("{"):
@@ -59,6 +61,9 @@ def main():
     raw = raw_path.read_text(encoding="utf-8")
     recs = parse_response(raw)
     held = [t for t, p in split().items() if p == "heldout"]
+    # Match by text_id even if the reply is in a different order. Reject duplicates before
+    # checking the two sets, since a set alone would hide a repeated id.
+    # 按 text_id 对齐回复和工作表，允许顺序不同。先检查重复编号，再比较两个编号集合，避免集合去重掩盖重复行。
     by_id = {}
     for r in recs:
         tid = str(r.get("text_id", "")).strip()
@@ -72,10 +77,14 @@ def main():
     wb = load_workbook(SHEET)
     ws = wb["heldout"]
     head = [c.value for c in ws[1]]
+    # Excel numbers columns from 1. A single note or review mark also counts as existing work.
+    # Excel 列号从 1 开始。即使只填过一条备注或复核标记，也要保留已有工作。
     col = {h: i + 1 for i, h in enumerate(head)}
     if any(ws.cell(r, c).value not in (None, "") for r in range(2, ws.max_row + 1) for c in range(col["components"], col["checked"] + 1)):
         sys.exit(f"{SHEET} already has labels; not overwritten")
 
+    # Prefix notes only in the working sheet. The protected copy keeps the original note for comparison.
+    # 仅在工作表 heldout 中给备注加 AI 前缀，受保护的副本保留原始备注，供复核时对照。
     for r in range(2, ws.max_row + 1):
         tid = ws.cell(r, col["text_id"]).value
         if tid in by_id:
@@ -94,6 +103,8 @@ def main():
     ad.sheet_properties.tabColor = "BFBFBF"
     ad.protection.sheet = True  # read only in Excel (no password): the unchanged draft
 
+    # Only the drafting model is known at import. The reviewer fills in the other fields after review.
+    # 导入时只填已知的起草模型，其余字段等逐行复核后再填。
     so = wb["sign_off"]
     so.delete_rows(1, so.max_row)
     for i, (a, b) in enumerate(SIGN_OFF, start=1):
@@ -106,6 +117,9 @@ def main():
         so.cell(i, 2).fill = yellow
     wb.save(SHEET)
 
+    # Save the parsed rows in split.csv order. Hash the raw reply and the parsed file separately:
+    # formatting changes can affect the first digest even when the extracted fields stay the same.
+    # 按 split.csv 的顺序保存解析结果。原始回复和解析文件分别计算哈希，即使字段相同，排版变化也可能改变原始回复的哈希。
     draft = [{"text_id": t, **by_id[t]} for t in held]
     dpath = DRAFT_DIR / "draft.jsonl"
     dpath.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in draft), encoding="utf-8", newline="\n")

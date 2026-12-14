@@ -17,6 +17,7 @@ PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 SELECT ?event_id ?code ?message ?mentioned ?signal_id ?greenbyte_id ?signal ?link_type ?evidence ?explanation ?observed
 WHERE {
   VALUES (?selected) { ("event:Kelmarsh_6:L842") }  # parameters
+  # Q5 第一步从选定事件沿代码、原文提及找到部件，只选择直接测量该部件或由该传感器产生的信号。
   ?ev dcterms:identifier ?selected ; km:hasCode ?c .
   ?t km:hasEvent ?ev .
   BIND(?selected AS ?event_id)
@@ -25,12 +26,17 @@ WHERE {
     ?c km:hasMention/km:refersTo ?m .
     ?m a km:Component .
     ?m dcterms:identifier ?mentioned .
+    # Keep the named component even if no signal points directly to it. Q5 does not follow partOf.
+    # 即使没有直接关联的信号，也保留原文提到的部件。Q5 不沿 partOf 扩展到上级或下级部件。
     OPTIONAL {
       ?s ?link ?m .
       VALUES ?link { km:measuresOn km:measuredBy }
       ?s dcterms:identifier ?signal_id ; rdfs:label ?signal .
       OPTIONAL { ?s km:greenbyteSignalId ?greenbyte_id }
       BIND(IF(?link = km:measuresOn, "MEASURES_ON", "MEASURED_BY") AS ?link_type)
+      # One signal may have both manual and extracted evidence. The observed flag checks the turbine only.
+      # The time window is applied in q5_values.rq.
+      # 同一信号可同时有人工映射和文本抽取两种依据。observed 只检查本机是否有该信号的读数，时间窗由 q5_values.rq 检查。
       ?st rdf:subject ?s ; rdf:predicate ?link ; rdf:object ?m ; km:evidence ?evidence .
       OPTIONAL { ?st km:justification ?j }
       OPTIONAL { ?st km:sourceText ?tx }

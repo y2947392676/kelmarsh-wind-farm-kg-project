@@ -9,6 +9,8 @@ PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 
+# Count distinct codes and distinct events separately. One event can contribute to several components.
+# Q4 按部件统计。告警代码与实际事件分别去重，同一事件涉及多个部件时会在各部件下分别计入。
 SELECT ?component ?name ?codes ?code_list ?conditions ?events
 WHERE {
   { SELECT ?p (COUNT(DISTINCT ?c) AS ?codes) (GROUP_CONCAT(DISTINCT STR(?code); separator=", ") AS ?code_list)
@@ -17,6 +19,7 @@ WHERE {
     GROUP BY ?p }
   # conditions stated about the component in the messages of these codes (an aggregate over a group
   # with unbound values would be empty, so they are collected in their own subquery)
+  # 只汇总明确描述该部件的 HAS_CONDITION 声明。用独立的可选子查询保留未标明状态的部件。
   OPTIONAL { SELECT ?p (GROUP_CONCAT(DISTINCT ?kid; separator="; ") AS ?conditions)
              WHERE { ?st rdf:predicate km:hasCondition ; rdf:subject ?p ; rdf:object ?k .
                      ?k dcterms:identifier ?kid } GROUP BY ?p }

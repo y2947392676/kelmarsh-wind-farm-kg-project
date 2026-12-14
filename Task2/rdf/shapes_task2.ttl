@@ -14,6 +14,7 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
+# Task 2 的 SHACL 约束检查节点、关系端点、抽取证据和提及的一致性。状态须有编号、名称、类别及来源行。
 kms:T2ConditionShape a sh:NodeShape ;
     sh:targetClass km:Condition ;
     sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^condition:" ] ;
@@ -22,6 +23,7 @@ kms:T2ConditionShape a sh:NodeShape ;
     sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class km:SourceRow ] .
 
 # every node defined in the Task 2 file (Task 1 nodes are only referenced there, without an identifier)
+# 以标识符定位 Task 2 新定义的节点。此文件只引用已有的 Task 1 节点，不重复定义其标识符。
 kms:T2NewNodeShape a sh:NodeShape ;
     sh:targetSubjectsOf dcterms:identifier ;
     sh:property [ sh:path dcterms:identifier ; sh:maxCount 1 ; sh:pattern "^(signal:gb_|component:|condition:|mention:)" ] ;
@@ -34,6 +36,8 @@ kms:SignalSourceIdShape a sh:NodeShape ;
     sh:property [ sh:path km:greenbyteSignalId ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path km:manufacturerName ; sh:maxCount 1 ] .
 
+# Check edge direction and endpoint classes before checking the evidence for each statement.
+# 下面按关系检查起点和终点的类型，再对记录关系来源的声明检查证据。
 kms:MentionsShape a sh:NodeShape ;
     sh:targetSubjectsOf km:mentions ;
     sh:class skos:Concept ;
@@ -58,6 +62,8 @@ kms:PartOfShape a sh:NodeShape ;
     sh:class km:Component ;
     sh:property [ sh:path km:partOf ; sh:class km:Component ] .
 
+# Every statement cites a source row. Text extraction also requires the text, its id, a span and the method.
+# 每条声明都要引用来源行。文本抽取还须提供原文、文本编号、至少一个片段和抽取方法。
 kms:ExtractedStatementShape a sh:NodeShape ;
     sh:targetClass rdf:Statement ;
     sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class km:SourceRow ] ;
@@ -86,6 +92,8 @@ kms:MentionShape a sh:NodeShape ;
     # a mention is owned by exactly one alarm code or signal
     sh:property [ sh:path [ sh:inversePath km:hasMention ] ; sh:minCount 1 ; sh:maxCount 1 ] .
 
+# A resolved mention has exactly one target. An unresolved name keeps its text without a target.
+# 每个提及只归属一个代码或信号。已解析的提及有且只有一个目标，未解析的提及保留原文且没有目标。
 kms:ResolvedMentionShape a sh:NodeShape ;
     sh:targetClass km:Mention ;
     sh:or ( [ sh:path km:resolution ; sh:hasValue "unresolved" ; ]
@@ -101,6 +109,8 @@ kms:HasMentionShape a sh:NodeShape ;
     sh:or ( [ sh:class skos:Concept ] [ sh:class km:Signal ] ) ;
     sh:property [ sh:path km:hasMention ; sh:class km:Mention ] .
 
+# The static file supplies two aliases for each turbine, for example KWF6 and SEN 93425.
+# 静态数据表为每台风机提供两个别名，例如 KWF6 和 SEN 93425。
 kms:TurbineAliasShape a sh:NodeShape ;
     sh:targetSubjectsOf km:alias ;
     sh:class km:Turbine ;
@@ -109,6 +119,7 @@ kms:TurbineAliasShape a sh:NodeShape ;
 
 # A component mention refers to a Component, a condition mention to a Condition (an unresolved mention has no
 # target, so sh:class has nothing to check there).
+# 部件提及只能指向 Component，状态提及只能指向 Condition。未解析的提及没有目标，由前面的数量约束检查。
 kms:MentionKindTargetShape a sh:NodeShape ;
     sh:targetClass km:Mention ;
     sh:or ( [ sh:property [ sh:path km:mentionKind ; sh:hasValue "component" ] ;
@@ -119,6 +130,7 @@ kms:MentionKindTargetShape a sh:NodeShape ;
 # The direct edges of an alarm code (MENTIONS a component, INDICATES a condition) are shortcuts of its mentions:
 # each direct edge needs a mention of the code that refers to the same node, and each resolved mention of a code
 # needs the matching direct edge. A target swapped in only one of the two places is reported.
+# 双向核对直接关系与提及路径。第一条查询查找缺少提及依据的直接关系，第二条查找缺少对应直接关系的已解析提及。
 kms:CodeEdgesAgreeWithMentionsShape a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:sparql [

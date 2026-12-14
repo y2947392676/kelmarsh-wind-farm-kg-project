@@ -14,6 +14,8 @@
     rdfs:label "Kelmarsh wind farm KG, Task 2 extension"@en ;
     owl:imports <https://github.com/y2947392676/kelmarsh-wind-farm-kg/ontology> .
 
+# A condition is a reusable type. The event and its timestamp stay in Task 1.
+# Task 2 在已有本体上增加状态和文本关系。状态类型可以复用，具体事件和发生时间仍由 Task 1 记录。
 km:Condition a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Condition"@en ;
@@ -22,6 +24,8 @@ km:Condition a owl:Class ;
 km:ConditionScheme a skos:ConceptScheme ;
     rdfs:label "Condition types of the Kelmarsh alarm messages"@en .
 
+# mentions and indicates start at the code. hasCondition links the specific component to its state.
+# mentions 和 indicates 从告警代码出发。hasCondition 只连接原文明确描述的部件及其状态。
 km:mentions a owl:ObjectProperty ;
     rdfs:label "mentions"@en ;
     rdfs:domain skos:Concept ; rdfs:range km:Component ;
@@ -37,11 +41,15 @@ km:hasCondition a owl:ObjectProperty ;
     rdfs:domain km:Component ; rdfs:range km:Condition ;
     rdfs:comment "An alarm message states the condition about the component. Each link is reified with the message it comes from."@en .
 
+# measuredBy identifies the sensor that produced a signal. Task 1 measuresOn identifies what was measured.
+# measuredBy 指向产生信号的传感器，Task 1 的 measuresOn 指向被测部件。
 km:measuredBy a owl:ObjectProperty ;
     rdfs:label "measured by"@en ;
     rdfs:domain km:Signal ; rdfs:range km:Component ;
     rdfs:comment "The component is the sensor that produces the signal (e.g. anemometer, wind vane)."@en .
 
+# The catalogue points from the smaller part to its parent, for example from gear oil system to gearbox.
+# 目录关系从子部件指向上级部件，例如从齿轮油系统指向齿轮箱。
 km:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
     rdfs:label "part of"@en ;
     rdfs:domain km:Component ; rdfs:range km:Component ;
@@ -58,6 +66,7 @@ km:greenbyteSignalId a owl:DatatypeProperty ; rdfs:label "Greenbyte signal id"@e
 km:conditionClass a owl:DatatypeProperty ; rdfs:label "condition class (abnormal / operational)"@en .
 
 # ---- Mention (proposal section 4): one extracted name with its exact span
+# 提及保存原文片段和来源行。即使无法确定目录编号，仍可通过 hasMention 找回原文，此时没有 refersTo 目标。
 km:Mention a owl:Class ;
     rdfs:label "Mention"@en ;
     rdfs:comment "A name found in an alarm message or a signal name, with its exact span(s) and source row. It refers to one Component or Condition, or stays unresolved."@en .
@@ -76,6 +85,7 @@ km:mentionKind a owl:DatatypeProperty ; rdfs:label "mention kind (component / co
 km:resolution a owl:DatatypeProperty ; rdfs:label "resolution (resolved / unresolved)"@en .
 
 # ---- turbine data from the static turbine CSV (source identifiers of the proposal, e.g. KWF6)
+# 从风机静态数据表保留源文件标识和设备属性，多个别名可指向同一台风机。
 km:alias a owl:DatatypeProperty ; rdfs:label "alias"@en ;
     rdfs:comment "Other name of the turbine in the source data (Alternative Title, e.g. KWF6; Identity, e.g. SEN 93425)."@en .
 km:manufacturer a owl:DatatypeProperty ; rdfs:label "manufacturer"@en .

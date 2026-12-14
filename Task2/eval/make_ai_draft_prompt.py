@@ -18,14 +18,21 @@ from t2common import EVAL, catalogue, condition_types, split, texts  # noqa: E40
 OUT = EVAL / "ai_draft"
 
 
+# Escape the separator inside a cell so a list of aliases stays in one Markdown column.
+# 转义单元格里的竖线，让同一部件的多个别名留在 Markdown 表格的同一列。
 def _cell(s: str) -> str:
     return (s or "").replace("|", "\\|")
 
 
 def main():
+    # Use the section headings as boundaries. Sections 1–4 include the development examples.
+    # Section 5 describes scoring and stays outside the prompt.
+    # 用章节标题划定范围。第 1–4 节包含开发集示例，第 5 节的评分细则不进入提示词。
     guide = (EVAL / "annotation_guide.md").read_text(encoding="utf-8")
     body = guide[guide.index("## 1. What to mark"):guide.index("## 5. How the labels are scored")].rstrip()
     txt, sp = texts(), split()
+    # Use the saved split to select rows and keep the source order of texts.csv.
+    # 按已保存的划分选取留出样本，保留 texts.csv 中的原始顺序。
     held = [txt[t] for t in txt if sp[t] == "heldout"]
 
     lines = [
@@ -53,6 +60,8 @@ def main():
         lines.append("| " + " | ".join(_cell(c[k]) for k in ("condition_type", "class", "meaning", "cue_words")) + " |")
     lines += ["", f"# The {len(held)} texts to label", "",
               "| text_id | kind | text | text_2 | unit |", "|---|---|---|---|---|"]
+    # Keep both names of each signal together. For example, the second name can identify a bearing.
+    # 每个信号的两个名称放在同一行。例如，第二个名称可以帮助确定轴承所属的部件。
     for r in held:
         lines.append("| " + " | ".join(_cell(r[k]) for k in ("text_id", "kind", "text", "text_2", "unit")) + " |")
     lines += [
@@ -73,6 +82,8 @@ def main():
     ]
     OUT.mkdir(exist_ok=True)
     path = OUT / "prompt_for_chatgpt.md"
+    # Once a reply exists, archive the exact prompt it answered even if the guide later changes.
+    # 已有回复时保留当时实际使用的提示词，避免新版指南覆盖实验记录。
     if path.exists() and (OUT / "response.txt").exists():
         sys.exit(f"Preserving the original prompt paired with response.txt: {path}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

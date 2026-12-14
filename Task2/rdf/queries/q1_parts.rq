@@ -9,6 +9,9 @@ PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 
+# Q1 groups the component links per signal before joining observations. A reading appears once
+# when the same signal measures both a gearbox and one of its parts.
+# Q1 查询部件本身和下属部件的测量。先按信号汇总部件关系，再连接读数，避免同时关联齿轮箱和子部件时重复计数。
 SELECT ?turbine ?time ?signal ?value ?unit ?linked_components ?source_file ?source_line
 WHERE {
   { SELECT ?turbineId ?day ?s (GROUP_CONCAT(DISTINCT ?lcid; separator="; ") AS ?linked_components)
@@ -16,6 +19,8 @@ WHERE {
       VALUES (?turbineId ?day ?componentId) { ("turbine:Kelmarsh_6" "2021-02-05" "component:gearbox") }  # parameters
       ?c dcterms:identifier ?componentId .
       ?s km:measuresOn ?lc .
+      # Zero steps cover the selected component. Each further step leads from a part to its parent.
+      # 零步匹配所选部件本身，每多走一步就从子部件到达上级部件。
       ?lc km:partOf* ?c ; dcterms:identifier ?lcid .
     } GROUP BY ?turbineId ?day ?s }
   ?t dcterms:identifier ?turbineId ; rdfs:label ?turbine .

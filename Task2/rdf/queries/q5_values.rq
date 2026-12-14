@@ -14,12 +14,14 @@ PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 SELECT ?time ?value ?unit ?source_file ?source_line
 WHERE {
   VALUES (?selected ?signalId ?before) { ("event:Kelmarsh_6:L842" "signal:drive_train_acceleration" "PT60M"^^xsd:dayTimeDuration) }  # parameters
+  # Q5 第二步查询告警所在风机的读数。按 UTC 区间起点筛选，包含告警发生时所在的十分钟数据行。
   ?ev dcterms:identifier ?selected ; km:start ?start .
   ?t km:hasEvent ?ev .
   ?s dcterms:identifier ?signalId ; km:unit ?unit .
   # The signal must be relevant to this alarm on its own terms (the same path as q5_signals.rq):
   # alarm code -> mention -> component, and the signal MEASURES_ON / is MEASURED_BY that component.
   # A signal of another component returns no rows, even when the query is run on its own.
+  # 即使单独执行本查询，也要核实告警和信号连接到同一部件。例如齿轮箱轴承告警不能取发电机轴承的温度。
   FILTER EXISTS {
     ?ev km:hasCode/km:hasMention/km:refersTo ?m .
     ?m a km:Component .
@@ -30,6 +32,8 @@ WHERE {
      sosa:resultTime ?time ;
      sosa:hasSimpleResult ?value ;
      prov:wasDerivedFrom [ km:sourceFile ?source_file ; km:sourceLine ?source_line ] .
+  # The coverage analysis in 07_coverage.py uses a stricter upper bound for complete intervals.
+  # 覆盖率分析 07_coverage.py 要求整个十分钟区间都在告警之前，因此采用更早的上界。
   FILTER(?time >= ?start - ?before && ?time <= ?start)
 }
 ORDER BY ?time

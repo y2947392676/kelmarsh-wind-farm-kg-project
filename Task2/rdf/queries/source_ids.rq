@@ -10,12 +10,15 @@ PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 
+# 用源文件中的风机别名（如 KWF6）或 Greenbyte 信号编号（如 456）查图谱编号，同时返回来源文件和行号。
 SELECT ?source_id ?graph_id ?label ?property ?source_file ?source_line
 WHERE {
   VALUES (?turbineAlias ?signalId) { ("KWF6" "456") }  # parameters
   VALUES (?p ?property) { (km:alias "alias") (km:greenbyteSignalId "greenbyteSignalId") }
   ?n ?p ?source_id .
   FILTER((?p = km:alias && ?source_id = ?turbineAlias) || (?p = km:greenbyteSignalId && ?source_id = ?signalId))
+  # Match all three parts of the statement to cite the row for this particular identifier.
+  # 按主语、谓语和宾语同时匹配声明，确保引用的是这一个标识符所在的行。
   ?st rdf:subject ?n ; rdf:predicate ?p ; rdf:object ?source_id ;
       prov:wasDerivedFrom [ km:sourceFile ?source_file ; km:sourceLine ?source_line ] .
   ?n dcterms:identifier ?graph_id ; rdfs:label ?label .
