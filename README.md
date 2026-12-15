@@ -2,9 +2,17 @@
 
 Course project for *Knowledge Engineering and Knowledge Management* (SPbPU). Author: Wu Haoyang.
 
-The graph connects the 2021 Stop/Warning alarms of two Kelmarsh wind turbines, their alarm codes and the
-10-minute SCADA readings, so that a maintenance analyst can see which measurements were recorded around
-an alarm. Every fact keeps the source file and line it came from.
+**When a wind turbine raises an alarm, which part does the message name, and which readings should an analyst check?**
+
+- **[Task 1](Task1/README.md)** connects 547 Stop and Warning events on Kelmarsh turbines 1 and 6 in 2021
+  to their alarm codes and 10-minute SCADA readings. Each record links back to its source file and line.
+- **[Task 2](Task2/README.md)** compares rules and a language model on 58 alarm messages and 60 pairs of
+  signal names. It extracts components and conditions from the text and links alarms to signals that
+  measure the same component.
+
+For example, alarm **1050** says *Drivetrain oscillations*. Task 2 identifies the drivetrain as the part
+and oscillation as the condition. An analyst can then [follow the link to signal 456](Task2/out/results/before_after.md#alarm-eventkelmarsh_6l842-code-1050-drivetrain-oscillations)
+and check the drive train acceleration recorded on turbine 6 around the alarm.
 
 ## Status
 
@@ -12,7 +20,18 @@ an alarm. Every fact keeps the source file and line it came from.
 |---|---|---|
 | Proposal | approved 3 November | [`docs/Kelmarsh_KG_Project_Proposal.pdf`](docs/Kelmarsh_KG_Project_Proposal.pdf) |
 | Task 1: graph from structured data | approved 1 December; approved version = tag [`task1-final`](https://github.com/y2947392676/kelmarsh-wind-farm-kg-project/tree/task1-final) | [`Task1/`](Task1/README.md) |
-| Task 2: knowledge from text | finished 14 December; defense 15 December. Held-out relation F1: baseline 0.917, LLM 0.995 (AI-drafted, AI-reviewed reference) | [`Task2/`](Task2/README.md), report [`Task2/TASK2_REPORT.pdf`](Task2/TASK2_REPORT.pdf) |
+| Task 2: knowledge from text | Implementation and evaluation completed 14 December. Defense scheduled for 15 December | [Task 2 guide](Task2/README.md) · [Report (PDF)](Task2/TASK2_REPORT.pdf) · [Web demo](#task-2-in-the-web-app-optional) |
+
+## Task 2 results
+
+- **Which parts do the alarms mention?** [Query Q4](Task2/out/results/before_after.md) links 44 of 58 alarm
+  codes to 30 distinct components. Task 1 alone linked none of the codes to a component.
+- **Can we find a reading before the alarm?** [Query Q5](Task2/out/results/coverage.md) finds a signal for
+  the same component in 162 of 547 events. For 15 events, the graph also contains at least one full
+  10-minute reading for that signal on the same turbine in the hour before the alarm.
+- **How well did the methods extract relations?** On [63 held-out texts](Task2/eval/results/scores.md),
+  the rule-based method scored **0.917 F1** and the language model scored **0.995 F1**. These scores measure
+  agreement with reference labels that Codex drafted and reviewed without independent human review.
 
 ## Data: where it comes from and what is used
 
@@ -42,7 +61,11 @@ SCADA file and a status file for each of the 6 turbines for 2021.
 - **Hand-made table:** [`Task1/kelmarsh_kg/data/manual_signal_component.csv`](Task1/kelmarsh_kg/data/manual_signal_component.csv)
   (13 rows, written by the author) links the 13 columns to turbine components, with a justification per row.
 - **Not used in Task 1:** the other 4 turbines, the other 290 SCADA columns, and the record's signal-mapping and
-  static turbine files (the signal-mapping file is planned for Task 2).
+  static turbine files.
+- **Task 2 texts.** [The 118 texts](Task2/data/texts.csv) combine one message per Task 1 alarm code with
+  the Greenbyte and manufacturer names for each of 60 signals in the
+  [signal mapping file](Task2/data/source/Kelmarsh_WT_dataSignalMapping.csv). The graph contains readings
+  for the 13 channels selected in Task 1.
 - The raw files are not stored in this repository. To rebuild the graph, download the zip and unzip it to
   `Task1/kelmarsh_kg/raw_data/Kelmarsh_SCADA_2021_4456/`
   (see [`Task1/kelmarsh_kg/README.md`](Task1/kelmarsh_kg/README.md) sections 1–2). The saved graph in the
@@ -54,7 +77,8 @@ SCADA file and a status file for each of the 6 turbines for 2021.
 |---|---|
 | [`docs/`](docs/) | Proposal, [schema summary](docs/schema.md), [defence guide](docs/defense.md), [use of LLMs](docs/llm_use.md) |
 | [`Task1/kelmarsh_kg/`](Task1/kelmarsh_kg/README.md) | Task 1 code, saved graph, checks, queries and results, RDF version, tests, Task 1 report |
-| [`Task1/web/`](Task1/web/README.md) | Web front end: alarm investigation page, query forms, source-line drawer |
+| [`Task2/`](Task2/README.md) | Text extraction, entity matching, evaluation, RDF extensions, Q4–Q5 and the Task 2 report |
+| [`Task1/web/`](Task1/web/README.md) | Shared web app for both tasks, with alarm investigation, related signals, queries and Task 2 evaluation |
 
 ## Which code is the knowledge graph and which is the web framework
 
@@ -98,6 +122,7 @@ figures and PDFs; it is not part of the graph.
 | `build/04_score.py`, `eval/` | Reference labels drafted and reviewed by Codex, scoring (precision, recall, F1, entity matching) and error list |
 | `build/05_integrate.py` | Adds the extracted facts to the Task 1 graph as `out/rdf/kelmarsh_task2.nt`, each with its source text |
 | `build/06_queries.py`, `rdf/` | Task 2 ontology, SHACL shapes and SPARQL; Q1–Q5 before and after |
+| `build/07_coverage.py` | Counts alarms with relevant readings and estimates how coverage would change with extra SCADA channels |
 | `tests/test_task2.py` | Tests of Task 2 |
 
 About 1,850 lines of Python, RDF and SPARQL.
